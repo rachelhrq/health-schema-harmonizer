@@ -47,3 +47,26 @@ def test_label_and_value_labels_carried(mini_dta):
 def test_never_asked_variable_dropped(mini_dta):
     rows = by_name(extract_gss_metadata(mini_dta))
     assert "neverasked" not in rows
+
+
+@pytest.fixture
+def coded_missing_dta(tmp_path):
+    """ICPSR-style file: 'not asked' stored as a labeled code (0=IAP), not as NaN."""
+    df = pd.DataFrame({
+        "YEAR": [1972, 1990, 2016, 2016],
+        "INCOME16": [0, 0, 5, 98],      # only a real answer in 2016
+        "SPKATH": [1, 9, 0, 2],         # real answers in 1972 and 2016; 9=NA in 1990
+    }).astype("int32")
+    path = tmp_path / "coded.dta"
+    labels = {0: "IAP", 98: "DK", 99: "NA", 5: "$5000 TO 5999"}
+    df.to_stata(path, write_index=False,
+                variable_labels={"YEAR": "gss year", "INCOME16": "total family income",
+                                 "SPKATH": "allow anti-religionist to speak"},
+                value_labels={"INCOME16": labels, "SPKATH": {0: "IAP", 1: "YES", 2: "NO", 8: "DK", 9: "NA"}})
+    return path
+
+
+def test_labeled_missing_codes_do_not_count_as_asked(coded_missing_dta):
+    rows = by_name(extract_gss_metadata(coded_missing_dta))
+    assert rows["income16"]["years"] == [2016]
+    assert rows["spkath"]["years"] == [1972, 2016]
