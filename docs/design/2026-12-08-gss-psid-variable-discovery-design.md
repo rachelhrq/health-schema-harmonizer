@@ -1,7 +1,7 @@
 # Design: GSS × PSID Variable Discovery & Pooling-Safety Tool
 
-*SI 507 Capstone · Rachel Huang · drafted 2026-12-08 · status: awaiting approval*
-*Working name: **CrossWave** (placeholder; rename freely)*
+*SI 507 Capstone · Rachel Huang · drafted 2026-12-08 ·
+*Working name: **var-wayfinder*
 
 ## 1. Intent: why this exists
 
