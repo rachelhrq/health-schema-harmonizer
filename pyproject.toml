@@ -1,0 +1,10 @@
+[project]
+name = "crosswave"
+version = "0.1.0"
+description = "Variable-level discovery and pooling-safety checks across GSS and PSID"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: scaling benchmarks (deselect with -m 'not slow')"]
