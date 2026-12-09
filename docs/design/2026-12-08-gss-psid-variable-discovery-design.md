@@ -46,8 +46,6 @@ years can I use, and which years are safe to pool?"*
 
 ## 3. Constraints
 - Final due **Dec 13** (accepted to **Dec 20**); check-in due **Dec 8, 11:59 PM**.
-- Graders clone and run on their own machines → derived metadata is committed as small JSON;
-  raw downloads are fetched by a documented script, never required for `pytest`.
 - Required artifacts: SPEC.md, AI_LOG.md, pytest suite, README.md, interface with ≥3 modes.
 - Python only; core graph built from scratch (Runestone Vertex/Graph pattern), no networkx in the core.
 
@@ -71,7 +69,7 @@ PSID 2017 terminology change head → reference person.
 |---|---|---|---|
 | **A** | **Typed variable–concept graph + token inverted index** | Most to build; keeps link *types* (lineage vs. cross-dataset vs. break), so it can explain matches and flag unsafe pooling | **Chosen** |
 | B | Union-find grouping of linked variables | Fast and simple; loses edge types → cannot explain why or flag breaks | Rejected |
-| C | Flat dict + keyword scan / all-pairs label similarity | Simplest; O(N²) pairing, no lineage, misses relabeled waves, blind to breaks | **The baseline A is measured against** |
+| C | Flat dict + keyword scan / all-pairs label similarity | Simplest; O(N²) pairing, no lineage, misses relabeled waves, blind to breaks |
 
 ## 6. DS&A decision
 
@@ -136,7 +134,7 @@ tests/
 ```
 
 ## 11. Schedule
-- **Dec 8 (tonight):** check-in PDF; repo created; loader prints variable counts.
+- **Dec 8:** check-in; repo created; loader prints variable counts.
 - **Dec 9–10:** ingest both sources → derived JSON; graph, index, coverage classes + invariant tests.
 - **Dec 11–12:** planner + break registry + curated concepts/recodes; discriminating tests; benchmark.
 - **Dec 13–15:** Streamlit app, SPEC.md final, README, clean-clone check.
