@@ -70,6 +70,26 @@
    "weight_variable": "PERWT21F",
    "comparability_notes": "Same instrument as 2019; collected during the COVID-19 pandemic.",
    "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "wave": 2019,
+   "sampling_frame": "US civilian non-institutionalised population; one Sample Adult per family",
+   "unit_of_analysis": "person",
+   "mode": "household interview",
+   "weight_variable": "WTFA_A",
+   "comparability_notes": "First year of the redesigned questionnaire; earlier years are not comparable and are not in this graph (2017 documentation is not on the current NCHS pages). See data/raw/nhis/2019/EReval202009-508.pdf.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "wave": 2021,
+   "sampling_frame": "US civilian non-institutionalised population; one Sample Adult per family",
+   "unit_of_analysis": "person",
+   "mode": "household interview",
+   "weight_variable": "WTFA_A",
+   "comparability_notes": "Same redesigned questionnaire as 2019.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
   }
  ]
 }

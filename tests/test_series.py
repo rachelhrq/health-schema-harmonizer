@@ -112,3 +112,9 @@ def test_meps_cost_barrier_series_starts_in_2019():
 def test_meps_year_in_name_variables_link_across_waves():
     [s] = series_for(_real(), "HealthInsuranceStatus", "MEPS")
     assert [p.variable.code for p in s.points] == ["INSCOV17", "INSCOV19", "INSCOV21", "INSCOV23"]
+
+
+def test_nhis_series_covers_2019_2021_2023_with_no_break():
+    [s] = series_for(_real(), "DiabetesDiagnosis", "NHIS")
+    assert [p.variable.wave for p in s.points] == [2019, 2021, 2023]
+    assert s.breaks == () and s.confidence == 1.0

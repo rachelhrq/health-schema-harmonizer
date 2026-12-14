@@ -1189,6 +1189,410 @@
    "wave": 2019,
    "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "PHSTAT_A",
+   "label": "General health status",
+   "question_text": "Would you say your health in general is excellent, very good, good, fair, or poor? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very Good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "PHSTAT_A",
+   "label": "General health status",
+   "question_text": "Would you say your health in general is excellent, very good, good, fair, or poor? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very Good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "DIBEV_A",
+   "label": "Ever had diabetes",
+   "question_text": "Other than during pregnancy, has a doctor or other health professional EVER told you that you had diabetes? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "DIBEV_A",
+   "label": "Ever had diabetes",
+   "question_text": "Other than during pregnancy, has a doctor or other health professional EVER told you that you had diabetes? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "HYPEV_A",
+   "label": "Ever been told you had hypertension",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had hypertension, also called high blood pressure? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "HYPEV_A",
+   "label": "Ever been told you had hypertension",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had hypertension, also called high blood pressure? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "ASEV_A",
+   "label": "Ever had asthma",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had asthma? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "ASEV_A",
+   "label": "Ever had asthma",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had asthma? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "CHDEV_A",
+   "label": "Ever been told you had coronary heart disease",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had coronary heart disease? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "CHDEV_A",
+   "label": "Ever been told you had coronary heart disease",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had coronary heart disease? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "MIEV_A",
+   "label": "Ever been told you had a heart attack",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a heart attack (also called myocardial infarction)? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "MIEV_A",
+   "label": "Ever been told you had a heart attack",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a heart attack (also called myocardial infarction)? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "STREV_A",
+   "label": "Ever been told you had a stroke",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a stroke? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "STREV_A",
+   "label": "Ever been told you had a stroke",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a stroke? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "HICOV_A",
+   "label": "Have health insurance",
+   "question_text": "Are you covered by any kind of health insurance or health coverage plan? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "HICOV_A",
+   "label": "Have health insurance",
+   "question_text": "Are you covered by any kind of health insurance or health coverage plan? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "MEDNG12M_A",
+   "label": "Needed medical care but did not get it due to cost, past 12 months",
+   "question_text": "During the past 12 months, was there any time when you needed medical care, but did not get it because of the cost? (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "MEDNG12M_A",
+   "label": "Needed medical care but did not get it due to cost, past 12 months",
+   "question_text": "During the past 12 months, was there any time when you needed medical care, but did not get it because of the cost? (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
+  },
+  {
+   "survey": "NHIS",
+   "code": "AGEP_A",
+   "label": "Age of sample adult (top coded)",
+   "question_text": "Age in years; 85 means 85 or older. (wording and codes read from the 2021 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "85": "85+",
+    "97": "Refused",
+    "98": "Not Ascertained",
+    "99": "Don't Know"
+   },
+   "sentinels": [
+    97,
+    98,
+    99
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2021
+  },
+  {
+   "survey": "NHIS",
+   "code": "AGEP_A",
+   "label": "Age of sample adult (top coded)",
+   "question_text": "Age in years; 85 means 85 or older. (wording and codes read from the 2019 codebook; identical to 2023 apart from line wrapping)",
+   "value_labels": {
+    "85": "85+",
+    "97": "Refused",
+    "98": "Not Ascertained",
+    "99": "Don't Know"
+   },
+   "sentinels": [
+    97,
+    98,
+    99
+   ],
+   "unit_of_analysis": "person",
+   "wave": 2019
   }
  ],
  "edges": [
@@ -2399,6 +2803,246 @@
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
    "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "PHSTAT_A",
+   "source_wave": 2021,
+   "target": "PHSTAT_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "PHSTAT_A",
+   "source_wave": 2019,
+   "target": "PHSTAT_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "DIBEV_A",
+   "source_wave": 2021,
+   "target": "DIBEV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "DIBEV_A",
+   "source_wave": 2019,
+   "target": "DIBEV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "HYPEV_A",
+   "source_wave": 2021,
+   "target": "HYPEV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "HYPEV_A",
+   "source_wave": 2019,
+   "target": "HYPEV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "ASEV_A",
+   "source_wave": 2021,
+   "target": "ASEV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "ASEV_A",
+   "source_wave": 2019,
+   "target": "ASEV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "CHDEV_A",
+   "source_wave": 2021,
+   "target": "CHDEV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "CHDEV_A",
+   "source_wave": 2019,
+   "target": "CHDEV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "MIEV_A",
+   "source_wave": 2021,
+   "target": "MIEV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "MIEV_A",
+   "source_wave": 2019,
+   "target": "MIEV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "STREV_A",
+   "source_wave": 2021,
+   "target": "STREV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "STREV_A",
+   "source_wave": 2019,
+   "target": "STREV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "HICOV_A",
+   "source_wave": 2021,
+   "target": "HICOV_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "HICOV_A",
+   "source_wave": 2019,
+   "target": "HICOV_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "MEDNG12M_A",
+   "source_wave": 2021,
+   "target": "MEDNG12M_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "MEDNG12M_A",
+   "source_wave": 2019,
+   "target": "MEDNG12M_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "AGEP_A",
+   "source_wave": 2021,
+   "target": "AGEP_A",
+   "target_wave": 2023,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "source": "AGEP_A",
+   "source_wave": 2019,
+   "target": "AGEP_A",
+   "target_wave": 2021,
+   "confidence": 1.0,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Question text and code set identical in both years; only line wrapping differs.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
   }
  ]
 }
