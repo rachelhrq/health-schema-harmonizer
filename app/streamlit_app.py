@@ -1,10 +1,12 @@
 """Cross-Survey Health Schema Harmonizer - Streamlit interface.
 
-Three ways to explore the data, each exercising the bipartite alignment graph:
+Five ways to explore the data, each exercising the alignment graph:
 
-1. Crosswalk Finder        - Dijkstra path search between survey variables.
+1. Crosswalk Finder        - Dijkstra path search across surveys, conversions and years.
 2. Coverage & Blind Spots  - one pass over construct_to_vars.
 3. Prevalence Explorer     - recode microdata through the graph and compare surveys.
+4. Series Over Time        - one survey's variable followed back through earlier waves.
+5. Survey Islands          - connected components of the alignment graph.
 """
 from __future__ import annotations
 
@@ -16,8 +18,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "app"))
 
-from harmonizer.baseline import PairwiseMappingTable  # noqa: E402
+from harmonizer.baseline import FlatConstructIndex, PairwiseMappingTable  # noqa: E402
 from harmonizer.coverage import (  # noqa: E402
     confidence_frame,
     coverage_matrix,
@@ -26,7 +29,10 @@ from harmonizer.coverage import (  # noqa: E402
 from harmonizer.crosswalk import diagnose, find_crosswalk  # noqa: E402
 from harmonizer.export import harmonized_frame, pandas_snippet  # noqa: E402
 from harmonizer.mappings import build_graph, known_gaps  # noqa: E402
+from harmonizer.models import BASE_WAVE, AlignmentEdge, DerivationEdge  # noqa: E402
 from harmonizer.prevalence import prevalence, prevalence_frame  # noqa: E402
+from harmonizer.studies import load_studies  # noqa: E402
+from views import islands_view, series_view  # noqa: E402
 
 def _styled(df, fn):
     """Colour a table when pandas styling is available, else return it plain.
@@ -42,7 +48,7 @@ def _styled(df, fn):
 
 DERIVED = ROOT / "data" / "derived"
 FILES = {"PSID": "psid_sample.csv.gz", "BRFSS": "brfss_sample.csv.gz",
-         "MEPS": "meps_sample.csv.gz"}
+         "MEPS": "meps_sample.csv.gz", "NHIS": "nhis_sample.csv.gz"}
 
 
 @st.cache_resource
@@ -65,8 +71,9 @@ graph, gaps = load_graph()
 frames = load_frames()
 
 st.title("Cross-Survey Health Schema Harmonizer")
-st.caption("PSID 2023 · BRFSS 2023 LLCP · MEPS HC-251 — variable crosswalks, coverage gaps "
-           "and harmonized prevalence over a weighted bipartite alignment graph.")
+st.caption("PSID · BRFSS · MEPS · NHIS, 2017-2023 — variable crosswalks, coverage gaps, "
+           "harmonized prevalence and multi-year series over a weighted alignment graph.")
+studies = load_studies()
 
 with st.sidebar:
     st.header("Loaded")
@@ -81,16 +88,19 @@ with st.sidebar:
     st.metric("Alignment edges",
               sum(len(v) for v in graph.construct_to_vars.values()))
 
-tab1, tab2, tab3 = st.tabs(
-    ["Crosswalk Finder", "Coverage & Blind Spots", "Prevalence Explorer"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    ["Crosswalk Finder", "Coverage & Blind Spots", "Prevalence Explorer",
+     "Series Over Time", "Survey Islands"])
 
 # --------------------------------------------------------------- 1. crosswalk
 with tab1:
     st.subheader("Find the best route between two surveys")
+    earlier = st.checkbox("Start from an earlier wave (2017-2021)", value=False)
     col1, col2, col3, col4 = st.columns([3, 2, 2, 2])
     with col1:
         source = st.selectbox(
-            "Source variable", sorted(graph.variables),
+            "Source variable",
+            sorted(u for u, v in graph.variables.items() if earlier or v.wave == BASE_WAVE),
             format_func=lambda u: f"{u} — {graph[u].label}")
     with col2:
         target = st.selectbox("Target survey",
@@ -104,6 +114,8 @@ with tab1:
 
     paths = find_crosswalk(graph, source, target, threshold, max_hops)
     st.caption(diagnose(graph, source, target, threshold, max_hops))
+    st.caption("A route can follow a derivation (a one-way conversion such as exact age to an "
+               "age band) or lineage (the same variable in another year).")
 
     if not paths:
         st.info("No route at this depth and threshold. Lower the threshold, allow a bridge, "
@@ -112,7 +124,9 @@ with tab1:
         badge = "exact" if path.is_direct and not path.is_proxy else "proxy"
         with st.expander(
                 f"{path.target.uid} — {path.target.label}  ·  confidence "
-                f"{path.confidence:.3f}  ·  {path.hops} hops  ·  {badge}",
+                f"{path.confidence:.3f}  ·  {path.hops} hops  ·  {badge}"
+                + (f"  ·  {path.derivation_steps} derivation(s)" if path.derivation_steps else "")
+                + (f"  ·  {path.lineage_steps} lineage step(s)" if path.lineage_steps else ""),
                 expanded=path is paths[0]):
             st.code(" → ".join(path.node_uids), language=None)
             if path.is_proxy:
@@ -131,18 +145,27 @@ with tab1:
                              "label": list(var.value_labels.values())}),
                             hide_index=True)
             for edge in path.edges:
+                if isinstance(edge, AlignmentEdge):
+                    label = edge.construct.construct_id
+                elif isinstance(edge, DerivationEdge):
+                    label = (f"Derivation {edge.source.construct_id} → "
+                             f"{edge.target.construct_id}")
+                else:
+                    label = f"Lineage {edge.source.uid} → {edge.target.uid}"
                 if edge.notes:
-                    st.caption(f"**{edge.construct.construct_id}** — {edge.notes}")
+                    st.caption(f"**{label}** — {edge.notes}")
             st.download_button("Download pandas recoding snippet", pandas_snippet(path),
                                file_name=f"crosswalk_{path.source.code}_{path.target.code}.py",
                                key=f"dl-{path.target.uid}")
 
-    with st.expander("Compare with the alternative design (pairwise mapping dictionaries)"):
+    with st.expander("Compare with the alternatives (flat dictionary, pairwise tables)"):
+        flat_hits = set(FlatConstructIndex.from_graph(graph).lookup(source, target))
         table = PairwiseMappingTable.from_graph(graph)
         baseline_hits = dict(table.lookup(source, target))
         graph_hits = {p.target.uid: p.confidence for p in paths}
-        missed = sorted(set(graph_hits) - set(baseline_hits))
-        st.write(f"Pairwise table: **{len(baseline_hits)}** target(s). "
+        missed = sorted(set(graph_hits) - set(baseline_hits) - flat_hits)
+        st.write(f"Flat construct dictionary: **{len(flat_hits)}** target(s). "
+                 f"Pairwise table: **{len(baseline_hits)}** target(s). "
                  f"Graph search: **{len(graph_hits)}**.")
         if missed:
             st.success("Only the graph finds: " + ", ".join(missed))
@@ -212,3 +235,11 @@ with tab3:
                 "Download harmonized extract (CSV)",
                 harmonized_frame(graph, frames, construct).to_csv(index=False),
                 file_name=f"harmonized_{construct}.csv")
+
+# ----------------------------------------------------------------- 4. series
+with tab4:
+    series_view(graph, studies)
+
+# ----------------------------------------------------------------- 5. islands
+with tab5:
+    islands_view(graph)
