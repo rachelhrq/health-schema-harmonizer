@@ -49,12 +49,20 @@ canonical health concepts as a **weighted bipartite graph**.
 
 | Survey | File as distributed | Measured shape | Access |
 |---|---|---|---|
-| PSID 2023 | Data Center custom extract, `.xlsx` | 18 variables, individual records | psidonline.isr.umich.edu, free account |
+| PSID 2023 | Data Center custom extract, `.xlsx` | 18 variables, individual records | psidonline.isr.umich.edu, **free account required** |
 | BRFSS 2023 LLCP | `LLCP2023.ASC`, fixed-width, 874 MB | **433,323 records**, 2,111 chars/record | cdc.gov/brfss, public |
 | MEPS HC-251 | `h251.xlsx`, 73 MB | **18,919 persons x 1,374 columns** | meps.ahrq.gov, public |
 
-Derived extracts are committed (`brfss_sample.csv.gz` 2.0 MB, `meps_sample.csv.gz` 0.3 MB)
-so the test suite and the app run offline with no credentials.
+**What ships in this repository.** The BRFSS and MEPS derived extracts are committed
+(`brfss_sample.csv.gz` 2.0 MB, `meps_sample.csv.gz` 0.3 MB), so the test suite and the app
+run offline with no credentials. **PSID microdata is not committed**: PSID requires an
+account and its conditions of use do not permit redistribution. PSID is therefore fully
+present in the schema layer — all 10 health variables are mapped, cited and reachable in the
+crosswalk finder and the coverage matrix — and its microdata column appears in the
+Prevalence Explorer only after a user with a PSID account runs
+`python scripts/build_derived.py --psid` against their own Data Center extract. One test
+(`test_no_undocumented_codes_in_the_real_extracts[PSID]`) skips until that file exists, by
+design.
 
 **Fields used.** PSID individual file: `ER30001` `ER30002` `ER32000` `ER35101` `ER35102`
 `ER35103` `ER35104` `ER35265`. PSID family file: `ER84520` `ER84721` `ER84555` `ER84561`
@@ -191,7 +199,8 @@ Each clause is a test that would fail on a plausible broken implementation:
 
 ## 6. What the system found
 
-Weighted prevalence, adults 18 and over, BRFSS 2023 against MEPS 2023:
+Weighted prevalence, adults 18 and over, BRFSS 2023 against MEPS 2023 (PSID is excluded
+here because its microdata is not redistributable; see section 2.1):
 
 | Construct | BRFSS | MEPS | Ratio |
 |---|---|---|---|

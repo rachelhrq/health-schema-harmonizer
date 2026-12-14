@@ -6,7 +6,9 @@ bipartite graph; best-first search finds the highest-confidence route between su
 coverage matrix shows where a survey simply does not ask the question.
 
 Surveys: **PSID 2023**, **BRFSS 2023 LLCP** (433,323 records), **MEPS HC-251 2023**
-(18,919 persons). Nine canonical constructs, 39 variables, 27 alignment edges.
+(18,919 persons). Nine canonical constructs, 39 variables, 27 alignment edges. BRFSS and
+MEPS microdata ship with the repository; PSID's schema ships, but its microdata requires a
+free PSID account and cannot be redistributed.
 
 See [SPEC.md](SPEC.md) for the contract, the DS&A argument and the falsification line.
 
@@ -23,14 +25,17 @@ pip install -r requirements.txt
 
 ## Run the tests
 
-The committed extracts in `data/derived/` are all the tests need. No downloads, no
-credentials, no network.
+The committed BRFSS and MEPS extracts in `data/derived/` are all the tests need. No
+downloads, no credentials, no network. PSID microdata is not redistributable, so it is not
+committed; PSID's 39 mapped variables are still fully usable in the crosswalk finder and the
+coverage matrix.
 
 ```bash
 pytest -q
 ```
 
-Expect 170 passing. One test skips unless a PSID extract is present.
+Expect **170 passing, 1 skipped**. The skip is the PSID data-contract check, which runs
+only for a user who has built their own PSID extract (see "Rebuild the data from source").
 
 ## Start the interface
 
