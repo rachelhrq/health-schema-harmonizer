@@ -141,3 +141,20 @@ def test_falls_back_to_a_weaker_edge_when_the_preferred_columns_are_absent(g):
     res = prevalence(g, frames, "OutOfPocketSpending")[0]
     assert res.variable_uids == ("PSID:ER84943",)
     assert res.confidence == pytest.approx(0.75)
+
+
+def test_nhis_diabetes_prevalence_is_plausible():
+    """NHIS 2023 codebook: DIBEV_A yes 3,294 of 29,499 valid, about 11% unweighted."""
+    from pathlib import Path
+
+    import pandas as pd
+
+    from harmonizer.mappings import build_graph
+    from harmonizer.prevalence import prevalence
+
+    path = Path(__file__).resolve().parents[1] / "data" / "derived" / "nhis_sample.csv.gz"
+    if not path.exists():
+        pytest.skip("NHIS extract not built")
+    [r] = prevalence(build_graph(), {"NHIS": pd.read_csv(path)}, "DiabetesDiagnosis",
+                     min_age=18)
+    assert r.survey == "NHIS" and 0.08 <= r.weighted_estimate <= 0.14

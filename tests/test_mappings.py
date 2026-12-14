@@ -48,7 +48,7 @@ def test_confidences_are_in_the_open_unit_interval(spec):
 
 def test_graph_is_bipartite_and_populated(g):
     assert len(g) == 11 + len(g.variables)
-    assert g.surveys() == ("PSID", "BRFSS", "MEPS")  # NHIS joins in Task 3
+    assert g.surveys() == ("PSID", "BRFSS", "MEPS", "NHIS")
 
 
 def test_psid_has_no_cost_barrier_variable(g):

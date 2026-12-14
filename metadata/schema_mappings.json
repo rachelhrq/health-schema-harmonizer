@@ -1,5 +1,5 @@
 {
- "_about": "Harmonization rules for 9 health constructs plus 2 age constructs across PSID 2023, BRFSS 2023 LLCP and MEPS HC-251. Every variable's codes, labels and sentinels were verified against the distributed data files and official codebooks on 2026-12-13; see 'citation' on each edge. Sentinels are per variable, never per survey.",
+ "_about": "Harmonization rules for 9 health constructs plus 2 age constructs across PSID 2023, BRFSS 2023 LLCP, MEPS HC-251 and NHIS 2023. Every variable's codes, labels and sentinels were verified against the distributed data files and official codebooks on 2026-12-13; see 'citation' on each edge. Sentinels are per variable, never per survey.",
  "constructs": [
   {
    "construct_id": "SelfRatedHealth",
@@ -717,6 +717,198 @@
    "value_labels": {},
    "sentinels": [],
    "quantitative": true
+  },
+  {
+   "survey": "NHIS",
+   "code": "PHSTAT_A",
+   "label": "General health status",
+   "question_text": "Would you say your health in general is excellent, very good, good, fair, or poor?",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very Good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "DIBEV_A",
+   "label": "Ever had diabetes",
+   "question_text": "Other than during pregnancy, has a doctor or other health professional EVER told you that you had diabetes?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "HYPEV_A",
+   "label": "Ever been told you had hypertension",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had hypertension, also called high blood pressure?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "ASEV_A",
+   "label": "Ever had asthma",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had asthma?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "CHDEV_A",
+   "label": "Ever been told you had coronary heart disease",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had coronary heart disease?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "MIEV_A",
+   "label": "Ever been told you had a heart attack",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a heart attack (also called myocardial infarction)?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "STREV_A",
+   "label": "Ever been told you had a stroke",
+   "question_text": "Have you EVER been told by a doctor or other health professional that you had a stroke?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "HICOV_A",
+   "label": "Have health insurance",
+   "question_text": "Are you covered by any kind of health insurance or health coverage plan?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "MEDNG12M_A",
+   "label": "Needed medical care but did not get it due to cost, past 12 months",
+   "question_text": "During the past 12 months, was there any time when you needed medical care, but did not get it because of the cost?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Refused",
+    "8": "Not Ascertained",
+    "9": "Don't Know"
+   },
+   "sentinels": [
+    7,
+    8,
+    9
+   ],
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "NHIS",
+   "code": "AGEP_A",
+   "label": "Age of sample adult (top coded)",
+   "question_text": "Age in years; 85 means 85 or older.",
+   "value_labels": {
+    "85": "85+",
+    "97": "Refused",
+    "98": "Not Ascertained",
+    "99": "Don't Know"
+   },
+   "sentinels": [
+    97,
+    98,
+    99
+   ],
+   "unit_of_analysis": "person"
   }
  ],
  "edges": [
@@ -1300,6 +1492,185 @@
    },
    "notes": "Calculated five-year band; 14 is don't know, refused or missing.",
    "citation": "BRFSS 2023 codebook, _AGEG5YR"
+  },
+  {
+   "construct": "SelfRatedHealth",
+   "survey": "NHIS",
+   "source_vars": [
+    "PHSTAT_A"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "PHSTAT_A"
+   },
+   "notes": "Same five-point scale and direction as BRFSS GENHLTH.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), PHSTAT_A"
+  },
+  {
+   "construct": "DiabetesDiagnosis",
+   "survey": "NHIS",
+   "source_vars": [
+    "DIBEV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "DIBEV_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Ever told by a professional, excluding diabetes only during pregnancy; no borderline code.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), DIBEV_A"
+  },
+  {
+   "construct": "HypertensionDiagnosis",
+   "survey": "NHIS",
+   "source_vars": [
+    "HYPEV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "HYPEV_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Ever told by a professional that you had hypertension.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), HYPEV_A"
+  },
+  {
+   "construct": "AsthmaDiagnosis",
+   "survey": "NHIS",
+   "source_vars": [
+    "ASEV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ASEV_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Ever told by a professional that you had asthma.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), ASEV_A"
+  },
+  {
+   "construct": "CoronaryHeartDisease",
+   "survey": "NHIS",
+   "source_vars": [
+    "MIEV_A",
+    "CHDEV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "composite",
+   "recode": {
+    "kind": "or",
+    "terms": [
+     {
+      "on": "MIEV_A",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     },
+     {
+      "on": "CHDEV_A",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     }
+    ]
+   },
+   "notes": "Logical OR of heart attack and coronary heart disease; NHIS has no separate angina item in this mapping.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), MIEV_A, CHDEV_A"
+  },
+  {
+   "construct": "StrokeHistory",
+   "survey": "NHIS",
+   "source_vars": [
+    "STREV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "STREV_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Ever told by a professional that you had a stroke.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), STREV_A"
+  },
+  {
+   "construct": "HealthInsuranceStatus",
+   "survey": "NHIS",
+   "source_vars": [
+    "HICOV_A"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "HICOV_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Covered by any health insurance or coverage plan at the time of interview.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), HICOV_A"
+  },
+  {
+   "construct": "CostBarrierToCare",
+   "survey": "NHIS",
+   "source_vars": [
+    "MEDNG12M_A"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "MEDNG12M_A",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Needed medical care but did not get it because of cost, past 12 months; BRFSS MEDCOST1 asks about seeing a doctor.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), MEDNG12M_A"
+  },
+  {
+   "construct": "AgeYears",
+   "survey": "NHIS",
+   "source_vars": [
+    "AGEP_A"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "AGEP_A"
+   },
+   "notes": "Age in years at interview, top-coded at 85.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), AGEP_A"
   }
  ],
  "known_gaps": [
@@ -1312,6 +1683,11 @@
    "survey": "BRFSS",
    "construct": "OutOfPocketSpending",
    "reason": "BRFSS collects no dollar amounts for medical spending; MEDCOST1 records only whether cost was a barrier."
+  },
+  {
+   "survey": "NHIS",
+   "construct": "OutOfPocketSpending",
+   "reason": "Searched all 647 variable descriptions in the 2023 Sample Adult codebook for out-of-pocket, spending and expense items. Found only plan premium costs and a categorical 'problems paying medical bills' item; no annual out-of-pocket dollar amount."
   }
  ],
  "derivations": [

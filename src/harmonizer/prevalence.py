@@ -18,9 +18,9 @@ from .models import AlignmentEdge
 from .recode import BRFSS_BAND_FLOOR
 
 #: per-survey column conventions
-WEIGHT_COLUMN = {"BRFSS": "_LLCPWT", "MEPS": "PERWT23F", "PSID": "ER35265"}
-AGE_COLUMN = {"BRFSS": "_AGEG5YR", "MEPS": "AGE23X", "PSID": "ER35104"}
-SEX_COLUMN = {"BRFSS": "SEXVAR", "MEPS": "SEX", "PSID": "ER32000"}
+WEIGHT_COLUMN = {"BRFSS": "_LLCPWT", "MEPS": "PERWT23F", "PSID": "ER35265", "NHIS": "WTFA_A"}
+AGE_COLUMN = {"BRFSS": "_AGEG5YR", "MEPS": "AGE23X", "PSID": "ER35104", "NHIS": "AGEP_A"}
+SEX_COLUMN = {"BRFSS": "SEXVAR", "MEPS": "SEX", "PSID": "ER32000", "NHIS": "SEX_A"}
 
 #: Rows that count as analytic records for a survey, as ``(column, allowed values)``.
 #: PSID merges family-file health items onto every member of the family, so the reference
@@ -34,6 +34,7 @@ ANALYTIC_FRAME: dict[str, tuple[str, frozenset[int]]] = {
 
 FRAME_CAVEAT = {
     "BRFSS": "BRFSS covers non-institutionalised adults 18 and over only.",
+    "NHIS": "NHIS Sample Adult covers one civilian non-institutionalised adult 18 and over per family.",
     "MEPS": "MEPS covers all ages; several condition items are asked of adults 18 and over.",
     "PSID": "PSID estimates describe family reference persons only (ER35103 = 10); the "
             "family-file health items are merged onto every family member, so other rows "

@@ -5,7 +5,7 @@ data/derived/<survey>_sample.csv.gz, so the test suite and the Streamlit app run
 from a clean clone with no credentials and no multi-gigabyte downloads.
 
 Usage:
-    python scripts/build_derived.py --brfss --meps --psid
+    python scripts/build_derived.py --brfss --meps --psid --nhis
 """
 from __future__ import annotations
 
@@ -50,6 +50,18 @@ def build_brfss() -> None:
 def build_meps() -> None:
     from harmonizer.ingest.meps import extract_meps
     _write(extract_meps(RAW / "h251.xlsx"), "meps")
+
+
+def build_nhis() -> None:
+    from harmonizer.ingest.nhis import extract_nhis
+    df = extract_nhis(RAW / "nhis" / "2023" / "adult23csv.zip")
+    total = df["WTFA_A"].sum()
+    ratio = total / US_ADULTS_2023
+    print(f"       weight sum {total:,.0f} = {ratio:.2f}x US adults", end="")
+    if not 0.7 <= ratio <= 1.3:
+        raise SystemExit("\nABORT: WTFA_A does not sum to a plausible adult population total.")
+    print(" OK")
+    _write(df, "nhis")
 
 
 def build_psid() -> None:
@@ -111,16 +123,18 @@ def build_summary() -> None:
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    for flag in ("brfss", "meps", "psid", "summary"):
+    for flag in ("brfss", "meps", "psid", "nhis", "summary"):
         p.add_argument(f"--{flag}", action="store_true")
     a = p.parse_args()
-    if not any([a.brfss, a.meps, a.psid, a.summary]):
-        p.error("choose at least one of --brfss --meps --psid --summary")
+    if not any([a.brfss, a.meps, a.psid, a.nhis, a.summary]):
+        p.error("choose at least one of --brfss --meps --psid --nhis --summary")
     if a.brfss:
         build_brfss()
     if a.meps:
         build_meps()
     if a.psid:
         build_psid()
+    if a.nhis:
+        build_nhis()
     if a.summary:
         build_summary()
