@@ -1,0 +1,502 @@
+{
+ "paths": {
+  "BRFSS:ASTHMA3->MEPS": [
+   [
+    "MEPS:ASTHDX",
+    1.0,
+    2
+   ]
+  ],
+  "BRFSS:ASTHMA3->PSID": [
+   [
+    "PSID:ER84577",
+    0.9,
+    2
+   ]
+  ],
+  "BRFSS:BPHIGH6->MEPS": [
+   [
+    "MEPS:HIBPDX",
+    0.9025,
+    2
+   ]
+  ],
+  "BRFSS:BPHIGH6->PSID": [
+   [
+    "PSID:ER84572",
+    0.855,
+    2
+   ]
+  ],
+  "BRFSS:CVDCRHD4->MEPS": [
+   [
+    "MEPS:ANGIDX",
+    0.9025,
+    2
+   ],
+   [
+    "MEPS:CHDDX",
+    0.9025,
+    2
+   ],
+   [
+    "MEPS:MIDX",
+    0.9025,
+    2
+   ]
+  ],
+  "BRFSS:CVDCRHD4->PSID": [
+   [
+    "PSID:ER84561",
+    0.665,
+    2
+   ]
+  ],
+  "BRFSS:CVDINFR4->MEPS": [
+   [
+    "MEPS:ANGIDX",
+    0.9025,
+    2
+   ],
+   [
+    "MEPS:CHDDX",
+    0.9025,
+    2
+   ],
+   [
+    "MEPS:MIDX",
+    0.9025,
+    2
+   ]
+  ],
+  "BRFSS:CVDINFR4->PSID": [
+   [
+    "PSID:ER84561",
+    0.665,
+    2
+   ]
+  ],
+  "BRFSS:CVDSTRK3->MEPS": [
+   [
+    "MEPS:STRKDX",
+    1.0,
+    2
+   ]
+  ],
+  "BRFSS:CVDSTRK3->PSID": [
+   [
+    "PSID:ER84555",
+    0.9,
+    2
+   ]
+  ],
+  "BRFSS:DIABETE4->MEPS": [
+   [
+    "MEPS:DIABDX_M18",
+    0.9025,
+    2
+   ]
+  ],
+  "BRFSS:DIABETE4->PSID": [
+   [
+    "PSID:ER84587",
+    0.855,
+    2
+   ]
+  ],
+  "BRFSS:GENHLTH->MEPS": [
+   [
+    "MEPS:RTHLTH53",
+    0.95,
+    2
+   ]
+  ],
+  "BRFSS:GENHLTH->PSID": [
+   [
+    "PSID:ER84520",
+    1.0,
+    2
+   ]
+  ],
+  "BRFSS:MEDCOST1->MEPS": [
+   [
+    "MEPS:AFRDCA42",
+    0.855,
+    2
+   ],
+   [
+    "MEPS:INSCOV23",
+    0.3325,
+    2
+   ]
+  ],
+  "BRFSS:MEDCOST1->PSID": [
+   [
+    "PSID:ER84931",
+    0.1925,
+    2
+   ]
+  ],
+  "BRFSS:SEXVAR->MEPS": [],
+  "BRFSS:SEXVAR->PSID": [],
+  "BRFSS:_AGEG5YR->MEPS": [],
+  "BRFSS:_AGEG5YR->PSID": [],
+  "BRFSS:_HLTHPL1->MEPS": [
+   [
+    "MEPS:INSCOV23",
+    0.9025,
+    2
+   ],
+   [
+    "MEPS:AFRDCA42",
+    0.284287,
+    4
+   ]
+  ],
+  "BRFSS:_HLTHPL1->PSID": [
+   [
+    "PSID:ER84931",
+    0.5225,
+    2
+   ]
+  ],
+  "BRFSS:_LLCPWT->MEPS": [],
+  "BRFSS:_LLCPWT->PSID": [],
+  "MEPS:AFRDCA42->BRFSS": [
+   [
+    "BRFSS:MEDCOST1",
+    0.855,
+    2
+   ],
+   [
+    "BRFSS:_HLTHPL1",
+    0.284287,
+    4
+   ]
+  ],
+  "MEPS:AFRDCA42->PSID": [
+   [
+    "PSID:ER84931",
+    0.164587,
+    4
+   ]
+  ],
+  "MEPS:AGE23X->BRFSS": [],
+  "MEPS:AGE23X->PSID": [],
+  "MEPS:ANGIDX->BRFSS": [
+   [
+    "BRFSS:CVDCRHD4",
+    0.9025,
+    2
+   ],
+   [
+    "BRFSS:CVDINFR4",
+    0.9025,
+    2
+   ]
+  ],
+  "MEPS:ANGIDX->PSID": [
+   [
+    "PSID:ER84561",
+    0.665,
+    2
+   ]
+  ],
+  "MEPS:ASTHDX->BRFSS": [
+   [
+    "BRFSS:ASTHMA3",
+    1.0,
+    2
+   ]
+  ],
+  "MEPS:ASTHDX->PSID": [
+   [
+    "PSID:ER84577",
+    0.9,
+    2
+   ]
+  ],
+  "MEPS:CHDDX->BRFSS": [
+   [
+    "BRFSS:CVDCRHD4",
+    0.9025,
+    2
+   ],
+   [
+    "BRFSS:CVDINFR4",
+    0.9025,
+    2
+   ]
+  ],
+  "MEPS:CHDDX->PSID": [
+   [
+    "PSID:ER84561",
+    0.665,
+    2
+   ]
+  ],
+  "MEPS:DIABDX_M18->BRFSS": [
+   [
+    "BRFSS:DIABETE4",
+    0.9025,
+    2
+   ]
+  ],
+  "MEPS:DIABDX_M18->PSID": [
+   [
+    "PSID:ER84587",
+    0.855,
+    2
+   ]
+  ],
+  "MEPS:HIBPDX->BRFSS": [
+   [
+    "BRFSS:BPHIGH6",
+    0.9025,
+    2
+   ]
+  ],
+  "MEPS:HIBPDX->PSID": [
+   [
+    "PSID:ER84572",
+    0.855,
+    2
+   ]
+  ],
+  "MEPS:INSCOV23->BRFSS": [
+   [
+    "BRFSS:_HLTHPL1",
+    0.9025,
+    2
+   ],
+   [
+    "BRFSS:MEDCOST1",
+    0.3325,
+    2
+   ]
+  ],
+  "MEPS:INSCOV23->PSID": [
+   [
+    "PSID:ER84931",
+    0.5225,
+    2
+   ]
+  ],
+  "MEPS:MIDX->BRFSS": [
+   [
+    "BRFSS:CVDCRHD4",
+    0.9025,
+    2
+   ],
+   [
+    "BRFSS:CVDINFR4",
+    0.9025,
+    2
+   ]
+  ],
+  "MEPS:MIDX->PSID": [
+   [
+    "PSID:ER84561",
+    0.665,
+    2
+   ]
+  ],
+  "MEPS:PERWT23F->BRFSS": [],
+  "MEPS:PERWT23F->PSID": [],
+  "MEPS:RTHLTH53->BRFSS": [
+   [
+    "BRFSS:GENHLTH",
+    0.95,
+    2
+   ]
+  ],
+  "MEPS:RTHLTH53->PSID": [
+   [
+    "PSID:ER84520",
+    0.95,
+    2
+   ]
+  ],
+  "MEPS:SEX->BRFSS": [],
+  "MEPS:SEX->PSID": [],
+  "MEPS:STRKDX->BRFSS": [
+   [
+    "BRFSS:CVDSTRK3",
+    1.0,
+    2
+   ]
+  ],
+  "MEPS:STRKDX->PSID": [
+   [
+    "PSID:ER84555",
+    0.9,
+    2
+   ]
+  ],
+  "MEPS:TOTSLF23->BRFSS": [],
+  "MEPS:TOTSLF23->PSID": [
+   [
+    "PSID:ER84943",
+    0.75,
+    2
+   ],
+   [
+    "PSID:ER85747",
+    0.7,
+    2
+   ]
+  ],
+  "PSID:ER32000->BRFSS": [],
+  "PSID:ER32000->MEPS": [],
+  "PSID:ER35104->BRFSS": [],
+  "PSID:ER35104->MEPS": [],
+  "PSID:ER35265->BRFSS": [],
+  "PSID:ER35265->MEPS": [],
+  "PSID:ER84520->BRFSS": [
+   [
+    "BRFSS:GENHLTH",
+    1.0,
+    2
+   ]
+  ],
+  "PSID:ER84520->MEPS": [
+   [
+    "MEPS:RTHLTH53",
+    0.95,
+    2
+   ]
+  ],
+  "PSID:ER84555->BRFSS": [
+   [
+    "BRFSS:CVDSTRK3",
+    0.9,
+    2
+   ]
+  ],
+  "PSID:ER84555->MEPS": [
+   [
+    "MEPS:STRKDX",
+    0.9,
+    2
+   ]
+  ],
+  "PSID:ER84561->BRFSS": [
+   [
+    "BRFSS:CVDCRHD4",
+    0.665,
+    2
+   ],
+   [
+    "BRFSS:CVDINFR4",
+    0.665,
+    2
+   ]
+  ],
+  "PSID:ER84561->MEPS": [
+   [
+    "MEPS:ANGIDX",
+    0.665,
+    2
+   ],
+   [
+    "MEPS:CHDDX",
+    0.665,
+    2
+   ],
+   [
+    "MEPS:MIDX",
+    0.665,
+    2
+   ]
+  ],
+  "PSID:ER84572->BRFSS": [
+   [
+    "BRFSS:BPHIGH6",
+    0.855,
+    2
+   ]
+  ],
+  "PSID:ER84572->MEPS": [
+   [
+    "MEPS:HIBPDX",
+    0.855,
+    2
+   ]
+  ],
+  "PSID:ER84577->BRFSS": [
+   [
+    "BRFSS:ASTHMA3",
+    0.9,
+    2
+   ]
+  ],
+  "PSID:ER84577->MEPS": [
+   [
+    "MEPS:ASTHDX",
+    0.9,
+    2
+   ]
+  ],
+  "PSID:ER84587->BRFSS": [
+   [
+    "BRFSS:DIABETE4",
+    0.855,
+    2
+   ]
+  ],
+  "PSID:ER84587->MEPS": [
+   [
+    "MEPS:DIABDX_M18",
+    0.855,
+    2
+   ]
+  ],
+  "PSID:ER84721->BRFSS": [],
+  "PSID:ER84721->MEPS": [],
+  "PSID:ER84931->BRFSS": [
+   [
+    "BRFSS:_HLTHPL1",
+    0.5225,
+    2
+   ],
+   [
+    "BRFSS:MEDCOST1",
+    0.1925,
+    2
+   ]
+  ],
+  "PSID:ER84931->MEPS": [
+   [
+    "MEPS:INSCOV23",
+    0.5225,
+    2
+   ],
+   [
+    "MEPS:AFRDCA42",
+    0.164587,
+    4
+   ]
+  ],
+  "PSID:ER84943->BRFSS": [],
+  "PSID:ER84943->MEPS": [
+   [
+    "MEPS:TOTSLF23",
+    0.75,
+    2
+   ]
+  ],
+  "PSID:ER85747->BRFSS": [],
+  "PSID:ER85747->MEPS": [
+   [
+    "MEPS:TOTSLF23",
+    0.7,
+    2
+   ]
+  ]
+ },
+ "surveys": [
+  "PSID",
+  "BRFSS",
+  "MEPS"
+ ]
+}
