@@ -10,6 +10,7 @@ import pandas as pd
 
 from .crosswalk import CrosswalkPath
 from .graph import SchemaAlignmentGraph
+from .models import AlignmentEdge, DerivationEdge
 from .prevalence import WEIGHT_COLUMN, harmonize_column
 
 
@@ -59,8 +60,15 @@ def pandas_snippet(path: CrosswalkPath) -> str:
         header.append(f"# WARNING: unit mismatch, {src.unit_of_analysis} vs "
                       f"{dst.unit_of_analysis} level.")
     for edge in path.edges:
-        if edge.notes:
-            header.append(f"# {edge.construct.construct_id}: {edge.notes}")
+        if isinstance(edge, AlignmentEdge):
+            label = edge.construct.construct_id
+        elif isinstance(edge, DerivationEdge):
+            label = (f"derive {edge.source.construct_id} -> {edge.target.construct_id} "
+                     f"(information kept: {edge.confidence:.2f})")
+        else:
+            label = f"lineage {edge.source.uid} -> {edge.target.uid}"
+        if edge.notes or not isinstance(edge, AlignmentEdge):
+            header.append(f"# {label}: {edge.notes}".rstrip(": "))
     body = f'''
 import pandas as pd
 

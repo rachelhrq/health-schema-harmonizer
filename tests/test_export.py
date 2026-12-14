@@ -44,3 +44,14 @@ def test_snippet_for_a_proxy_path_warns_in_a_comment(g):
     code = pandas_snippet(path)
     compile(code, "<snippet>", "exec")
     assert "proxy" in code.lower()
+
+
+def test_snippet_for_a_derivation_route_names_the_derivation():
+    from harmonizer.crosswalk import find_crosswalk
+    from harmonizer.export import pandas_snippet
+    from harmonizer.mappings import build_graph
+    g = build_graph()
+    [path] = find_crosswalk(g, "PSID:ER35104", "BRFSS")
+    text = pandas_snippet(path)
+    assert "AgeYears" in text and "AgeBand5" in text
+    compile(text, "snippet", "exec")

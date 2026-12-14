@@ -12,7 +12,7 @@ def m():
 
 
 def test_every_construct_survey_cell_exists(m):
-    assert len(m) == 9 * len(SURVEYS)
+    assert len(m) == 11 * len(SURVEYS)
 
 
 def test_exact_cell_names_its_variable(m):
@@ -55,4 +55,4 @@ def test_matrix_frame_is_constructs_by_surveys(m):
     df = matrix_frame(m)
     assert list(df.columns) == list(SURVEYS)
     assert df.loc["CostBarrierToCare", "PSID"] == "missing"
-    assert len(df) == 9
+    assert len(df) == 11

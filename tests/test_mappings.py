@@ -22,8 +22,9 @@ def g():
     return build_graph(DEFAULT_MAPPINGS)
 
 
-def test_nine_constructs_present(spec):
-    assert len(spec["constructs"]) == 9
+def test_health_and_age_constructs_present(spec):
+    ids = {c["construct_id"] for c in spec["constructs"]}
+    assert len(spec["constructs"]) == 11 and {"AgeYears", "AgeBand5"} <= ids
 
 
 def test_every_edge_names_a_declared_construct_and_variables(spec, g):
@@ -46,8 +47,8 @@ def test_confidences_are_in_the_open_unit_interval(spec):
 
 
 def test_graph_is_bipartite_and_populated(g):
-    assert len(g) == 9 + len(g.variables)
-    assert g.surveys() == ("PSID", "BRFSS", "MEPS")
+    assert len(g) == 11 + len(g.variables)
+    assert g.surveys() == ("PSID", "BRFSS", "MEPS")  # NHIS joins in Task 3
 
 
 def test_psid_has_no_cost_barrier_variable(g):
@@ -175,3 +176,35 @@ def test_years_to_band5_boundaries(years, band):
 
 def test_derivation_registry_contains_years_to_band5():
     assert DERIVATIONS["years_to_band5"] is years_to_band5
+
+
+# ---------------------------------------------------------------- age constructs
+def test_psid_age_reaches_brfss_age_band_only_by_derivation():
+    from harmonizer.crosswalk import find_crosswalk
+    g = build_graph(DEFAULT_MAPPINGS)
+    assert "AgeBand5" in g.constructs and "AgeYears" in g.constructs
+    assert not any(v.survey == "PSID" for v in g.variables_for("AgeBand5"))
+    [p] = find_crosswalk(g, "PSID:ER35104", "BRFSS")
+    assert p.target.uid == "BRFSS:_AGEG5YR"
+    assert p.derivation_steps == 1 and p.lineage_steps == 0 and not p.is_direct
+    assert p.constructs == ("AgeYears", "AgeBand5")
+
+
+def test_band_to_years_has_no_route():
+    from harmonizer.crosswalk import find_crosswalk
+    g = build_graph(DEFAULT_MAPPINGS)
+    assert find_crosswalk(g, "BRFSS:_AGEG5YR", "PSID") == []
+    assert find_crosswalk(g, "BRFSS:_AGEG5YR", "MEPS") == []
+
+
+def test_age_derivation_transform_executes():
+    g = build_graph(DEFAULT_MAPPINGS)
+    [d] = g.derivations_from("AgeYears")
+    assert [d.transform(x) for x in (17, 18, 47, 85, None)] == [None, 1, 6, 13, None]
+
+
+def test_psid_and_meps_age_align_directly():
+    from harmonizer.crosswalk import find_crosswalk
+    g = build_graph(DEFAULT_MAPPINGS)
+    [p] = find_crosswalk(g, "PSID:ER35104", "MEPS")
+    assert p.target.uid == "MEPS:AGE23X" and p.is_direct

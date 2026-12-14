@@ -1,5 +1,5 @@
 {
- "_about": "Harmonization rules for 9 canonical health constructs across PSID 2023, BRFSS 2023 LLCP and MEPS HC-251. Every variable's codes, labels and sentinels were verified against the distributed data files and official codebooks on 2026-12-13; see 'citation' on each edge. Sentinels are per variable, never per survey.",
+ "_about": "Harmonization rules for 9 health constructs plus 2 age constructs across PSID 2023, BRFSS 2023 LLCP and MEPS HC-251. Every variable's codes, labels and sentinels were verified against the distributed data files and official codebooks on 2026-12-13; see 'citation' on each edge. Sentinels are per variable, never per survey.",
  "constructs": [
   {
    "construct_id": "SelfRatedHealth",
@@ -58,6 +58,22 @@
    "domain": "utilization",
    "data_type": "continuous",
    "description": "Annual out-of-pocket medical spending in US dollars."
+  },
+  {
+   "construct_id": "AgeYears",
+   "domain": "demographic",
+   "data_type": "continuous",
+   "description": "Exact age in completed years."
+  },
+  {
+   "construct_id": "AgeBand5",
+   "domain": "demographic",
+   "data_type": "ordinal",
+   "ordinal_range": [
+    1,
+    13
+   ],
+   "description": "Age in the BRFSS five-year bands: 1 is 18-24, 2 is 25-29, and so on to 13 for 80 or older."
   }
  ],
  "variables": [
@@ -1239,6 +1255,51 @@
    },
    "notes": "UNIT MISMATCH: family-level imputed total that includes insurance premiums, which the MEPS measure excludes; the two are not interchangeable.",
    "citation": "PSID 2023 Family File, EXPENDITURES / Health Care / total annual cost, imputed"
+  },
+  {
+   "construct": "AgeYears",
+   "survey": "PSID",
+   "source_vars": [
+    "ER35104"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "ER35104"
+   },
+   "notes": "Age in years at the 2023 interview; 1 means under two years old.",
+   "citation": "PSID IND2023ER codebook, ER35104"
+  },
+  {
+   "construct": "AgeYears",
+   "survey": "MEPS",
+   "source_vars": [
+    "AGE23X"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "AGE23X"
+   },
+   "notes": "Edited and imputed age at 12/31/2023, not at interview.",
+   "citation": "MEPS HC-251 codebook, AGE23X"
+  },
+  {
+   "construct": "AgeBand5",
+   "survey": "BRFSS",
+   "source_vars": [
+    "_AGEG5YR"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "_AGEG5YR"
+   },
+   "notes": "Calculated five-year band; 14 is don't know, refused or missing.",
+   "citation": "BRFSS 2023 codebook, _AGEG5YR"
   }
  ],
  "known_gaps": [
@@ -1251,6 +1312,15 @@
    "survey": "BRFSS",
    "construct": "OutOfPocketSpending",
    "reason": "BRFSS collects no dollar amounts for medical spending; MEDCOST1 records only whether cost was a barrier."
+  }
+ ],
+ "derivations": [
+  {
+   "source": "AgeYears",
+   "target": "AgeBand5",
+   "confidence": 1.0,
+   "transform": "years_to_band5",
+   "notes": "Exact age coarsens to a five-year band without loss for banding purposes; a band cannot be turned back into exact age, so there is no reverse edge."
   }
  ]
 }
