@@ -119,7 +119,9 @@ class Catalog:
         def add(v: Variable, via: str) -> None:
             hits.setdefault(v.var_id, SearchHit(v, via))
 
-        direct = sorted(self.index.search(query))
+        exact = query.strip().lower()
+        direct = sorted(self.index.search(query),
+                        key=lambda vid: (self.variables[vid].name.lower() != exact, vid))
         for vid in direct:
             add(self.variables[vid], "direct")
         for vid in direct:
@@ -132,7 +134,8 @@ class Catalog:
         for vid in direct:
             concept_keys.extend(self.concepts_of(vid))
         for key in dict.fromkeys(concept_keys):
-            for v in sorted(self.graph.concept_members(key, MIN_MEASURES_WEIGHT),
-                            key=lambda x: x.var_id):
+            members = [(e["weight"], v.payload) for v, e in self.graph.predecessors(key, MEASURES)
+                       if e["weight"] >= MIN_MEASURES_WEIGHT]
+            for _, v in sorted(members, key=lambda m: (-m[0], m[1].var_id)):  # best match first
                 add(v, "concept")
         return list(hits.values())
