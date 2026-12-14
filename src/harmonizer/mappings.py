@@ -2,7 +2,7 @@
 
 ``metadata/schema_mappings.json`` is the single source of truth for which variables exist,
 what their codes mean, which codes are missing, and how each survey's items roll up into the
-nine canonical constructs. Keeping it as data rather than code means a new survey is a JSON
+eleven canonical constructs. Keeping it as data rather than code means a new survey is a JSON
 edit, which is the practical face of the O(S^2) argument in the spec.
 """
 from __future__ import annotations

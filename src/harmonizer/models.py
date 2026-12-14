@@ -201,8 +201,9 @@ class LineageEdge:
         * both variables belong to the same survey (cross-survey links go through constructs);
         * ``target.wave > source.wave``: lineage only points forward in time;
         * ``0.0 < confidence <= 1.0``;
-        * ``reversible`` is False unless the change loses no information (a pure rename), so
-          search may walk the edge backward only when it is safe to.
+        * ``reversible`` requires ``kind`` of ``"same"`` or ``"rename"``: search walks an edge
+          backward only when the change is believed to lose no information. Value codes are
+          not always diffed, so ``confidence`` below 1.0 records that uncertainty.
     """
 
     source: SurveyVariable
@@ -225,6 +226,9 @@ class LineageEdge:
         if not 0.0 < float(self.confidence) <= 1.0:
             raise SchemaValidationError(
                 f"confidence must be in (0.0, 1.0], got {self.confidence}")
+        if self.reversible and self.kind not in ("same", "rename"):
+            raise SchemaValidationError(
+                f"a {self.kind!r} lineage edge changes the question and cannot be reversible")
 
     @property
     def is_break(self) -> bool:

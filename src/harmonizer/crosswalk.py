@@ -30,6 +30,7 @@ from .graph import SchemaAlignmentGraph
 from .models import (
     BASE_WAVE,
     SURVEYS,
+    WAVES,
     AlignmentEdge,
     DerivationEdge,
     LineageEdge,
@@ -156,6 +157,8 @@ def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: 
     if not graph.is_variable(source_uid):
         raise UnknownNodeError(source_uid, "expected a registered survey variable")
     wanted_wave = BASE_WAVE if target_wave is None else target_wave
+    if wanted_wave not in WAVES:
+        raise ValueError(f"unknown wave {wanted_wave!r}; expected one of {WAVES}")
 
     # cost = -ln(confidence) >= 0. The state carries both budgets, so a route that is optimal
     # under the hop limits is never discarded for a cheaper one that spent the budget.
@@ -186,7 +189,9 @@ def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: 
                 heapq.heappush(queue, (nxt_cost, nxt, nxt_state[1], nxt_state[2]))
 
     best: dict[str, tuple[float, State]] = {}
-    for state, cost in dist.items():
+    # Ties go to the state with fewer hops, then fewer lineage steps, so a zero-cost cycle
+    # can never make a direct route look like a longer one.
+    for state, cost in sorted(dist.items(), key=lambda kv: (kv[0][1], kv[0][2])):
         uid = state[0]
         if uid == source_uid or not graph.is_variable(uid):
             continue
@@ -234,6 +239,20 @@ def diagnose(graph: SchemaAlignmentGraph, source_uid: str, target_survey: str,
     if not reachable:
         return (f"no path: {source_uid} measures no construct directly and its lineage "
                 f"links do not reach {target_survey} within {max_lineage} lineage steps.")
+    wanted = BASE_WAVE if target_wave is None else target_wave
+    if min_confidence > 0.0 and find_crosswalk(graph, source_uid, target_survey, 0.0,
+                                               max_hops, target_wave, max_lineage):
+        return (f"no path: routes exist but every one is below the confidence threshold "
+                f"{min_confidence}.")
+    if find_crosswalk(graph, source_uid, target_survey, 0.0, max(max_hops, 8),
+                      target_wave, max(max_lineage, 8)):
+        return (f"no path within {max_hops} hops and {max_lineage} lineage steps; a longer "
+                f"route to {target_survey} exists, so raise the hop limit.")
+    other = [w for w in WAVES if w != wanted and find_crosswalk(
+        graph, source_uid, target_survey, 0.0, max(max_hops, 8), w, max(max_lineage, 8))]
+    if other:
+        return (f"no path to {target_survey} in {wanted}, but it is reachable in "
+                f"{', '.join(map(str, other))}; try one of those waves.")
     covered = [c for c in reachable if graph.variables_for(c, survey=target_survey)]
     if covered:
         return (f"no path: constructs {covered} reach {target_survey} but every route is "

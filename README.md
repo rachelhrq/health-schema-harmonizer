@@ -36,7 +36,7 @@ coverage matrix.
 pytest -q
 ```
 
-Expect **314 passing and 1 skipped** on a fresh clone (315 with your own PSID extract). The PSID data-contract check is skipped unless you have built
+Expect **320 passing and 1 skipped** on a fresh clone (321 with your own PSID extract). The PSID data-contract check is skipped unless you have built
 your own PSID extract (see "Rebuild the data from source").
 
 ## Start the interface
@@ -95,7 +95,7 @@ US adult population, so a misread column fails loudly instead of silently.
 ```
 SPEC.md                      the contract: claims, data, DS&A, falsification line
 AI_LOG.md                    build log
-metadata/schema_mappings.json  11 constructs, 164 variable-in-wave nodes, 39 + 1 + 115 edges, every one cited
+metadata/schema_mappings.json  11 constructs, 164 variable-in-wave nodes, 39 + 1 + 115 edges, alignment and lineage cited
 metadata/study_metadata.json   frame, unit, mode, weight and notes per survey and wave
 data/derived/                committed extracts the tests and app run on
 src/harmonizer/
@@ -114,7 +114,7 @@ src/harmonizer/
   export.py                  harmonized CSV and pandas snippets
   ingest/                    brfss.py, meps.py, psid.py, nhis.py
 app/streamlit_app.py, views.py
-tests/                       315 tests
+tests/                       321 tests
 docs/                        design, plan, benchmark
 ```
 

@@ -1,6 +1,6 @@
 # SPEC: Cross-Survey Health Schema Harmonizer
 
-*SI 507 capstone · Rachel Huang · tests: `pytest` (315, offline). Every count below was
+*SI 507 capstone · Rachel Huang · tests: `pytest` (321, offline). Every count below was
 measured from the committed extracts, not estimated.*
 
 ## 1. What the system claims to do
@@ -190,7 +190,7 @@ afford, cost-of-care and unmet-need). Neither dictionary has a rule from any PSI
 PSID:ER84931 → HealthInsuranceStatus → BRFSS:MEDCOST1 → CostBarrierToCare → MEPS:AFRDCA42
 ```
 
-at confidence 0.70 × 0.35 × 0.95 × 0.90 = 0.209, labels it a proxy, and reports the unit
+at confidence 0.55 × 0.35 × 0.95 × 0.90 = 0.165, labels it a proxy, and reports the unit
 mismatch. `test_baseline_fails_the_psid_cost_barrier_case` asserts both halves. A
 derivation case: `PSID:ER35104 → AgeYears → AgeBand5 → BRFSS:_AGEG5YR`, which exists only
 because exact age can be coarsened to a band; `test_band_to_years_has_no_route` pins that the

@@ -355,3 +355,52 @@ def test_dijkstra_matches_exhaustive_enumeration_with_derivations_and_lineage(se
                 for uid, conf in want.items():
                     assert got[uid] == pytest.approx(conf), (
                         f"seed {seed}: {source.uid}->{uid}: got {got[uid]}, best is {conf}")
+
+
+def test_tie_prefers_the_route_with_fewer_hops_and_never_revisits_a_node():
+    """A zero-cost cycle through the source gives an equal-cost 4-hop state; the 2-hop wins."""
+    g = SchemaAlignmentGraph()
+    c1, c2, c3 = con("C1"), con("C2"), con("C3")
+    s, t, w = v("PSID", "S"), v("BRFSS", "T"), v("MEPS", "V")
+    link(g, s, c1, 1.0)
+    link(g, s, c2, 0.5)
+    link(g, t, c2, 1.0)
+    link(g, w, c1, 1.0)
+    link(g, w, c3, 1.0)
+    link(g, t, c3, 0.3)
+    [path] = find_crosswalk(g, "PSID:S", "BRFSS")
+    assert len(set(path.node_uids)) == len(path.node_uids)
+    assert path.is_direct and path.hops == 2
+
+
+def test_diagnose_names_the_hop_limit_when_that_is_the_cause(g):
+    msg = diagnose(g, "PSID:ER84931", "MEPS", max_hops=1)
+    assert "hop" in msg and "blind spot" not in msg and "threshold" not in msg
+
+
+def test_diagnose_names_the_wave_when_that_is_the_cause(g):
+    msg = diagnose(g, "PSID:ER84931", "BRFSS", target_wave=2017)
+    assert "2017" in msg and "threshold" not in msg
+
+
+def test_diagnose_hop_limit_not_called_a_blind_spot():
+    g = SchemaAlignmentGraph()
+    years, band = con("AgeYears"), con("AgeBand5")
+    link(g, v("PSID", "AGE"), years, 0.95)
+    link(g, v("BRFSS", "BAND"), band, 0.95)
+    derive(g, years, band, 1.0)
+    msg = diagnose(g, "PSID:AGE", "BRFSS", max_hops=2)
+    assert "blind spot" not in msg and "hop" in msg
+
+
+def test_unknown_target_wave_is_rejected(g):
+    with pytest.raises(ValueError):
+        find_crosswalk(g, "PSID:ER84931", "BRFSS", target_wave=2018)
+
+
+def test_a_lossy_lineage_edge_cannot_be_marked_reversible():
+    from harmonizer.models import SchemaValidationError
+    old, new = vw("MEPS", "X", 2017), vw("MEPS", "X", 2019)
+    with pytest.raises(SchemaValidationError):
+        LineageEdge(old, new, 0.7, "", "t", reversible=True, kind="redesign")
+    LineageEdge(old, new, 0.9, "", "t", reversible=True, kind="rename")
