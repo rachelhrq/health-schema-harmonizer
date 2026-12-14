@@ -36,7 +36,7 @@ coverage matrix.
 pytest -q
 ```
 
-Expect **315 passing**. The PSID data-contract check is skipped unless you have built
+Expect **314 passing and 1 skipped** on a fresh clone (315 with your own PSID extract). The PSID data-contract check is skipped unless you have built
 your own PSID extract (see "Rebuild the data from source").
 
 ## Start the interface
