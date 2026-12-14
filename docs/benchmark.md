@@ -16,12 +16,12 @@ Adding one survey costs the graph `O(|U_new|)` edges into existing construct nod
 
 ## Query cost on the real catalogue
 
-Real catalogue: 39 variables, 9 constructs, 27 edges.
+Real catalogue: 164 variables, 11 constructs, 39 edges.
 
 | design | all crosswalks (s) | per query (ms) |
 |---|---|---|
-| bipartite graph, Dijkstra to depth 4 | 0.001 | 0.009 |
-| pairwise dictionaries, O(1) lookup | 0.000 | 0.001 |
+| bipartite graph, Dijkstra to depth 4 | 0.052 | 0.106 |
+| pairwise dictionaries, O(1) lookup | 0.001 | 0.001 |
 
 The pairwise table is faster per query, as the SPEC says it is. It is also wrong more often: it returns nothing whenever the author did not write the rule down, which on this catalogue is every route that needs a bridge.
 
@@ -30,6 +30,6 @@ The pairwise table is faster per query, as the SPEC says it is. It is also wrong
 | surveys | variables | graph all-queries (s) | pairwise build (s) |
 |---|---|---|---|
 | 3 | 54 | 0.003 | 0.000 |
-| 6 | 108 | 0.009 | 0.000 |
-| 12 | 216 | 0.034 | 0.002 |
-| 24 | 432 | 0.139 | 0.007 |
+| 6 | 108 | 0.013 | 0.000 |
+| 12 | 216 | 0.050 | 0.001 |
+| 24 | 432 | 0.206 | 0.005 |

@@ -1,24 +1,30 @@
 # SPEC: Cross-Survey Health Schema Harmonizer
 
-*SI 507 capstone · Rachel Huang · tests: `pytest` (175, offline). Every count below was
+*SI 507 capstone · Rachel Huang · tests: `pytest` (315, offline). Every count below was
 measured from the committed extracts, not estimated.*
 
 ## 1. What the system claims to do
 
 An interactive data harmonization and exploratory analytics application, built in Python and
-Streamlit, that resolves schema discrepancies across three nationally representative U.S.
-health surveys — **PSID**, **BRFSS** and **MEPS** — by modelling survey variables and
-canonical health concepts as a **weighted bipartite graph**.
+Streamlit, that resolves schema discrepancies across four nationally representative U.S.
+health surveys — **PSID**, **BRFSS**, **MEPS** and **NHIS** — and across four survey years
+(2017, 2019, 2021, 2023), by modelling survey variables and canonical health concepts as a
+**weighted graph**: alignment edges between variables and concepts, directed derivation edges
+between concepts, and lineage edges from a variable to its successor in the next wave.
 
 **Inputs**
 
 1. Structured variable metadata and harmonization rules (`metadata/schema_mappings.json`)
-   derived from the official PSID, BRFSS and MEPS codebooks across 9 canonical health
-   constructs: 39 variables, 27 alignment edges, 2 documented gaps.
+   derived from the official PSID, BRFSS, MEPS and NHIS codebooks: 11 constructs (9 health
+   constructs plus 2 age constructs), 164 variable-in-wave nodes (49 current-wave and 115
+   earlier-wave), 39 alignment edges, 1 derivation edge, 115 lineage edges, 3 documented gaps.
+   Study-level facts per survey and wave (frame, unit, mode, weight, comparability notes) are
+   in `metadata/study_metadata.json`.
 2. Public-use respondent microdata extracts in `data/derived/`, built from the raw downloads
    by `scripts/build_derived.py`.
-3. User queries through the Streamlit interface: source variable, target survey, minimum
-   confidence threshold, search depth, construct, and age/sex filters.
+3. User queries through the Streamlit interface: source variable (optionally from an earlier
+   wave), target survey, minimum confidence threshold, search depth, topic, and age/sex
+   filters.
 
 **Outputs**
 
@@ -27,8 +33,12 @@ canonical health concepts as a **weighted bipartite graph**.
 2. A survey coverage and blind-spot matrix marking each (construct, survey) cell *exact*,
    *composite*, *proxy* or *missing*, with the evidence for each documented gap.
 3. Harmonized prevalence per survey, computed live over respondent microdata with each
-   survey's own final weight, plus a downloadable harmonized CSV and a runnable pandas
-   recoding snippet.
+   survey's own final weight, plus a downloadable harmonized CSV and a pandas recoding
+   snippet (a skeleton for routes that include a derivation).
+4. A **series over time** per topic and survey: the variable in each wave, the confidence of
+   every link, breaks flagged below 0.8 with what changed, and the study note for each wave.
+5. **Survey islands**: groups of variables connected through shared concepts at a chosen
+   confidence threshold.
 
 **Explicit non-claims and limitations**
 
@@ -42,6 +52,10 @@ canonical health concepts as a **weighted bipartite graph**.
   confidence interval or a significance test.
 - "Exact" describes the *schema* alignment, not comparability of estimates. Section 6
   documents a case where two exact alignments differ by 2.4x.
+- Respondent microdata exists for 2023 only. Earlier waves are **metadata only**: variable
+  names, labels and lineage confidence, taken from each year's codebook. Their value codes
+  were not diffed against 2023 unless a lineage note says so, which is why same-name links are
+  0.95 and not 1.0. Section 7 lists the documents that were not available.
 
 ## 2. Data contract
 
@@ -52,9 +66,15 @@ canonical health concepts as a **weighted bipartite graph**.
 | PSID 2023 | Data Center custom extract, `.xlsx` | 18 variables, individual records | psidonline.isr.umich.edu, **free account required** |
 | BRFSS 2023 LLCP | `LLCP2023.ASC`, fixed-width, 874 MB | **433,323 records**, 2,111 chars/record | cdc.gov/brfss, public |
 | MEPS HC-251 | `h251.xlsx`, 73 MB | **18,919 persons x 1,374 columns** | meps.ahrq.gov, public |
+| NHIS 2023 Sample Adult | `adult23csv.zip`, 4.6 MB | **29,522 adults x 647 columns** | cdc.gov/nchs/nhis, public |
+
+Earlier waves (documentation only, in `data/raw/<survey>/<year>/`): BRFSS 2017 and 2019
+codebooks, and the 2021 SAS layout; MEPS HC-201, HC-216, HC-233 codebooks and documentation;
+NHIS 2019 and 2021 codebooks; PSID FAM2017ER and FAM2021ER codebooks and the Cross-Year Index.
 
 **What ships in this repository.** The BRFSS and MEPS derived extracts are committed
-(`brfss_sample.csv.gz` 2.0 MB, `meps_sample.csv.gz` 0.3 MB), so the test suite and the app
+(`brfss_sample.csv.gz` 2.0 MB, `meps_sample.csv.gz` 0.3 MB, `nhis_sample.csv.gz` 0.2 MB),
+so the test suite and the app
 run offline with no credentials. **PSID microdata is not committed**: PSID requires an
 account and its conditions of use do not permit redistributing respondent data. PSID is
 fully present in the schema layer — all 10 health variables mapped, cited and reachable in
@@ -72,6 +92,9 @@ BRFSS: `GENHLTH` `DIABETE4` `BPHIGH6` `ASTHMA3` `CVDINFR4` `CVDCRHD4` `CVDSTRK3`
 `MEDCOST1` `_AGEG5YR` `SEXVAR` `_LLCPWT` `_STATE`.
 MEPS: `DUPERSID` `RTHLTH53` `DIABDX_M18` `HIBPDX` `ASTHDX` `MIDX` `CHDDX` `ANGIDX` `STRKDX`
 `INSCOV23` `AFRDCA42` `TOTSLF23` `AGE23X` `SEX` `PERWT23F`.
+NHIS: `SEX_A` `AGEP_A` `WTFA_A` `PHSTAT_A` `DIBEV_A` `HYPEV_A` `ASEV_A` `CHDEV_A` `MIEV_A`
+`STREV_A` `HICOV_A` `MEDNG12M_A`. Every NHIS code and sentinel was read from the 2023
+codebook; `WTFA_A` sums to 258,237,552, or 1.00x the U.S. adult population.
 
 ### 2.2 Cleaning and transformation
 
@@ -80,7 +103,8 @@ before anything else. Sentinels are attached to each variable in the mapping tab
 a survey as a whole, because the same integer means different things in different variables:
 BRFSS `9` is "refused" for `DIABETE4` but the real 60–64 age band for `_AGEG5YR`. Observed
 sets are PSID `0, 8, 9` (and `999998, 999999` for dollar amounts), BRFSS `7, 9` (`14` for
-`_AGEG5YR`, `9` for `_HLTHPL1`), MEPS `-1, -7, -8, -15`.
+`_AGEG5YR`, `9` for `_HLTHPL1`), MEPS `-1, -7, -8, -15`, NHIS `7, 8, 9` (`97, 98, 99` for
+`AGEP_A`).
 
 **Canonical type coercion.**
 - Binary constructs map strictly to `{True, False, None}`. BRFSS `DIABETE4` maps
@@ -111,82 +135,129 @@ extract is either a documented label or a declared sentinel.
 
 ### 3.1 Chosen
 
-A **weighted bipartite graph** G = (U, V, E) held in dual adjacency lists
-(`var_to_constructs`, `construct_to_vars`). U holds `SurveyVariable` nodes
-(`BRFSS:DIABETE4`), V holds `HealthConstruct` nodes (`DiabetesDiagnosis`), and each edge
-carries a confidence w in (0, 1] and a deterministic `recode_fn`.
+A **weighted graph** held in adjacency lists, with three kinds of edge:
+
+- **Alignment edges** (`var_to_constructs`, `construct_to_vars`): a bipartite link from a
+  `SurveyVariable` (`BRFSS:DIABETE4`) to a `HealthConstruct` (`DiabetesDiagnosis`), carrying a
+  confidence w in (0, 1] and a deterministic `recode_fn`.
+- **Derivation edges**: directed, construct to construct, for conversions that only work one
+  way (exact age to a five-year band; never back). Each carries the information kept as w.
+- **Lineage edges**: a variable to its successor in the next wave of the same survey
+  (`MEPS:DIABDX@2017 → MEPS:DIABDX_M18@2019`). Walked backward only when marked reversible.
 
 Search is **best-first (modified Dijkstra)** maximizing the multiplicative path confidence
 ∏wᵢ, equivalently minimizing −Σ ln wᵢ. Every wᵢ ≤ 1, so each −ln wᵢ ≥ 0 and Dijkstra's
-optimality argument holds unchanged. Paths alternate partitions, resolving direct 2-hop
-crosswalks (`u_src → construct → u_dst`) and 4-hop bridges
-(`u_src → construct → u_bridge → construct → u_dst`) without ever storing a
-variable-to-variable edge.
+optimality argument holds unchanged. The search state is `(node, alignment_and_derivation_hops,
+lineage_steps)`, so crossing surveys (`max_hops`) and crossing years (`max_lineage`) spend
+separate budgets and a route that is optimal within them is never discarded.
 
-### 3.2 Alternative considered
+### 3.2 Alternatives considered
 
-**Hardcoded pairwise mapping dictionaries**: one nested dict per ordered survey pair
-(`psid_to_brfss`, `psid_to_meps`, …) with linear scans to find a match. Implemented in
-`src/harmonizer/baseline.py`, built automatically from the same graph so the comparison is
-against the strongest version of it.
+1. **A flat construct dictionary**, `construct → survey → [variables]`, implemented as
+   `FlatConstructIndex` in `src/harmonizer/baseline.py`. This is the realistic rival: one
+   entry per variable (so it scales like the graph) and an O(1) lookup for any pair sharing a
+   construct. It is built from the same graph.
+2. **Hardcoded pairwise mapping dictionaries**, one per ordered survey pair, `PairwiseMappingTable`
+   in the same module. This is the design most people reach for first.
 
 ### 3.3 Why the choice affects correctness and performance
 
-**Correctness — a case the alternative cannot resolve.** The 2023 PSID family questionnaire
-contains no item about forgoing care because of cost; searching every 2023 variable in the
-PSID Cross-Year Index for afford, cost-of-care and unmet-need returns zero matches. A
-pairwise table therefore has no rule from any PSID variable to `CostBarrierToCare` and
-returns nothing. The graph routes
+**Where the flat dictionary wins.** For two variables that share a construct it is a single
+dictionary lookup against a heap-driven search, and it is simpler. Over the 575 reachable
+(source variable, target variable) pairs in the current graph, it returns 140 directly.
+
+**What only the graph can answer** (`python scripts/graph_share.py`):
+
+| Rival | Pairs the rival misses | Share of 575 |
+|---|---|---|
+| flat construct dictionary | 435 | 75.7% |
+| flat dictionary that also keeps a successor table per variable (follows lineage) | **52** | **9.0%** |
+| v2 graph (three surveys, one year) against the flat dictionary | 4 of 72 | 5.6% |
+
+The first row is large mostly because the flat dictionary knows nothing about waves, and that
+is not a fair fight: a dictionary keyed by (survey, wave) with a successor table would follow
+lineage too. The second row is the honest number. What remains needs a **bridge** through a
+third survey (12 pairs), a **derivation** (3), a **bridge plus lineage** (29) or a
+**derivation plus lineage** (8): routes that combine two kinds of step. The graph handles every
+combination with one search; the flat design would need a purpose-built chain for each.
+
+**A correctness case from v2 that still holds.** The 2023 PSID family questionnaire contains
+no item about forgoing care because of cost (zero matches in the PSID Cross-Year Index for
+afford, cost-of-care and unmet-need). Neither dictionary has a rule from any PSID variable to
+`CostBarrierToCare`. The graph routes
 
 ```
 PSID:ER84931 → HealthInsuranceStatus → BRFSS:MEDCOST1 → CostBarrierToCare → MEPS:AFRDCA42
 ```
 
 at confidence 0.70 × 0.35 × 0.95 × 0.90 = 0.209, labels it a proxy, and reports the unit
-mismatch. `test_baseline_fails_the_psid_cost_barrier_case` asserts both halves.
+mismatch. `test_baseline_fails_the_psid_cost_barrier_case` asserts both halves. A
+derivation case: `PSID:ER35104 → AgeYears → AgeBand5 → BRFSS:_AGEG5YR`, which exists only
+because exact age can be coarsened to a band; `test_band_to_years_has_no_route` pins that the
+reverse does not.
 
-**Structural scalability.** With S surveys the pairwise design needs S(S−1) tables. Adding
-NHANES to the graph costs O(|U_new|) edges into existing construct nodes and immediately
-enables crosswalks to all S existing surveys.
+**Structural scalability.** With S surveys the pairwise design needs S(S−1) tables; the graph
+and the flat dictionary need one entry per variable. Adding a survey to the graph costs
+O(|U_new|) edges into existing construct nodes.
 
-**Complexity.** |U| variables, |V| constructs, |E| edges, N microdata rows, d̄_V mean
-construct degree, m matched targets.
+**Complexity.** |U| variable-in-wave nodes, |V| constructs, |E| edges of all three kinds, N
+microdata rows, d̄ mean degree, L the lineage budget.
 
-| Operation | Bipartite graph (chosen) | Pairwise dictionaries (alternative) |
-|---|---|---|
-| Index construction | O(\|U\| + \|V\| + \|E\|) | O(S²·\|V\|) |
-| Single crosswalk lookup | O(deg(u)·d̄_V) 2-hop; O((\|V\|+\|E\|) log \|V\|) multi-hop | O(1) when the pair exists; fails, or O(S·\|V\|) scan for proxy discovery |
-| Coverage / gap matrix | O(\|V\| + \|E\|) single pass | O(S²·\|V\|) cross-dictionary reconciliation |
-| Microdata harmonization | O(N) streaming `recode_fn` | O(N) per authored pair |
+| Operation | Graph (chosen) | Flat construct dictionary | Pairwise dictionaries |
+|---|---|---|---|
+| Index construction | O(\|U\| + \|V\| + \|E\|) | O(\|U\| + \|E\|) | O(S²·\|V\|) |
+| Direct crosswalk (shared construct) | O(deg(u)·d̄) | **O(1)** | **O(1)** when the pair exists |
+| Bridge, derivation or lineage route | O((\|V\|+\|U\|+\|E\|)·L log) best-first | not answerable | not answerable |
+| Coverage / gap matrix | O(\|V\| + \|E\|) single pass | O(\|V\| + \|E\|) | O(S²·\|V\|) |
+| Islands (components) | O(\|E\|·α(\|U\|)) union-find | same, if built | O(S²·\|V\|) |
+| Microdata harmonization | O(N) streaming `recode_fn` | O(N) | O(N) per authored pair |
 
-Measured on the real catalogue (39 variables, 27 edges): every crosswalk resolves in 0.009 ms
-per query by graph search against 0.001 ms by dictionary lookup. The dictionary is faster and
-incomplete; `docs/benchmark.md` has the full table and the synthetic scaling curve.
+Measured on the real catalogue (164 variable-in-wave nodes, 39 alignment edges): all
+crosswalks resolve in 0.106 ms per query by graph search against 0.001 ms by pairwise
+dictionary. The dictionaries are faster and answer fewer questions; `docs/benchmark.md` has
+the full table and the synthetic scaling curve. The flat dictionary was not timed.
 
 ## 4. Object-oriented design and invariants
 
 - **`SurveyVariable`** — immutable (`survey`, `code`, `label`, `question_text`,
-  `value_labels`, `sentinels`, `unit_of_analysis`).
-  *Invariant:* `uid` = `"SURVEY:CODE"` is globally unique; equality and hashing are by `uid`,
-  so metadata drift never splits one variable into two nodes.
+  `value_labels`, `sentinels`, `unit_of_analysis`, `wave`).
+  *Invariants:* `wave` is 2017, 2019, 2021 or 2023; `uid` is `"SURVEY:CODE"` for 2023 and
+  `"SURVEY:CODE@WAVE"` otherwise, globally unique; equality and hashing are by `uid`, so
+  metadata drift never splits one variable into two nodes and the same code in two waves is
+  two nodes.
 - **`HealthConstruct`** — (`construct_id`, `domain`, `data_type`, `description`,
   `ordinal_range`). *Invariant:* `data_type` is binary, ordinal or continuous; an ordinal
   construct declares its range; `validate()` is the single definition of the canonical domain.
 - **`AlignmentEdge`** — (`source_vars`, `construct`, `confidence`, `notes`, `recode_fn`,
   `kind`). *Invariants:* 0 < confidence ≤ 1; `source_vars` is non-empty and single-survey;
   `recode_fn` output lies in the construct's canonical domain or is `None`.
-- **`SchemaAlignmentGraph`** — manages `nodes_u`, `nodes_v` and both adjacency dicts.
-  *Invariant:* strict bipartiteness; `connect()` raises `BipartiteViolationError` on a U→U or
-  V→V pair.
-- **`CrosswalkPath`** — *Invariant:* `node_uids` alternates partitions and has `hops + 1`
-  entries, so `hops` is even and at least 2; `confidence` equals the product of edge weights.
+- **`LineageEdge`** — (`source`, `target`, `confidence`, `notes`, `citation`, `reversible`,
+  `kind`). *Invariants:* both variables are in one survey; `target.wave > source.wave`;
+  0 < confidence ≤ 1; `is_break` is `confidence < 0.8`; search walks it backward only when
+  `reversible`.
+- **`DerivationEdge`** — (`source`, `target`, `confidence`, `notes`, `transform`).
+  *Invariants:* the two constructs differ; 0 < confidence ≤ 1; there is no reverse edge unless
+  one is declared.
+- **`SchemaAlignmentGraph`** — both alignment adjacency dicts plus lineage and derivation
+  indexes. *Invariants:* alignment is strictly bipartite and `connect()` raises
+  `BipartiteViolationError` on a U→U or V→V pair; the only variable-to-variable edges are
+  `LineageEdge`s within one survey, added through `add_lineage`; every cross-survey link goes
+  through a construct.
+- **`CrosswalkPath`** — *Invariants:* `node_uids` starts and ends at a variable and has
+  `len(edges) + 1` entries; `confidence` equals the product of edge weights; `hops` counts
+  alignment and derivation edges and `lineage_steps` counts lineage edges, so `is_direct` is
+  true only for exactly two alignment edges and nothing else.
+- **`Series`** — one survey's variable across waves, oldest first. *Invariants:* waves strictly
+  increase; `confidence` is the product of link confidences; `breaks` are exactly the links
+  below 0.8.
 
 ## 5. Falsification line
 
-> If `SchemaAlignmentGraph.find_crosswalk(source_var, target_survey)` returns a target
-> variable whose path confidence is strictly lower than another valid path to
-> `target_survey` in the graph, permits a direct `SurveyVariable → SurveyVariable` edge
-> bypassing a `HealthConstruct`, or produces a value outside the construct's canonical domain
+> If `find_crosswalk(graph, source_var, target_survey)` returns a target variable whose path
+> confidence is strictly lower than another valid path to `target_survey` in the graph (over
+> alignment, derivation and lineage edges, within the stated budgets), permits a
+> `SurveyVariable → SurveyVariable` edge across two surveys or backward in time, bypassing a
+> `HealthConstruct`, or produces a value outside the construct's canonical domain
 > (for example a raw sentinel such as `9` or `-8` instead of `None`) when executing
 > `recode_fn` on valid survey rows, the system violates its specification.
 
@@ -194,8 +265,9 @@ Each clause is a test that would fail on a plausible broken implementation:
 
 | Clause | Test | How it discriminates |
 |---|---|---|
-| Not the best path | `test_dijkstra_matches_exhaustive_enumeration` | 50 random graphs x every source x every target survey; compares against brute-force enumeration of all simple alternating paths. A first-match or greedy search fails it. |
-| Variable→variable edge | `test_variable_to_variable_edge_raises` | `connect()` on two variables must raise `BipartiteViolationError`. |
+| Not the best path | `test_dijkstra_matches_exhaustive_enumeration` and `..._with_derivations_and_lineage` | 50 random graphs each, every source x every target survey (and two target waves for the second); compares against brute-force enumeration of all simple paths over every edge type within the budgets. A first-match or greedy search fails both. |
+| Variable→variable edge | `test_connect_still_rejects_variable_to_variable`, `test_lineage_must_stay_in_one_survey`, `test_lineage_must_move_forward_in_time` | `connect()` on two variables must raise `BipartiteViolationError`; a lineage edge across surveys or backward in time must raise `SchemaValidationError`. |
+| Nothing changed for v2 | `test_v2_paths_unchanged` | Every original three-survey result is frozen in `tests/golden/v2_paths.json` and must reproduce exactly. |
 | Sentinel escapes | `test_no_sentinel_escapes_any_recode` | Every edge fed the full cross-product of its documented codes and sentinels; every output must satisfy `construct.validate`. |
 
 ## 6. What the system found
@@ -238,7 +310,34 @@ note to the edge and surfaces it beside the estimate, and the Prevalence Explore
 warning whenever estimates diverge by more than 1.5x regardless of how confident the
 alignment is.
 
+### 6.1 Multi-year findings
+
+Lineage edges below 0.8 (breaks): MEPS 11, PSID 10, BRFSS 1, NHIS 0, out of 115. Each has a
+reason in its note and a citation:
+
+- **MEPS, every 2017 to 2019 link:** the AHRQ HC-201 documentation says the instrument design
+  changed in Spring 2018 and 2017 data were transformed to conform to the previous design, with
+  possible effects on trend analysis. Capped at 0.75. `DIABDX` to `DIABDX_M18` is 0.70: diabetes
+  was asked of persons 18 and older before 2018 and of all ages after.
+- **PSID, every 2019 to 2021 link:** PSID-2021 was the first wave with a web instrument
+  (about 40% completed on the web). Capped at 0.75.
+- **BRFSS `HLTHPLN1` to `_HLTHPLN`, 2019 to 2021:** a raw item (any health care coverage) became
+  a calculated variable (any health insurance). Related, not identical: 0.70.
+- **NHIS 2019, 2021, 2023:** question text and code sets identical for all ten mapped variables
+  (only line wrapping differs), so all links are 1.0. The 2018 to 2019 redesign is outside the
+  graph because 2017 documentation was not available.
+
 ## 7. Known gaps
+
+- **Documents that were not available.** BRFSS 2021 has no codebook, overview or comparability
+  document in `data/raw` (only the SAS layout, formats and data), so BRFSS 2021 nodes carry names
+  and labels but not question wording, and the three BRFSS links into 2021 that changed name
+  (`MEDCOST1`, `BPHIGH6`, `_HLTHPLN`) are scored 0.7 to 0.8 for that reason. PSID 2019 has no
+  FAM2019ER codebook, so its numbers come from the Cross-Year Index alone. NHIS 2017 is not on
+  the current NCHS pages, so NHIS series start in 2019.
+- **NHIS has no out-of-pocket spending item.** Searched all 647 variable descriptions in the 2023
+  Sample Adult codebook; only plan premiums and a categorical "problems paying medical bills".
+- **Earlier-wave value codes were not diffed** against 2023 except where a lineage note says so.
 
 - **PSID has no `CostBarrierToCare` item.** Verified by searching every 2023 variable in the
   PSID Cross-Year Index; zero matches for afford, cost of care or unmet need.
