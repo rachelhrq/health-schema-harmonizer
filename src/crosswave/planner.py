@@ -26,6 +26,8 @@ class PoolingPlan:
     verdict: str
     reasons: list[str] = field(default_factory=list)
     citations: list[str] = field(default_factory=list)
+    lineages: dict[str, list[Variable]] = field(default_factory=dict)
+    recodes: list = field(default_factory=list)
 
 
 def _applicable(catalog: Catalog, var: Variable, years: Coverage) -> list[Break]:
@@ -91,5 +93,7 @@ def plan(catalog: Catalog, var_ids: list[str], recodes: Iterable = ()) -> Poolin
 
     verdict = worst("safe", *verdicts)
     citations = list(dict.fromkeys(b.citation for b in all_breaks))
+    used = [r for r in recodes if {r.source_var, r.target_var} <= set(var_ids)]
+    lineages = {v: catalog.lineage(v) for v in var_ids}
     return PoolingPlan(variables, coverages, overlap, segments, all_breaks, verdict,
-                       reasons, citations)
+                       reasons, citations, lineages, used)

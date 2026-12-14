@@ -1,1 +1,26 @@
-[]
+# Hand-verified GSS -> PSID value maps. Every GSS source code (including DK/NA/IAP)
+# is a key. Targets checked against data/raw/psid/IND2023ER_codebook.pdf; GSS codes
+# against value labels in the 36797 cumulative file. Lossy steps are in `notes`.
+- concept_id: sex
+  source_var: "GSS:sex"
+  target_var: "PSID:ER32000"
+  mapping: {"1": "1", "2": "2"}
+  citation: "PSID IND2023ER codebook, ER32000 SEX OF INDIVIDUAL (1 Male, 2 Female, 9 NA); GSS sex value labels"
+- concept_id: education
+  source_var: "GSS:educ"
+  target_var: "PSID:ER30010"
+  mapping: {"0": "0", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10", "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "17", "19": "17", "20": "17", "97": "missing", "98": "missing", "99": "missing"}
+  citation: "PSID IND2023ER codebook, ER30010 YRS SCHL COMPL 68 (1-16 grades completed, 17 = at least one year postgraduate, 99 NA/DK); GSS educ value labels"
+  notes: "GSS 17-20 (1-4+ years postgraduate) collapse to PSID 17. PSID 0 mixes 'preschool' with inapplicable, so GSS 0 -> 0 is approximate."
+- concept_id: marital_status
+  source_var: "GSS:marital"
+  target_var: "PSID:ER32049"
+  mapping: {"1": "1", "2": "3", "3": "4", "4": "5", "5": "2", "9": "missing"}
+  citation: "PSID IND2023ER codebook, ER32049 LAST KNOWN MARITAL STATUS (1 Married, 2 Never married, 3 Widowed, 4 Divorced/annulment, 5 Separated, 8 NA/DK); GSS marital value labels"
+  notes: "PSID code is last known status as of ER32033's wave, not a per-interview status."
+- concept_id: employment_status
+  source_var: "GSS:wrkstat"
+  target_var: "PSID:ER30293"
+  mapping: {"0": "missing", "1": "1", "2": "1", "3": "2", "4": "3", "5": "4", "6": "7", "7": "6", "8": "8", "9": "missing"}
+  citation: "PSID IND2023ER codebook, ER30293 EMPL STATUS 79 (1 Working now, 2 Temp laid off, 3 Looking for work, 4 Retired, 5 Perm disabled, 6 Keeping house, 7 Student, 8 Other); GSS wrkstat value labels"
+  notes: "Lossy: GSS full- and part-time both -> 1; GSS 'temp not working' (illness, vacation, strike) approximated by PSID 'temporarily laid off'; PSID 5 (permanently disabled) has no GSS counterpart."
