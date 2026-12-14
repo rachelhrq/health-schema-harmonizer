@@ -101,3 +101,77 @@ def test_no_undocumented_codes_in_the_real_extracts(spec, survey, file):
         if extra:
             offenders[code] = extra
     assert not offenders, f"{survey} values absent from the mapping table: {offenders}"
+
+
+# ---------------------------------------------------------------- waves, lineage, derivations
+import json  # noqa: E402
+
+from harmonizer.models import SchemaValidationError  # noqa: E402
+from harmonizer.recode import DERIVATIONS, years_to_band5  # noqa: E402
+
+
+def _mini(tmp_path, **extra):
+    data = {
+        "constructs": [
+            {"construct_id": "AgeYears", "domain": "d", "data_type": "continuous"},
+            {"construct_id": "AgeBand5", "domain": "d", "data_type": "ordinal",
+             "ordinal_range": [1, 13]}],
+        "variables": [
+            {"survey": "BRFSS", "code": "A", "label": "a"},
+            {"survey": "BRFSS", "code": "A", "label": "a 2017", "wave": 2017}],
+        "edges": [],
+    }
+    data.update(extra)
+    path = tmp_path / "m.json"
+    path.write_text(json.dumps(data))
+    return path
+
+
+GOOD_LINEAGE = {"survey": "BRFSS", "source": "A", "source_wave": 2017, "target": "A",
+                "target_wave": 2023, "confidence": 0.9, "kind": "rename",
+                "reversible": True, "notes": "n", "citation": "codebook p1"}
+
+
+def test_build_graph_loads_lineage_and_derivations(tmp_path):
+    path = _mini(tmp_path, lineage=[GOOD_LINEAGE], derivations=[
+        {"source": "AgeYears", "target": "AgeBand5", "confidence": 1.0,
+         "transform": "years_to_band5", "notes": "n"}])
+    g = build_graph(path)
+    [edge] = g.lineage_from("BRFSS:A@2017")
+    assert edge.target.uid == "BRFSS:A" and edge.reversible and edge.kind == "rename"
+    [d] = g.derivations_from("AgeYears")
+    assert d.transform(30) == 3
+
+
+def test_lineage_naming_undeclared_variable_raises(tmp_path):
+    bad = dict(GOOD_LINEAGE, source="NOPE")
+    with pytest.raises(SchemaValidationError, match="NOPE"):
+        build_graph(_mini(tmp_path, lineage=[bad]))
+
+
+def test_lineage_without_citation_raises(tmp_path):
+    bad = dict(GOOD_LINEAGE, citation="")
+    with pytest.raises(SchemaValidationError, match="citation"):
+        build_graph(_mini(tmp_path, lineage=[bad]))
+
+
+def test_unknown_transform_name_raises(tmp_path):
+    with pytest.raises(SchemaValidationError, match="nope"):
+        build_graph(_mini(tmp_path, derivations=[
+            {"source": "AgeYears", "target": "AgeBand5", "confidence": 1.0,
+             "transform": "nope"}]))
+
+
+def test_older_wave_variable_shares_code_without_colliding(tmp_path):
+    g = build_graph(_mini(tmp_path))
+    assert "BRFSS:A" in g.variables and "BRFSS:A@2017" in g.variables
+
+
+@pytest.mark.parametrize("years,band", [(17, None), (18, 1), (24, 1), (25, 2), (79, 12),
+                                        (80, 13), (120, 13), (None, None)])
+def test_years_to_band5_boundaries(years, band):
+    assert years_to_band5(years) == band
+
+
+def test_derivation_registry_contains_years_to_band5():
+    assert DERIVATIONS["years_to_band5"] is years_to_band5

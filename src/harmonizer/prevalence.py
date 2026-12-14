@@ -15,6 +15,7 @@ import pandas as pd
 
 from .graph import SchemaAlignmentGraph
 from .models import AlignmentEdge
+from .recode import BRFSS_BAND_FLOOR
 
 #: per-survey column conventions
 WEIGHT_COLUMN = {"BRFSS": "_LLCPWT", "MEPS": "PERWT23F", "PSID": "ER35265"}
@@ -30,10 +31,6 @@ SEX_COLUMN = {"BRFSS": "SEXVAR", "MEPS": "SEX", "PSID": "ER32000"}
 ANALYTIC_FRAME: dict[str, tuple[str, frozenset[int]]] = {
     "PSID": ("ER35103", frozenset({10})),
 }
-
-#: lower bound in years of each BRFSS five-year age band (code 14 is missing)
-BRFSS_BAND_FLOOR = {1: 18, 2: 25, 3: 30, 4: 35, 5: 40, 6: 45, 7: 50, 8: 55,
-                    9: 60, 10: 65, 11: 70, 12: 75, 13: 80}
 
 FRAME_CAVEAT = {
     "BRFSS": "BRFSS covers non-institutionalised adults 18 and over only.",

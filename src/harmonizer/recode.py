@@ -120,3 +120,27 @@ def make_recode(spec: dict, variables: dict[str, dict]) -> Callable[[dict[str, A
         return money
 
     raise SchemaValidationError(f"unsupported recode kind {kind!r}")
+
+
+#: lower bound in years of each BRFSS five-year age band (code 14 is missing)
+BRFSS_BAND_FLOOR = {1: 18, 2: 25, 3: 30, 4: 35, 5: 40, 6: 45, 7: 50, 8: 55,
+                    9: 60, 10: 65, 11: 70, 12: 75, 13: 80}
+
+
+def years_to_band5(years: Any) -> int | None:
+    """Coarsen exact age in years to a BRFSS five-year band code (1-13), or ``None``.
+
+    Under 18 or missing has no band. The reverse conversion does not exist: a band cannot
+    recover exact age, which is why the derivation edge is directed.
+    """
+    try:
+        age = float(years)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(age) or age < BRFSS_BAND_FLOOR[1]:
+        return None
+    return max(code for code, floor in BRFSS_BAND_FLOOR.items() if floor <= age)
+
+
+#: transforms a derivation edge in the mapping table may name
+DERIVATIONS: dict[str, Callable[[Any], Any]] = {"years_to_band5": years_to_band5}

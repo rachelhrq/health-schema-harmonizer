@@ -12,12 +12,15 @@ from pathlib import Path
 
 from .graph import SchemaAlignmentGraph
 from .models import (
+    BASE_WAVE,
     AlignmentEdge,
+    DerivationEdge,
     HealthConstruct,
+    LineageEdge,
     SchemaValidationError,
     SurveyVariable,
 )
-from .recode import domain_guarded, make_recode
+from .recode import DERIVATIONS, domain_guarded, make_recode
 
 DEFAULT_MAPPINGS = Path(__file__).resolve().parents[2] / "metadata" / "schema_mappings.json"
 
@@ -29,6 +32,8 @@ def load_mappings(path: Path = DEFAULT_MAPPINGS) -> dict:
         if key not in data:
             raise SchemaValidationError(f"mapping file {Path(path).name} has no {key!r} section")
     data.setdefault("known_gaps", [])
+    data.setdefault("lineage", [])
+    data.setdefault("derivations", [])
     return data
 
 
@@ -50,15 +55,17 @@ def build_graph(path: Path = DEFAULT_MAPPINGS) -> SchemaAlignmentGraph:
         constructs[construct.construct_id] = construct
         graph.add_construct(construct)
 
-    variables: dict[tuple[str, str], SurveyVariable] = {}
+    variables: dict[tuple[str, str, int], SurveyVariable] = {}
     meta_by_survey: dict[str, dict[str, dict]] = {}
     for v in data["variables"]:
         variable = SurveyVariable(
             v["survey"], v["code"], v.get("label", ""), v.get("question_text", ""),
             {int(float(k)): s for k, s in v.get("value_labels", {}).items()},
-            frozenset(v.get("sentinels", ())), v.get("unit_of_analysis", "person"))
-        variables[(v["survey"], v["code"])] = variable
-        meta_by_survey.setdefault(v["survey"], {})[v["code"]] = v
+            frozenset(v.get("sentinels", ())), v.get("unit_of_analysis", "person"),
+            v.get("wave", BASE_WAVE))
+        variables[(v["survey"], v["code"], variable.wave)] = variable
+        if variable.wave == BASE_WAVE:  # earlier waves are metadata only: no recode
+            meta_by_survey.setdefault(v["survey"], {})[v["code"]] = v
         graph.add_variable(variable)
 
     for e in data["edges"]:
@@ -66,7 +73,7 @@ def build_graph(path: Path = DEFAULT_MAPPINGS) -> SchemaAlignmentGraph:
             raise SchemaValidationError(
                 f"edge names undeclared construct {e['construct']!r}")
         try:
-            sources = tuple(variables[(e["survey"], c)] for c in e["source_vars"])
+            sources = tuple(variables[(e["survey"], c, BASE_WAVE)] for c in e["source_vars"])
         except KeyError as exc:
             raise SchemaValidationError(
                 f"edge for {e['construct']} names undeclared variable {exc.args[0]}") from exc
@@ -76,6 +83,37 @@ def build_graph(path: Path = DEFAULT_MAPPINGS) -> SchemaAlignmentGraph:
             domain_guarded(make_recode(e["recode"], meta_by_survey[e["survey"]]),
                            constructs[e["construct"]]),
             e.get("kind", "exact")))
+
+    for item in data["lineage"]:
+        if not str(item.get("citation", "")).strip():
+            raise SchemaValidationError(
+                f"lineage {item.get('survey')}:{item.get('source')} has no citation")
+        try:
+            old = variables[(item["survey"], item["source"], int(item["source_wave"]))]
+            new = variables[(item["survey"], item["target"], int(item["target_wave"]))]
+        except KeyError as exc:
+            raise SchemaValidationError(
+                f"lineage names undeclared variable {exc.args[0]}") from exc
+        graph.add_lineage(LineageEdge(
+            old, new, float(item["confidence"]), item.get("notes", ""), item["citation"],
+            bool(item.get("reversible", False)), item.get("kind", "same")))
+
+    for item in data["derivations"]:
+        for key in ("source", "target"):
+            if item[key] not in constructs:
+                raise SchemaValidationError(
+                    f"derivation names undeclared construct {item[key]!r}")
+        name = item.get("transform", "")
+        if name not in DERIVATIONS:
+            raise SchemaValidationError(
+                f"derivation uses unknown transform {name!r}; known: {sorted(DERIVATIONS)}")
+        target = constructs[item["target"]]
+        fn = DERIVATIONS[name]
+        graph.add_derivation(DerivationEdge(
+            constructs[item["source"]], target, float(item["confidence"]),
+            item.get("notes", ""),
+            lambda value, fn=fn, target=target: (lambda out: out if target.validate(out)
+                                                 else None)(fn(value))))
     return graph
 
 
