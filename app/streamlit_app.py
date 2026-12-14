@@ -1,169 +1,214 @@
-"""CrossWave Streamlit interface. All logic lives in src/crosswave; this file only lays out pages."""
+"""Cross-Survey Health Schema Harmonizer - Streamlit interface.
+
+Three ways to explore the data, each exercising the bipartite alignment graph:
+
+1. Crosswalk Finder        - Dijkstra path search between survey variables.
+2. Coverage & Blind Spots  - one pass over construct_to_vars.
+3. Prevalence Explorer     - recode microdata through the graph and compare surveys.
+"""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
+import pandas as pd
+import streamlit as st
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import pandas as pd  # noqa: E402
-import streamlit as st  # noqa: E402
+from harmonizer.baseline import PairwiseMappingTable  # noqa: E402
+from harmonizer.coverage import (  # noqa: E402
+    confidence_frame,
+    coverage_matrix,
+    matrix_frame,
+)
+from harmonizer.crosswalk import diagnose, find_crosswalk  # noqa: E402
+from harmonizer.export import harmonized_frame, pandas_snippet  # noqa: E402
+from harmonizer.mappings import build_graph, known_gaps  # noqa: E402
+from harmonizer.prevalence import prevalence, prevalence_frame  # noqa: E402
 
-from crosswave.catalog import Catalog  # noqa: E402
-from crosswave.export import pandas_snippet, plan_rows  # noqa: E402
-from crosswave.planner import assess_range, plan  # noqa: E402
-from crosswave.recodes import load_recodes  # noqa: E402
+def _styled(df, fn):
+    """Colour a table when pandas styling is available, else return it plain.
 
-PAGES = ["Concept search", "Variable detail", "Pooling planner", "Insight"]
-BADGE = {"safe": ":green[SAFE]", "unverified": ":gray[UNVERIFIED]",
-         "caution": ":orange[CAUTION]", "unsafe": ":red[UNSAFE]"}
-MAX_ROWS = 500
+    Styling needs jinja2 >= 3.1; an older one is present on some systems, and a cosmetic
+    dependency must never stop the interface from starting.
+    """
+    try:
+        return df.style.map(fn)
+    except (ImportError, AttributeError):
+        return df
 
 
-@st.cache_resource(show_spinner="Loading catalog...")
-def get_catalog() -> Catalog:
-    return Catalog.load(ROOT / "data" / "derived", ROOT / "data" / "curated")
+DERIVED = ROOT / "data" / "derived"
+FILES = {"PSID": "psid_sample.csv.gz", "BRFSS": "brfss_sample.csv.gz",
+         "MEPS": "meps_sample.csv.gz"}
+
+
+@st.cache_resource
+def load_graph():
+    return build_graph(), known_gaps()
 
 
 @st.cache_data
-def get_recodes():
-    return load_recodes(ROOT / "data" / "curated" / "recodes.yaml", get_catalog())
-
-
-def span_text(cov) -> str:
-    s = cov.span()
-    return "-" if s is None else f"{s[0]}-{s[1]} ({len(cov)} yrs)"
-
-
-def root_hits(cat: Catalog, query: str, dataset: str | None = None):
-    """Search hits collapsed to one entry per PSID series (its first wave) or GSS variable."""
-    seen, out = set(), []
-    for h in cat.search(query):
-        v = h.variable
-        if dataset and v.dataset != dataset:
-            continue
-        key = f"{v.dataset}:{v.series_id}" if v.series_id else v.var_id
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(h)
+def load_frames() -> dict[str, pd.DataFrame]:
+    out = {}
+    for survey, name in FILES.items():
+        path = DERIVED / name
+        if path.exists():
+            out[survey] = pd.read_csv(path)
     return out
 
 
-def page_search(cat: Catalog) -> None:
-    st.header("Concept search")
-    st.caption("Find GSS and PSID variables for a concept. 'via' shows how each was reached: "
-               "direct label match, wave lineage, or a shared concept.")
-    q = st.text_input("Concept or label words", "relation reference person")
-    if not q.strip():
-        return
-    hits = cat.search(q)
-    if not hits:
-        st.info("No variables match those words.")
-        return
-    st.write(f"{len(hits):,} variables found" + (f" (showing first {MAX_ROWS})" if len(hits) > MAX_ROWS else ""))
-    df = pd.DataFrame([{"dataset": h.variable.dataset, "variable": h.variable.name,
-                        "label": h.variable.label, "years": span_text(h.variable.coverage),
-                        "via": h.via} for h in hits[:MAX_ROWS]])
-    for ds in ("GSS", "PSID"):
-        part = df[df.dataset == ds]
-        st.subheader(f"{ds} ({(pd.Series([h.variable.dataset for h in hits]) == ds).sum():,})")
-        st.dataframe(part.drop(columns="dataset"), hide_index=True, use_container_width=True)
+st.set_page_config(page_title="Health Schema Harmonizer", layout="wide")
+graph, gaps = load_graph()
+frames = load_frames()
 
+st.title("Cross-Survey Health Schema Harmonizer")
+st.caption("PSID 2023 · BRFSS 2023 LLCP · MEPS HC-251 — variable crosswalks, coverage gaps "
+           "and harmonized prevalence over a weighted bipartite alignment graph.")
 
-def page_detail(cat: Catalog) -> None:
-    st.header("Variable detail")
-    q = st.text_input("Find a variable", "educ", key="detail_q")
-    hits = root_hits(cat, q)[:200]
-    if not hits:
-        st.info("No variables match.")
-        return
-    choice = st.selectbox("Variable", [h.variable.var_id for h in hits],
-                          format_func=lambda i: f"{i} - {cat.variables[i].label[:70]}")
-    chain = cat.lineage(choice)
-    cov = cat.coverage_of(choice)
-    st.subheader(chain[0].label if len(chain) == 1 else f"{chain[-1].label} ({len(chain)} waves)")
-    st.write(f"Years asked: {span_text(cov)}")
-    st.dataframe(pd.DataFrame([{"year": y, "name": v.name, "label": v.label}
-                               for v in chain for y in v.coverage]), hide_index=True,
-                 use_container_width=True)
-    st.bar_chart(pd.Series(1, index=cov.years, name="asked"))
-    verdict, brks = assess_range(cat, choice, cov)
-    st.write(f"Whole-range verdict: {BADGE[verdict]}")
-    for b in brks:
-        st.markdown(f"- **{b.year} {b.kind} ({b.severity})**: {b.description}  \n  _Source: {b.citation}_")
-    if cat.value_labels.get(choice):
-        with st.expander("Value labels"):
-            st.json(cat.value_labels[choice])
+with st.sidebar:
+    st.header("Loaded")
+    for survey in FILES:
+        if survey in frames:
+            st.success(f"{survey}: {len(frames[survey]):,} records")
+        else:
+            st.warning(f"{survey}: extract not built")
+    st.divider()
+    st.metric("Variables", len(graph.variables))
+    st.metric("Constructs", len(graph.constructs))
+    st.metric("Alignment edges",
+              sum(len(v) for v in graph.construct_to_vars.values()))
 
+tab1, tab2, tab3 = st.tabs(
+    ["Crosswalk Finder", "Coverage & Blind Spots", "Prevalence Explorer"])
 
-def page_planner(cat: Catalog) -> None:
-    st.header("Pooling planner")
-    cols = st.columns(2)
-    picks = []
-    for col, ds, default in zip(cols, ("GSS", "PSID"), ("educ", "years school completed")):
-        with col:
-            q = st.text_input(f"{ds} variable search", default, key=f"plan_{ds}")
-            hits = root_hits(cat, q, ds)[:100]
-            if not hits:
-                st.info(f"No {ds} variable matches.")
-                return
-            picks.append(st.selectbox(f"{ds} variable", [h.variable.var_id for h in hits],
-                                      key=f"pick_{ds}",
-                                      format_func=lambda i: f"{i} - {cat.variables[i].label[:50]}"))
-    p = plan(cat, picks, get_recodes())
-    st.subheader(f"Verdict: {BADGE[p.verdict]}")
-    st.write(f"Overlap window: {span_text(p.overlap)}"
-             + (f" - years {p.overlap.years}" if 0 < len(p.overlap) <= 40 else ""))
-    for vid, segs in p.segments.items():
-        if segs:
-            st.write(f"{vid} poolable segments: " + " | ".join(span_text(s) for s in segs))
-    if p.reasons:
-        st.markdown("**Reasons**")
-        for r in p.reasons:
-            st.markdown(f"- {r}")
-    for m in p.recodes:
-        with st.expander(f"Recode map {m.source_var} -> {m.target_var}"):
-            st.json(m.mapping)
-            st.caption(f"{m.citation}. {m.notes}")
-    rows = plan_rows(p)
-    st.download_button("Download CSV", pd.DataFrame(rows).to_csv(index=False), "crosswave_plan.csv",
-                       "text/csv")
-    st.code(pandas_snippet(p), language="python")
+# --------------------------------------------------------------- 1. crosswalk
+with tab1:
+    st.subheader("Find the best route between two surveys")
+    col1, col2, col3, col4 = st.columns([3, 2, 2, 2])
+    with col1:
+        source = st.selectbox(
+            "Source variable", sorted(graph.variables),
+            format_func=lambda u: f"{u} — {graph[u].label}")
+    with col2:
+        target = st.selectbox("Target survey",
+                              [s for s in graph.surveys() if s != source.split(":")[0]])
+    with col3:
+        threshold = st.slider("Minimum edge confidence", 0.0, 1.0, 0.0, 0.05)
+    with col4:
+        max_hops = st.radio("Search depth", [2, 4],
+                            format_func=lambda h: "Direct only" if h == 2 else "Allow bridge",
+                            index=1, horizontal=True)
 
+    paths = find_crosswalk(graph, source, target, threshold, max_hops)
+    st.caption(diagnose(graph, source, target, threshold, max_hops))
 
-def page_insight(cat: Catalog) -> None:
-    st.header("Insight: how much of each concept is safe to pool?")
-    st.caption("For each curated concept: the share of its variable series whose full year range "
-               "crosses a documented break (so a keyword search would present them as poolable).")
-    rows = []
-    for cid, c in cat.concepts.items():
-        for ds in ("GSS", "PSID"):
-            seen = {}
-            for v in cat.graph.concept_members(f"concept:{cid}", 0.3):
-                if v.dataset == ds:
-                    seen.setdefault(v.series_id or v.var_id, v)
-            n = len(seen)
-            flagged = sum(assess_range(cat, v.var_id, cat.coverage_of(v.var_id))[0] != "safe"
-                          for v in seen.values())
-            if n:
-                rows.append({"concept": c.label, "dataset": ds, "series": n, "flagged": flagged,
-                             "share flagged": round(flagged / n, 2)})
-    df = pd.DataFrame(rows)
-    st.dataframe(df, hide_index=True, use_container_width=True)
-    if not df.empty:
-        st.bar_chart(df.pivot(index="concept", columns="dataset", values="share flagged"))
+    if not paths:
+        st.info("No route at this depth and threshold. Lower the threshold, allow a bridge, "
+                "or check the Coverage tab — this may be a genuine blind spot.")
+    for path in paths:
+        badge = "exact" if path.is_direct and not path.is_proxy else "proxy"
+        with st.expander(
+                f"{path.target.uid} — {path.target.label}  ·  confidence "
+                f"{path.confidence:.3f}  ·  {path.hops} hops  ·  {badge}",
+                expanded=path is paths[0]):
+            st.code(" → ".join(path.node_uids), language=None)
+            if path.is_proxy:
+                st.warning("Proxy route: these variables do not measure the same thing.")
+            if path.unit_mismatch:
+                st.error(f"Unit mismatch: {path.source.unit_of_analysis} vs "
+                         f"{path.target.unit_of_analysis} level.")
+            left, right = st.columns(2)
+            for col, var in ((left, path.source), (right, path.target)):
+                with col:
+                    st.markdown(f"**{var.uid}** — {var.label}")
+                    st.write(var.question_text or "_no question text_")
+                    if var.value_labels:
+                        st.dataframe(pd.DataFrame(
+                            {"code": list(var.value_labels),
+                             "label": list(var.value_labels.values())}),
+                            hide_index=True)
+            for edge in path.edges:
+                if edge.notes:
+                    st.caption(f"**{edge.construct.construct_id}** — {edge.notes}")
+            st.download_button("Download pandas recoding snippet", pandas_snippet(path),
+                               file_name=f"crosswalk_{path.source.code}_{path.target.code}.py",
+                               key=f"dl-{path.target.uid}")
 
+    with st.expander("Compare with the alternative design (pairwise mapping dictionaries)"):
+        table = PairwiseMappingTable.from_graph(graph)
+        baseline_hits = dict(table.lookup(source, target))
+        graph_hits = {p.target.uid: p.confidence for p in paths}
+        missed = sorted(set(graph_hits) - set(baseline_hits))
+        st.write(f"Pairwise table: **{len(baseline_hits)}** target(s). "
+                 f"Graph search: **{len(graph_hits)}**.")
+        if missed:
+            st.success("Only the graph finds: " + ", ".join(missed))
+        else:
+            st.info("Both designs agree on this query; the difference appears where a "
+                    "survey lacks the construct entirely.")
 
-def main() -> None:
-    st.set_page_config(page_title="CrossWave", layout="wide")
-    st.sidebar.title("CrossWave")
-    st.sidebar.caption("GSS x PSID variable discovery and pooling safety")
-    page = st.sidebar.radio("Page", PAGES)
-    cat = get_catalog()
-    {"Concept search": page_search, "Variable detail": page_detail,
-     "Pooling planner": page_planner, "Insight": page_insight}[page](cat)
+# ---------------------------------------------------------------- 2. coverage
+with tab2:
+    st.subheader("Which survey measures what")
+    matrix = coverage_matrix(graph, gaps)
+    palette = {"exact": "background-color:#1b5e20;color:white",
+               "composite": "background-color:#2e5c8a;color:white",
+               "proxy": "background-color:#8a6d1f;color:white",
+               "missing": "background-color:#7a1f1f;color:white"}
+    st.dataframe(_styled(matrix_frame(matrix),
+                         lambda v: palette.get(v, "")))
+    st.caption("exact = one matching item · composite = several items combined · "
+               "proxy = weaker stand-in · missing = the survey does not ask it")
 
+    st.markdown("#### Best alignment confidence")
+    st.dataframe(confidence_frame(matrix).style.format("{:.2f}").background_gradient(
+        cmap="Greens", vmin=0, vmax=1))
 
-main()
+    st.markdown("#### Documented blind spots")
+    for gap in gaps:
+        st.error(f"**{gap['survey']} has no {gap['construct']}** — {gap['reason']}")
+
+# -------------------------------------------------------------- 3. prevalence
+with tab3:
+    st.subheader("Harmonized prevalence across surveys")
+    if not frames:
+        st.warning("No microdata extracts found. Run `python scripts/build_derived.py "
+                   "--brfss --meps --psid` first.")
+    else:
+        c1, c2, c3, c4 = st.columns([3, 2, 2, 2])
+        with c1:
+            construct = st.selectbox("Construct", sorted(graph.constructs))
+        with c2:
+            min_age = st.number_input("Minimum age", 0, 100, 18)
+        with c3:
+            max_age = st.number_input("Maximum age", 0, 120, 120)
+        with c4:
+            sex = st.selectbox("Sex", [None, 1, 2],
+                               format_func=lambda s: {None: "All", 1: "Male",
+                                                      2: "Female"}[s])
+        results = prevalence(graph, frames, construct, min_age=min_age or None,
+                             max_age=max_age if max_age < 120 else None, sex=sex)
+        if not results:
+            st.info(f"No survey in the loaded extracts measures {construct}.")
+        else:
+            table = prevalence_frame(results)
+            st.dataframe(table, hide_index=True)
+            chart = table.set_index("survey")["weighted"].dropna()
+            if len(chart):
+                st.bar_chart(chart)
+            spread = chart.max() / chart.min() if len(chart) > 1 and chart.min() > 0 else None
+            if spread and spread > 1.5:
+                st.error(f"Estimates differ by {spread:.1f}x across surveys even though the "
+                         "schema alignment is high. Read the caveats before comparing.")
+            for r in results:
+                with st.expander(f"{r.survey} — {', '.join(r.variable_uids)} "
+                                 f"(n={r.n:,}, confidence {r.confidence:.2f})"):
+                    for caveat in r.caveats:
+                        st.caption(f"• {caveat}")
+            st.download_button(
+                "Download harmonized extract (CSV)",
+                harmonized_frame(graph, frames, construct).to_csv(index=False),
+                file_name=f"harmonized_{construct}.csv")

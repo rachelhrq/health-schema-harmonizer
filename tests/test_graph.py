@@ -1,64 +1,97 @@
+"""SchemaAlignmentGraph structure and the strict-bipartiteness invariant."""
 import pytest
-from crosswave.graph import Graph, MEASURES, NEXT_WAVE
-from crosswave.models import Concept, Coverage, Variable
+
+from harmonizer.graph import SchemaAlignmentGraph
+from harmonizer.models import (
+    AlignmentEdge,
+    BipartiteViolationError,
+    HealthConstruct,
+    SurveyVariable,
+)
+
+DIAB = HealthConstruct("DiabetesDiagnosis", "chronic", "binary", "ever diagnosed")
+INS = HealthConstruct("HealthInsuranceStatus", "access", "binary", "currently covered")
+B_DIAB = SurveyVariable("BRFSS", "DIABETE4", "ever told diabetes")
+M_DIAB = SurveyVariable("MEPS", "DIABDX_M18", "diabetes diagnosis")
+B_INS = SurveyVariable("BRFSS", "_HLTHPL1", "has health plan")
 
 
-def _v(ds, name, year, series="S1"):
-    return Variable(f"{ds}:{name}", ds, name, name, Coverage([year]), series)
+def edge(var, construct, w=0.9, kind="exact"):
+    return AlignmentEdge((var,), construct, w, "note", lambda row: None, kind)
 
 
-def _chain():
-    g = Graph()
-    vs = [_v("PSID", "ER1", 1968), _v("PSID", "ER2", 1969), _v("PSID", "ER3", 1970)]
-    for v in vs:
-        g.add_vertex(v.var_id, "variable", v)
-    g.add_edge("PSID:ER1", "PSID:ER2", NEXT_WAVE)
-    g.add_edge("PSID:ER2", "PSID:ER3", NEXT_WAVE)
-    return g, vs
+@pytest.fixture
+def g():
+    graph = SchemaAlignmentGraph()
+    graph.add_edge(edge(B_DIAB, DIAB, 0.95))
+    graph.add_edge(edge(M_DIAB, DIAB, 0.90))
+    graph.add_edge(edge(B_INS, INS, 0.80))
+    return graph
 
 
-def test_lineage_from_middle_returns_full_chain():
-    g, vs = _chain()
-    assert [v.name for v in g.lineage("PSID:ER2")] == ["ER1", "ER2", "ER3"]
+def test_add_edge_registers_both_directions(g):
+    assert [e.survey for e in g.edges_from_variable("BRFSS:DIABETE4")] == ["BRFSS"]
+    uids = {e.source_vars[0].uid for e in g.edges_from_construct("DiabetesDiagnosis")}
+    assert uids == {"BRFSS:DIABETE4", "MEPS:DIABDX_M18"}
 
 
-def test_next_wave_must_increase_year():
-    g, _ = _chain()
-    with pytest.raises(ValueError):
-        g.add_edge("PSID:ER3", "PSID:ER1", NEXT_WAVE)
+def test_add_edge_auto_registers_nodes(g):
+    assert "BRFSS:DIABETE4" in g and "DiabetesDiagnosis" in g
 
 
-def test_next_wave_rejects_cross_dataset():
-    g, _ = _chain()
-    other = _v("GSS", "educ", 1990)
-    g.add_vertex(other.var_id, "variable", other)
-    with pytest.raises(ValueError):
-        g.add_edge("PSID:ER3", "GSS:educ", NEXT_WAVE)
+def test_variable_to_variable_edge_raises(g):
+    with pytest.raises(BipartiteViolationError):
+        g.connect("BRFSS:DIABETE4", "MEPS:DIABDX_M18", 0.9)
 
 
-def test_measures_only_variable_to_concept():
-    g, _ = _chain()
-    c = Concept("education", "Education", ("education",))
-    g.add_vertex("concept:education", "concept", c)
-    g.add_edge("PSID:ER1", "concept:education", MEASURES, 0.5)
-    with pytest.raises(ValueError):
-        g.add_edge("concept:education", "PSID:ER1", MEASURES)
-    with pytest.raises(ValueError):
-        g.add_edge("PSID:ER1", "PSID:ER2", MEASURES)
+def test_construct_to_construct_edge_raises(g):
+    with pytest.raises(BipartiteViolationError):
+        g.connect("DiabetesDiagnosis", "HealthInsuranceStatus", 0.9)
 
 
-def test_concept_members_respects_min_weight():
-    g, vs = _chain()
-    g.add_vertex("concept:x", "concept", Concept("x", "X", ("x",)))
-    g.add_edge("PSID:ER1", "concept:x", MEASURES, 0.3)
-    g.add_edge("PSID:ER2", "concept:x", MEASURES, 0.9)
-    assert [v.name for v in g.concept_members("concept:x", 0.5)] == ["ER2"]
-    assert len(g.concept_members("concept:x")) == 2
+def test_connect_variable_to_construct_is_allowed(g):
+    g.connect("BRFSS:_HLTHPL1", "DiabetesDiagnosis", 0.2, kind="proxy")
+    assert any(e.confidence == 0.2 for e in g.edges_from_variable("BRFSS:_HLTHPL1"))
 
 
-def test_no_cycles_possible():
-    g, _ = _chain()
-    with pytest.raises(ValueError):
-        g.add_edge("PSID:ER3", "PSID:ER2", NEXT_WAVE)
-    with pytest.raises(ValueError):
-        g.add_edge("PSID:ER2", "PSID:ER2", NEXT_WAVE)
+def test_len_counts_every_node(g):
+    assert len(g) == 5  # 3 variables + 2 constructs
+
+
+def test_getitem_returns_node_and_raises_on_unknown(g):
+    assert g["BRFSS:DIABETE4"].code == "DIABETE4"
+    assert g["DiabetesDiagnosis"].data_type == "binary"
+    with pytest.raises(KeyError):
+        g["BRFSS:NOPE"]
+
+
+def test_iter_yields_all_node_uids(g):
+    assert len({n.uid for n in g}) == 5
+
+
+def test_variables_for_filters_by_survey(g):
+    got = g.variables_for("DiabetesDiagnosis", survey="MEPS")
+    assert [v.uid for v in got] == ["MEPS:DIABDX_M18"]
+
+
+def test_variables_for_respects_min_confidence(g):
+    assert g.variables_for("DiabetesDiagnosis", min_confidence=0.93) == [B_DIAB]
+    assert g.variables_for("DiabetesDiagnosis", min_confidence=0.99) == []
+
+
+def test_constructs_for_variable(g):
+    assert [c.construct_id for c in g.constructs_for("BRFSS:_HLTHPL1")] == ["HealthInsuranceStatus"]
+
+
+def test_duplicate_variable_does_not_split_node(g):
+    g.add_edge(edge(SurveyVariable("BRFSS", "DIABETE4", "a different label"), INS, 0.3))
+    assert len(g) == 5
+    assert len(g.edges_from_variable("BRFSS:DIABETE4")) == 2
+
+
+def test_surveys_present(g):
+    assert g.surveys() == ("BRFSS", "MEPS")
+
+
+def test_edges_from_unknown_node_is_empty(g):
+    assert g.edges_from_variable("PSID:ER99999") == []

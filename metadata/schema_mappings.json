@@ -1,0 +1,1256 @@
+{
+ "_about": "Harmonization rules for 9 canonical health constructs across PSID 2023, BRFSS 2023 LLCP and MEPS HC-251. Every variable's codes, labels and sentinels were verified against the distributed data files and official codebooks on 2026-12-13; see 'citation' on each edge. Sentinels are per variable, never per survey.",
+ "constructs": [
+  {
+   "construct_id": "SelfRatedHealth",
+   "domain": "general_health",
+   "data_type": "ordinal",
+   "ordinal_range": [
+    1,
+    5
+   ],
+   "description": "Self-reported general health, 1 Excellent to 5 Poor."
+  },
+  {
+   "construct_id": "DiabetesDiagnosis",
+   "domain": "chronic_condition",
+   "data_type": "binary",
+   "description": "Ever told by a health professional that the person has diabetes."
+  },
+  {
+   "construct_id": "HypertensionDiagnosis",
+   "domain": "chronic_condition",
+   "data_type": "binary",
+   "description": "Ever told by a health professional that the person has high blood pressure."
+  },
+  {
+   "construct_id": "AsthmaDiagnosis",
+   "domain": "chronic_condition",
+   "data_type": "binary",
+   "description": "Ever told by a health professional that the person has asthma."
+  },
+  {
+   "construct_id": "CoronaryHeartDisease",
+   "domain": "chronic_condition",
+   "data_type": "binary",
+   "description": "Ever told of myocardial infarction, coronary heart disease or angina."
+  },
+  {
+   "construct_id": "StrokeHistory",
+   "domain": "chronic_condition",
+   "data_type": "binary",
+   "description": "Ever told by a health professional that the person had a stroke."
+  },
+  {
+   "construct_id": "HealthInsuranceStatus",
+   "domain": "access",
+   "data_type": "binary",
+   "description": "Currently covered by any health insurance."
+  },
+  {
+   "construct_id": "CostBarrierToCare",
+   "domain": "access",
+   "data_type": "binary",
+   "description": "Needed medical care in the past 12 months but could not get it because of cost."
+  },
+  {
+   "construct_id": "OutOfPocketSpending",
+   "domain": "utilization",
+   "data_type": "continuous",
+   "description": "Annual out-of-pocket medical spending in US dollars."
+  }
+ ],
+ "variables": [
+  {
+   "survey": "BRFSS",
+   "code": "GENHLTH",
+   "label": "General health",
+   "question_text": "Would you say that in general your health is...",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "DIABETE4",
+   "label": "Ever told you had diabetes",
+   "question_text": "(Ever told) (you had) diabetes?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "Yes, but female told only during pregnancy",
+    "3": "No",
+    "4": "No, pre-diabetes or borderline diabetes",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "BPHIGH6",
+   "label": "Ever told blood pressure high",
+   "question_text": "Have you ever been told by a doctor, nurse or other health professional that you have high blood pressure?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "Yes, but female told only during pregnancy",
+    "3": "No",
+    "4": "Told borderline or pre-hypertensive",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "ASTHMA3",
+   "label": "Ever told you had asthma",
+   "question_text": "(Ever told) (you had) asthma?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDINFR4",
+   "label": "Ever diagnosed with heart attack",
+   "question_text": "(Ever told) (you had) a heart attack, also called a myocardial infarction?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDCRHD4",
+   "label": "Ever diagnosed with angina or coronary heart disease",
+   "question_text": "(Ever told) (you had) angina or coronary heart disease?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDSTRK3",
+   "label": "Ever diagnosed with a stroke",
+   "question_text": "(Ever told) (you had) a stroke?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_HLTHPL1",
+   "label": "Have any health insurance (calculated)",
+   "question_text": "Adults who had some form of health insurance.",
+   "value_labels": {
+    "1": "Have some form of insurance",
+    "2": "Do not have some form of health insurance",
+    "9": "Don't know/Refused/Missing"
+   },
+   "sentinels": [
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "MEDCOST1",
+   "label": "Could not see doctor because of cost",
+   "question_text": "Was there a time in the past 12 months when you needed to see a doctor but could not because you could not afford it?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "7": "Don't know/Not sure",
+    "9": "Refused"
+   },
+   "sentinels": [
+    7,
+    9
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_AGEG5YR",
+   "label": "Five-year age categories",
+   "question_text": "Fourteen-level age category.",
+   "value_labels": {
+    "1": "18-24",
+    "2": "25-29",
+    "3": "30-34",
+    "4": "35-39",
+    "5": "40-44",
+    "6": "45-49",
+    "7": "50-54",
+    "8": "55-59",
+    "9": "60-64",
+    "10": "65-69",
+    "11": "70-74",
+    "12": "75-79",
+    "13": "80 or older",
+    "14": "Don't know/Refused/Missing"
+   },
+   "sentinels": [
+    14
+   ]
+  },
+  {
+   "survey": "BRFSS",
+   "code": "SEXVAR",
+   "label": "Sex of respondent",
+   "question_text": "Sex of respondent.",
+   "value_labels": {
+    "1": "Male",
+    "2": "Female"
+   },
+   "sentinels": []
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_LLCPWT",
+   "label": "Final weight",
+   "question_text": "Final combined landline and cell-phone weight.",
+   "value_labels": {},
+   "sentinels": [],
+   "quantitative": true
+  },
+  {
+   "survey": "MEPS",
+   "code": "RTHLTH53",
+   "label": "Perceived health status, round 5/3",
+   "question_text": "In general, compared to other people of the same age, would you say that health is excellent, very good, good, fair or poor?",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "-1": "Inapplicable",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "DIABDX_M18",
+   "label": "Diabetes diagnosis (18+)",
+   "question_text": "Has a doctor ever told you that you have diabetes or sugar diabetes?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "HIBPDX",
+   "label": "High blood pressure diagnosis",
+   "question_text": "Have you ever been told by a doctor or other health professional that you had high blood pressure?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "ASTHDX",
+   "label": "Asthma diagnosis",
+   "question_text": "Have you ever been told by a doctor or other health professional that you had asthma?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "MIDX",
+   "label": "Heart attack (MI) diagnosis",
+   "question_text": "Have you ever been told you had a heart attack or myocardial infarction?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "CHDDX",
+   "label": "Coronary heart disease diagnosis",
+   "question_text": "Have you ever been told you had coronary heart disease?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "ANGIDX",
+   "label": "Angina diagnosis",
+   "question_text": "Have you ever been told you had angina or angina pectoris?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "STRKDX",
+   "label": "Stroke diagnosis",
+   "question_text": "Have you ever been told you had a stroke?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable (under 18)",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "INSCOV23",
+   "label": "Health insurance coverage indicator 2023",
+   "question_text": "Summary insurance status over 2023.",
+   "value_labels": {
+    "1": "Any private insurance",
+    "2": "Public only",
+    "3": "Uninsured all year"
+   },
+   "sentinels": []
+  },
+  {
+   "survey": "MEPS",
+   "code": "AFRDCA42",
+   "label": "Could not afford medical care, round 4/2",
+   "question_text": "Was there any time when you needed medical care but did not get it because you could not afford it?",
+   "value_labels": {
+    "1": "Yes",
+    "2": "No",
+    "-1": "Inapplicable",
+    "-7": "Refused",
+    "-8": "Don't know",
+    "-15": "Cannot be computed"
+   },
+   "sentinels": [
+    -1,
+    -7,
+    -8,
+    -15
+   ]
+  },
+  {
+   "survey": "MEPS",
+   "code": "TOTSLF23",
+   "label": "Total amount paid by self or family, 2023",
+   "question_text": "Sum of out-of-pocket payments across all event types in 2023.",
+   "value_labels": {},
+   "sentinels": [],
+   "quantitative": true
+  },
+  {
+   "survey": "MEPS",
+   "code": "AGE23X",
+   "label": "Age as of 12/31/2023",
+   "question_text": "Edited and imputed age at the end of the year.",
+   "value_labels": {
+    "-1": "Inapplicable"
+   },
+   "sentinels": [
+    -1
+   ],
+   "quantitative": true
+  },
+  {
+   "survey": "MEPS",
+   "code": "SEX",
+   "label": "Sex",
+   "question_text": "Sex of person.",
+   "value_labels": {
+    "1": "Male",
+    "2": "Female"
+   },
+   "sentinels": []
+  },
+  {
+   "survey": "MEPS",
+   "code": "PERWT23F",
+   "label": "Final person weight, 2023",
+   "question_text": "Full-year person-level analytic weight.",
+   "value_labels": {},
+   "sentinels": [],
+   "quantitative": true
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84520",
+   "label": "General health status, reference person",
+   "question_text": "Would you say your health in general is excellent, very good, good, fair, or poor?",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84721",
+   "label": "General health status, spouse",
+   "question_text": "Would you say your health in general is excellent, very good, good, fair, or poor?",
+   "value_labels": {
+    "1": "Excellent",
+    "2": "Very good",
+    "3": "Good",
+    "4": "Fair",
+    "5": "Poor",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84587",
+   "label": "Diabetes, whether, reference person",
+   "question_text": "Has a doctor ever told you that you have diabetes?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84572",
+   "label": "High blood pressure or hypertension, whether, reference person",
+   "question_text": "Has a doctor ever told you that you have high blood pressure or hypertension?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84577",
+   "label": "Asthma, whether, reference person",
+   "question_text": "Has a doctor ever told you that you have asthma?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84561",
+   "label": "Heart attack, whether, reference person",
+   "question_text": "Has a doctor ever told you that you had a heart attack?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84555",
+   "label": "Stroke, whether, reference person",
+   "question_text": "Has a doctor ever told you that you had a stroke?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84931",
+   "label": "Health insurance, anyone in family covered",
+   "question_text": "Are you or anyone in your family covered by any kind of health insurance?",
+   "value_labels": {
+    "1": "Yes",
+    "5": "No",
+    "8": "Don't know",
+    "9": "NA/refused",
+    "0": "Inapplicable"
+   },
+   "sentinels": [
+    0,
+    8,
+    9
+   ],
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER85747",
+   "label": "Total health care cost, imputed",
+   "question_text": "Total annual family health care expenditure, imputed, including premiums.",
+   "value_labels": {},
+   "sentinels": [],
+   "unit_of_analysis": "family",
+   "quantitative": true
+  },
+  {
+   "survey": "PSID",
+   "code": "ER84943",
+   "label": "Amount for doctor, outpatient surgery and dental",
+   "question_text": "Annual family out-of-pocket amount for doctor visits, outpatient surgery and dental care.",
+   "value_labels": {
+    "999998": "Don't know",
+    "999999": "NA/refused"
+   },
+   "sentinels": [
+    999998,
+    999999
+   ],
+   "unit_of_analysis": "family",
+   "quantitative": true
+  },
+  {
+   "survey": "PSID",
+   "code": "ER35104",
+   "label": "Age of individual, 2023",
+   "question_text": "Age of individual in 2023.",
+   "value_labels": {
+    "999": "NA"
+   },
+   "sentinels": [
+    999
+   ],
+   "quantitative": true
+  },
+  {
+   "survey": "PSID",
+   "code": "ER32000",
+   "label": "Sex of individual",
+   "question_text": "Sex of individual.",
+   "value_labels": {
+    "1": "Male",
+    "2": "Female"
+   },
+   "sentinels": []
+  },
+  {
+   "survey": "PSID",
+   "code": "ER35265",
+   "label": "Core/immigrant individual cross-section weight, 2023",
+   "question_text": "2023 cross-sectional individual weight.",
+   "value_labels": {},
+   "sentinels": [],
+   "quantitative": true
+  }
+ ],
+ "edges": [
+  {
+   "construct": "SelfRatedHealth",
+   "survey": "BRFSS",
+   "source_vars": [
+    "GENHLTH"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "GENHLTH"
+   },
+   "notes": "Identical 5-point scale and identical direction.",
+   "citation": "BRFSS 2023 Codebook, Section 1 Health Status"
+  },
+  {
+   "construct": "SelfRatedHealth",
+   "survey": "MEPS",
+   "source_vars": [
+    "RTHLTH53"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "RTHLTH53"
+   },
+   "notes": "Same 5-point scale, but MEPS asks respondents to compare with others of the same age, which BRFSS does not.",
+   "citation": "MEPS HC-251 Codebook, PERCEIVED HEALTH STATUS RD 5/3"
+  },
+  {
+   "construct": "SelfRatedHealth",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84520"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "ordinal",
+    "on": "ER84520"
+   },
+   "notes": "Same 5-point scale; reference person only.",
+   "citation": "PSID 2023 Family File, HEALTH STATUS / Physical Health / general health status"
+  },
+  {
+   "construct": "DiabetesDiagnosis",
+   "survey": "BRFSS",
+   "source_vars": [
+    "DIABETE4"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "DIABETE4",
+    "map": {
+     "1": true,
+     "2": false,
+     "3": false,
+     "4": false
+    }
+   },
+   "notes": "Code 2 is gestational diabetes only and code 4 is pre-diabetes; both are false for a standing diagnosis, which loses information a dedicated BRFSS analysis would keep.",
+   "citation": "BRFSS 2023 Codebook, DIABETE4"
+  },
+  {
+   "construct": "DiabetesDiagnosis",
+   "survey": "MEPS",
+   "source_vars": [
+    "DIABDX_M18"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "DIABDX_M18",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "Asked of adults 18 and over; under-18 records are inapplicable, not negative.",
+   "citation": "MEPS HC-251 Codebook, DIABETES DIAGNOSIS"
+  },
+  {
+   "construct": "DiabetesDiagnosis",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84587"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ER84587",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "notes": "PSID codes No as 5, not 2; reference person only.",
+   "citation": "PSID 2023 Family File, conditions / diabetes, whether"
+  },
+  {
+   "construct": "HypertensionDiagnosis",
+   "survey": "BRFSS",
+   "source_vars": [
+    "BPHIGH6"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "BPHIGH6",
+    "map": {
+     "1": true,
+     "2": false,
+     "3": false,
+     "4": false
+    }
+   },
+   "notes": "Codes 2 (pregnancy only) and 4 (borderline) are treated as false.",
+   "citation": "BRFSS 2023 Codebook, BPHIGH6"
+  },
+  {
+   "construct": "HypertensionDiagnosis",
+   "survey": "MEPS",
+   "source_vars": [
+    "HIBPDX"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "HIBPDX",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "MEPS HC-251 Codebook, HIBPDX",
+   "notes": "Adults 18 and over."
+  },
+  {
+   "construct": "HypertensionDiagnosis",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84572"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ER84572",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "citation": "PSID 2023 Family File, blood pressure, high, or hypertension, whether",
+   "notes": "Reference person only."
+  },
+  {
+   "construct": "AsthmaDiagnosis",
+   "survey": "BRFSS",
+   "source_vars": [
+    "ASTHMA3"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ASTHMA3",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "BRFSS 2023 Codebook, ASTHMA3",
+   "notes": "Lifetime asthma."
+  },
+  {
+   "construct": "AsthmaDiagnosis",
+   "survey": "MEPS",
+   "source_vars": [
+    "ASTHDX"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ASTHDX",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "MEPS HC-251 Codebook, ASTHDX",
+   "notes": "Lifetime asthma, all ages."
+  },
+  {
+   "construct": "AsthmaDiagnosis",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84577"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ER84577",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "citation": "PSID 2023 Family File, asthma, whether",
+   "notes": "Reference person only."
+  },
+  {
+   "construct": "CoronaryHeartDisease",
+   "survey": "BRFSS",
+   "source_vars": [
+    "CVDINFR4",
+    "CVDCRHD4"
+   ],
+   "confidence": 0.95,
+   "kind": "composite",
+   "recode": {
+    "kind": "or",
+    "terms": [
+     {
+      "on": "CVDINFR4",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     },
+     {
+      "on": "CVDCRHD4",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     }
+    ]
+   },
+   "notes": "Logical OR of heart attack and angina/CHD; mirrors the CDC calculated variable _MICHD.",
+   "citation": "BRFSS 2023 Summary Matrix of Calculated Variables, _MICHD"
+  },
+  {
+   "construct": "CoronaryHeartDisease",
+   "survey": "MEPS",
+   "source_vars": [
+    "MIDX",
+    "CHDDX",
+    "ANGIDX"
+   ],
+   "confidence": 0.95,
+   "kind": "composite",
+   "recode": {
+    "kind": "or",
+    "terms": [
+     {
+      "on": "MIDX",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     },
+     {
+      "on": "CHDDX",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     },
+     {
+      "on": "ANGIDX",
+      "true_codes": [
+       1
+      ],
+      "false_codes": [
+       2
+      ]
+     }
+    ]
+   },
+   "notes": "Three separate MEPS items collapse into one construct; returns None only when all three are missing.",
+   "citation": "MEPS HC-251 Codebook, MIDX / CHDDX / ANGIDX"
+  },
+  {
+   "construct": "CoronaryHeartDisease",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84561"
+   ],
+   "confidence": 0.7,
+   "kind": "proxy",
+   "recode": {
+    "kind": "map",
+    "on": "ER84561",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "notes": "PSID asks about heart attack only, with no angina or coronary heart disease item, so this under-counts the construct relative to BRFSS and MEPS. Weighted down accordingly.",
+   "citation": "PSID 2023 Family File, heart attack, whether"
+  },
+  {
+   "construct": "StrokeHistory",
+   "survey": "BRFSS",
+   "source_vars": [
+    "CVDSTRK3"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "CVDSTRK3",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "BRFSS 2023 Codebook, CVDSTRK3",
+   "notes": "Lifetime stroke."
+  },
+  {
+   "construct": "StrokeHistory",
+   "survey": "MEPS",
+   "source_vars": [
+    "STRKDX"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "STRKDX",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "MEPS HC-251 Codebook, STRKDX",
+   "notes": "Adults 18 and over."
+  },
+  {
+   "construct": "StrokeHistory",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84555"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "ER84555",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "citation": "PSID 2023 Family File, stroke, whether",
+   "notes": "Reference person only."
+  },
+  {
+   "construct": "HealthInsuranceStatus",
+   "survey": "BRFSS",
+   "source_vars": [
+    "_HLTHPL1"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "_HLTHPL1",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "BRFSS 2023 Calculated Variables, _HLTHPL1",
+   "notes": "Current coverage of any kind, adults 18 and over."
+  },
+  {
+   "construct": "HealthInsuranceStatus",
+   "survey": "MEPS",
+   "source_vars": [
+    "INSCOV23"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "INSCOV23",
+    "map": {
+     "1": true,
+     "2": true,
+     "3": false
+    }
+   },
+   "notes": "Private and public-only both count as covered; code 3 is uninsured for the whole year, so part-year uninsurance reads as covered.",
+   "citation": "MEPS HC-251 Codebook, INSCOV23"
+  },
+  {
+   "construct": "HealthInsuranceStatus",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84931"
+   ],
+   "confidence": 0.55,
+   "kind": "proxy",
+   "recode": {
+    "kind": "map",
+    "on": "ER84931",
+    "map": {
+     "1": true,
+     "5": false
+    }
+   },
+   "notes": "UNIT MISMATCH: PSID asks whether anyone in the family is covered, so it cannot establish that this individual is covered. Kept as a low-confidence proxy rather than dropped, and flagged on every path that uses it.",
+   "citation": "PSID 2023 Family File, HEALTH INSURANCE / Current Coverage / anyone in family covered, whether"
+  },
+  {
+   "construct": "HealthInsuranceStatus",
+   "survey": "BRFSS",
+   "source_vars": [
+    "MEDCOST1"
+   ],
+   "confidence": 0.35,
+   "kind": "proxy",
+   "recode": {
+    "kind": "map",
+    "on": "MEDCOST1",
+    "map": {
+     "1": false,
+     "2": true
+    }
+   },
+   "notes": "PROXY BRIDGE: forgoing care because of cost is weakly informative about being uninsured. Too weak for substantive use, but it is the only edge that connects a survey lacking a cost-barrier item to one that has it, so the crosswalk search can route through it.",
+   "citation": "Derived; see SPEC section 3.3"
+  },
+  {
+   "construct": "CostBarrierToCare",
+   "survey": "BRFSS",
+   "source_vars": [
+    "MEDCOST1"
+   ],
+   "confidence": 0.95,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "MEDCOST1",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "citation": "BRFSS 2023 Codebook, MEDCOST1",
+   "notes": "Past 12 months, needed to see a doctor but could not because of cost."
+  },
+  {
+   "construct": "CostBarrierToCare",
+   "survey": "MEPS",
+   "source_vars": [
+    "AFRDCA42"
+   ],
+   "confidence": 0.9,
+   "kind": "exact",
+   "recode": {
+    "kind": "map",
+    "on": "AFRDCA42",
+    "map": {
+     "1": true,
+     "2": false
+    }
+   },
+   "notes": "MEPS asks about round 4/2 rather than a fixed 12-month window, so the reference periods are close but not identical.",
+   "citation": "MEPS HC-251 Codebook, COULD NOT AFFORD MED CARE-R4/2"
+  },
+  {
+   "construct": "OutOfPocketSpending",
+   "survey": "MEPS",
+   "source_vars": [
+    "TOTSLF23"
+   ],
+   "confidence": 1.0,
+   "kind": "exact",
+   "recode": {
+    "kind": "money",
+    "on": "TOTSLF23"
+   },
+   "notes": "Event-level out-of-pocket payments summed over the year; excludes insurance premiums.",
+   "citation": "MEPS HC-251 Codebook, TOTAL AMT PAID BY SELF/FAMILY 23"
+  },
+  {
+   "construct": "OutOfPocketSpending",
+   "survey": "PSID",
+   "source_vars": [
+    "ER84943"
+   ],
+   "confidence": 0.75,
+   "kind": "proxy",
+   "recode": {
+    "kind": "money",
+    "on": "ER84943"
+   },
+   "notes": "UNIT MISMATCH: family-level, and covers only doctor, outpatient surgery and dental, so it is narrower than the MEPS total as well as being on a different unit.",
+   "citation": "PSID 2023 Family File, EXPENDITURES / Health Care / amount for doctor, outpatient surgery, and dental"
+  },
+  {
+   "construct": "OutOfPocketSpending",
+   "survey": "PSID",
+   "source_vars": [
+    "ER85747"
+   ],
+   "confidence": 0.7,
+   "kind": "proxy",
+   "recode": {
+    "kind": "money",
+    "on": "ER85747"
+   },
+   "notes": "UNIT MISMATCH: family-level imputed total that includes insurance premiums, which the MEPS measure excludes; the two are not interchangeable.",
+   "citation": "PSID 2023 Family File, EXPENDITURES / Health Care / total annual cost, imputed"
+  }
+ ],
+ "known_gaps": [
+  {
+   "survey": "PSID",
+   "construct": "CostBarrierToCare",
+   "reason": "The 2023 PSID family questionnaire contains no item on forgoing or delaying care because of cost. Verified by searching every 2023 variable in the PSID Cross-Year Index for afford, cost of care and unmet need; zero matches."
+  },
+  {
+   "survey": "BRFSS",
+   "construct": "OutOfPocketSpending",
+   "reason": "BRFSS collects no dollar amounts for medical spending; MEDCOST1 records only whether cost was a barrier."
+  }
+ ]
+}

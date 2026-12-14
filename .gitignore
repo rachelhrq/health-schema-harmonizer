@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 .superpowers/
 .DS_Store
+
+# course handouts and local scratch
+*.pdf
+Final
+.superpowers/
