@@ -90,6 +90,36 @@
    "weight_variable": "WTFA_A",
    "comparability_notes": "Same redesigned questionnaire as 2019.",
    "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "wave": 2017,
+   "sampling_frame": "Panel of US families and their descendants, followed since 1968",
+   "unit_of_analysis": "family",
+   "mode": "interview (CATI)",
+   "weight_variable": "ER34651",
+   "comparability_notes": "Health items sit on the family file.",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID UserGuide2017"
+  },
+  {
+   "survey": "PSID",
+   "wave": 2019,
+   "sampling_frame": "Panel of US families and their descendants, followed since 1968",
+   "unit_of_analysis": "family",
+   "mode": "interview (CATI)",
+   "weight_variable": "ER34864",
+   "comparability_notes": "Health items sit on the family file.",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID Cross-Year Index only"
+  },
+  {
+   "survey": "PSID",
+   "wave": 2021,
+   "sampling_frame": "Panel of US families and their descendants, followed since 1968",
+   "unit_of_analysis": "family",
+   "mode": "mixed mode: web and CATI",
+   "weight_variable": "ER35065",
+   "comparability_notes": "First wave with a web instrument; about 40% completed on the web.",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID UserGuide2021"
   }
  ]
 }

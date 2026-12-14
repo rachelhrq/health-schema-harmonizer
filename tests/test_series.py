@@ -118,3 +118,10 @@ def test_nhis_series_covers_2019_2021_2023_with_no_break():
     [s] = series_for(_real(), "DiabetesDiagnosis", "NHIS")
     assert [p.variable.wave for p in s.points] == [2019, 2021, 2023]
     assert s.breaks == () and s.confidence == 1.0
+
+
+def test_psid_diabetes_series_has_four_waves_and_the_2021_mode_break():
+    [s] = series_for(_real(), "DiabetesDiagnosis", "PSID")
+    assert [p.variable.code for p in s.points] == ["ER68459", "ER74467", "ER80615", "ER84587"]
+    assert [b.source.wave for b in s.breaks] == [2019]
+    assert s.confidence == pytest.approx(0.95 * 0.75 * 0.95)

@@ -1593,6 +1593,246 @@
    ],
    "unit_of_analysis": "person",
    "wave": 2019
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80550",
+   "wave": 2021,
+   "label": "H1 HEALTH STATUS-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74428",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>general health status / 04>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68420",
+   "wave": 2017,
+   "label": "H1 HEALTH STATUS-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80615",
+   "wave": 2021,
+   "label": "H5G WTR DIABETES-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74467",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68459",
+   "wave": 2017,
+   "label": "H5G WTR DIABETES-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80600",
+   "wave": 2021,
+   "label": "H5D WTR HYPERTENSION-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74452",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68444",
+   "wave": 2017,
+   "label": "H5D WTR HYPERTENSION-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80605",
+   "wave": 2021,
+   "label": "H5E WTR ASTHMA-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74457",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68449",
+   "wave": 2017,
+   "label": "H5E WTR ASTHMA-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80589",
+   "wave": 2021,
+   "label": "H5B WTR HEART ATTACK-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74441",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68433",
+   "wave": 2017,
+   "label": "H5B WTR HEART ATTACK-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80583",
+   "wave": 2021,
+   "label": "H5A WTR HAD STROKE-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER74435",
+   "wave": 2019,
+   "label": "02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER68427",
+   "wave": 2017,
+   "label": "H5A WTR HAD STROKE-RP",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80954",
+   "wave": 2021,
+   "label": "H61D2 WTR ANY FU MEMBER HLTH INSURANCE",
+   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER76690",
+   "wave": 2019,
+   "label": "02>Current Coverage / 03>anyone in family covered, whether:",
+   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER70682",
+   "wave": 2017,
+   "label": "H61D2 WTR ANY FU MEMBER HLTH INSURANCE",
+   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER81893",
+   "wave": 2021,
+   "label": "HEALTH CARE EXPENDITURE 2021",
+   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER77566",
+   "wave": 2019,
+   "label": "02>Health Care / 03>total annual cost, imputed:",
+   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER71517",
+   "wave": 2017,
+   "label": "HEALTH CARE EXPENDITURE 2017",
+   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER80966",
+   "wave": 2021,
+   "label": "H70 TOT DR/OUTPT SURGRY/DENTAL EXPENSES",
+   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER76702",
+   "wave": 2019,
+   "label": "02>Health Care / 03>amount for doctor, outpatient surgery, and dental:",
+   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; not read from a codebook",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER70694",
+   "wave": 2017,
+   "label": "H70 TOT DR/OUTPT SURGRY/DENTAL EXPENSES",
+   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "unit_of_analysis": "family"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER34904",
+   "wave": 2021,
+   "label": "02>Age:",
+   "question_text": "Index entry: 02>Age:; not read from a codebook",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER34704",
+   "wave": 2019,
+   "label": "02>Age:",
+   "question_text": "Index entry: 02>Age:; not read from a codebook",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "PSID",
+   "code": "ER34504",
+   "wave": 2017,
+   "label": "02>Age:",
+   "question_text": "Index entry: 02>Age:; not read from a codebook",
+   "unit_of_analysis": "person"
   }
  ],
  "edges": [
@@ -3043,6 +3283,366 @@
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
    "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80550",
+   "source_wave": 2021,
+   "target": "ER84520",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74428",
+   "source_wave": 2019,
+   "target": "ER80550",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68420",
+   "source_wave": 2017,
+   "target": "ER74428",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80615",
+   "source_wave": 2021,
+   "target": "ER84587",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74467",
+   "source_wave": 2019,
+   "target": "ER80615",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68459",
+   "source_wave": 2017,
+   "target": "ER74467",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80600",
+   "source_wave": 2021,
+   "target": "ER84572",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74452",
+   "source_wave": 2019,
+   "target": "ER80600",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68444",
+   "source_wave": 2017,
+   "target": "ER74452",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80605",
+   "source_wave": 2021,
+   "target": "ER84577",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74457",
+   "source_wave": 2019,
+   "target": "ER80605",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68449",
+   "source_wave": 2017,
+   "target": "ER74457",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80589",
+   "source_wave": 2021,
+   "target": "ER84561",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74441",
+   "source_wave": 2019,
+   "target": "ER80589",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68433",
+   "source_wave": 2017,
+   "target": "ER74441",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80583",
+   "source_wave": 2021,
+   "target": "ER84555",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER74435",
+   "source_wave": 2019,
+   "target": "ER80583",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER68427",
+   "source_wave": 2017,
+   "target": "ER74435",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80954",
+   "source_wave": 2021,
+   "target": "ER84931",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER76690",
+   "source_wave": 2019,
+   "target": "ER80954",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER70682",
+   "source_wave": 2017,
+   "target": "ER76690",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER81893",
+   "source_wave": 2021,
+   "target": "ER85747",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER77566",
+   "source_wave": 2019,
+   "target": "ER81893",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER71517",
+   "source_wave": 2017,
+   "target": "ER77566",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER80966",
+   "source_wave": 2021,
+   "target": "ER84943",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER76702",
+   "source_wave": 2019,
+   "target": "ER80966",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER70694",
+   "source_wave": 2017,
+   "target": "ER76702",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Same item under a new wave-specific number (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER34904",
+   "source_wave": 2021,
+   "target": "ER35104",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER34704",
+   "source_wave": 2019,
+   "target": "ER34904",
+   "target_wave": 2021,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+  },
+  {
+   "survey": "PSID",
+   "source": "ER34504",
+   "source_wave": 2017,
+   "target": "ER34704",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
   }
  ]
 }
