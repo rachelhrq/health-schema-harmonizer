@@ -65,3 +65,19 @@ def test_v2_graph_share_is_four_of_seventy_two():
     r = graph_only_share(build_graph(V2_MAPPINGS))
     assert isinstance(r, ShareResult)
     assert (r.graph_only, r.total) == (4, 72)
+
+
+def test_lineage_aware_flat_index_absorbs_pure_lineage_routes():
+    """A flat dictionary keyed by wave can follow a successor link; the graph's edge over it
+    is only what combines lineage with a bridge or a derivation."""
+    from harmonizer.models import LineageEdge
+
+    g = SchemaAlignmentGraph()
+    c = con("Diabetes")
+    old = SurveyVariable("PSID", "OLD", "old", wave=2021)
+    new = var("PSID", "NEW")
+    link(g, new, c)
+    link(g, var("BRFSS", "B"), c)
+    g.add_lineage(LineageEdge(old, new, 0.9, "", "test"))
+    assert graph_only_share(g).graph_only == 1          # old -> B needs lineage
+    assert graph_only_share(g, lineage_aware=True).graph_only == 0

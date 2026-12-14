@@ -1833,6 +1833,246 @@
    "label": "02>Age:",
    "question_text": "Index entry: 02>Age:; not read from a codebook",
    "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "GENHLTH",
+   "wave": 2021,
+   "label": "GENERAL HEALTH",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "GENHLTH",
+   "wave": 2019,
+   "label": "General Health",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "GENHLTH",
+   "wave": 2017,
+   "label": "General Health",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "MEDCOST1",
+   "wave": 2021,
+   "label": "COULD NOT AFFORD TO SEE DOCTOR",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "MEDCOST",
+   "wave": 2019,
+   "label": "Could Not See Doctor Because of Cost",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "MEDCOST",
+   "wave": 2017,
+   "label": "Could Not See Doctor Because of Cost",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "BPHIGH6",
+   "wave": 2021,
+   "label": "EVER TOLD BLOOD PRESSURE HIGH",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "BPHIGH4",
+   "wave": 2019,
+   "label": "Ever Told Blood Pressure High",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "BPHIGH4",
+   "wave": 2017,
+   "label": "Ever Told Blood Pressure High",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDINFR4",
+   "wave": 2021,
+   "label": "EVER DIAGNOSED WITH HEART ATTACK",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDINFR4",
+   "wave": 2019,
+   "label": "Ever Diagnosed with Heart Attack",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDINFR4",
+   "wave": 2017,
+   "label": "Ever Diagnosed with Heart Attack",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDCRHD4",
+   "wave": 2021,
+   "label": "EVER DIAGNOSED WITH ANGINA OR CORONARY HEART DISEASE",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDCRHD4",
+   "wave": 2019,
+   "label": "Ever Diagnosed with Angina or Coronary Heart Disease",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDCRHD4",
+   "wave": 2017,
+   "label": "Ever Diagnosed with Angina or Coronary Heart Disease",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDSTRK3",
+   "wave": 2021,
+   "label": "EVER DIAGNOSED WITH A STROKE",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDSTRK3",
+   "wave": 2019,
+   "label": "Ever Diagnosed with a Stroke",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "CVDSTRK3",
+   "wave": 2017,
+   "label": "Ever Diagnosed with a Stroke",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "ASTHMA3",
+   "wave": 2021,
+   "label": "EVER TOLD HAD ASTHMA",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "ASTHMA3",
+   "wave": 2019,
+   "label": "Ever Told Had Asthma",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "ASTHMA3",
+   "wave": 2017,
+   "label": "Ever Told Had Asthma",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "DIABETE4",
+   "wave": 2021,
+   "label": "(EVER TOLD) YOU HAD DIABETES",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "DIABETE4",
+   "wave": 2019,
+   "label": "(Ever told) you had diabetes",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "DIABETE3",
+   "wave": 2017,
+   "label": "(Ever told) you have diabetes",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_HLTHPLN",
+   "wave": 2021,
+   "label": "HAVE ANY HEALTH INSURANCE",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "HLTHPLN1",
+   "wave": 2019,
+   "label": "Have any health care coverage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "HLTHPLN1",
+   "wave": 2017,
+   "label": "Have any health care coverage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_AGEG5YR",
+   "wave": 2021,
+   "label": "REPORTED AGE IN FIVE-YEAR AGE CATEGORIES CALCULATED VARIABLE",
+   "question_text": "Name and label read from the BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; value codes not diffed against 2023",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_AGEG5YR",
+   "wave": 2019,
+   "label": "Reported age in five-year age categories calculated variable",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "BRFSS",
+   "code": "_AGEG5YR",
+   "wave": 2017,
+   "label": "Reported age in five-year age categories calculated variable",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "unit_of_analysis": "person"
   }
  ],
  "edges": [
@@ -3643,6 +3883,366 @@
    "reversible": true,
    "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
    "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "GENHLTH",
+   "source_wave": 2017,
+   "target": "GENHLTH",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name, wording and code set match in both codebooks.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "GENHLTH",
+   "source_wave": 2019,
+   "target": "GENHLTH",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "GENHLTH",
+   "source_wave": 2021,
+   "target": "GENHLTH",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "MEDCOST",
+   "source_wave": 2017,
+   "target": "MEDCOST",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "MEDCOST",
+   "source_wave": 2019,
+   "target": "MEDCOST1",
+   "target_wave": 2021,
+   "confidence": 0.8,
+   "kind": "recode",
+   "reversible": false,
+   "notes": "MEDCOST became MEDCOST1; the 2021 wording could not be read (no 2021 codebook), so confidence is lowered.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "MEDCOST1",
+   "source_wave": 2021,
+   "target": "MEDCOST1",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "BPHIGH4",
+   "source_wave": 2017,
+   "target": "BPHIGH4",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same name and code set (1,2,3,4,7,9) in both codebooks.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "BPHIGH4",
+   "source_wave": 2019,
+   "target": "BPHIGH6",
+   "target_wave": 2021,
+   "confidence": 0.8,
+   "kind": "recode",
+   "reversible": false,
+   "notes": "BPHIGH4 became BPHIGH6; the 2021 wording and codes could not be read (no 2021 codebook).",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "BPHIGH6",
+   "source_wave": 2021,
+   "target": "BPHIGH6",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDINFR4",
+   "source_wave": 2017,
+   "target": "CVDINFR4",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDINFR4",
+   "source_wave": 2019,
+   "target": "CVDINFR4",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDINFR4",
+   "source_wave": 2021,
+   "target": "CVDINFR4",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDCRHD4",
+   "source_wave": 2017,
+   "target": "CVDCRHD4",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDCRHD4",
+   "source_wave": 2019,
+   "target": "CVDCRHD4",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDCRHD4",
+   "source_wave": 2021,
+   "target": "CVDCRHD4",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDSTRK3",
+   "source_wave": 2017,
+   "target": "CVDSTRK3",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDSTRK3",
+   "source_wave": 2019,
+   "target": "CVDSTRK3",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "CVDSTRK3",
+   "source_wave": 2021,
+   "target": "CVDSTRK3",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "ASTHMA3",
+   "source_wave": 2017,
+   "target": "ASTHMA3",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "ASTHMA3",
+   "source_wave": 2019,
+   "target": "ASTHMA3",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "ASTHMA3",
+   "source_wave": 2021,
+   "target": "ASTHMA3",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "DIABETE3",
+   "source_wave": 2017,
+   "target": "DIABETE4",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "DIABETE3 became DIABETE4; the code set (1,2,3,4,7,9) is identical in both codebooks, only the skip pattern differs.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "DIABETE4",
+   "source_wave": 2019,
+   "target": "DIABETE4",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "DIABETE4",
+   "source_wave": 2021,
+   "target": "DIABETE4",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "HLTHPLN1",
+   "source_wave": 2017,
+   "target": "HLTHPLN1",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "HLTHPLN1",
+   "source_wave": 2019,
+   "target": "_HLTHPLN",
+   "target_wave": 2021,
+   "confidence": 0.7,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "HLTHPLN1 is a raw item (have any health care coverage); _HLTHPLN is a calculated variable (have any health insurance). Related, not identical.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "_HLTHPLN",
+   "source_wave": 2021,
+   "target": "_HLTHPL1",
+   "target_wave": 2023,
+   "confidence": 0.8,
+   "kind": "rename",
+   "reversible": false,
+   "notes": "_HLTHPLN became _HLTHPL1; the 2023 definition was taken from the existing 2023 mapping, not re-read.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "_AGEG5YR",
+   "source_wave": 2017,
+   "target": "_AGEG5YR",
+   "target_wave": 2019,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "_AGEG5YR",
+   "source_wave": 2019,
+   "target": "_AGEG5YR",
+   "target_wave": 2021,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+  },
+  {
+   "survey": "BRFSS",
+   "source": "_AGEG5YR",
+   "source_wave": 2021,
+   "target": "_AGEG5YR",
+   "target_wave": 2023,
+   "confidence": 0.9,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Name and label match.",
+   "citation": "BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw; BRFSS 2023 codebook"
   }
  ]
 }

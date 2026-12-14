@@ -30,16 +30,34 @@ class ShareResult:
         return self.graph_only / self.total if self.total else 0.0
 
 
+def _later_waves(graph: SchemaAlignmentGraph, uid: str) -> set[str]:
+    """``uid`` plus every variable reachable by following lineage forward in time."""
+    seen, stack = {uid}, [uid]
+    while stack:
+        for edge in graph.lineage_from(stack.pop()):
+            if edge.target.uid not in seen:
+                seen.add(edge.target.uid)
+                stack.append(edge.target.uid)
+    return seen
+
+
 def graph_only_share(graph: SchemaAlignmentGraph, max_hops: int = 4,
-                     max_lineage: int = 4) -> ShareResult:
-    """Count reachable pairs, and how many of them the flat dictionary cannot return."""
+                     max_lineage: int = 4, lineage_aware: bool = False) -> ShareResult:
+    """Count reachable pairs, and how many of them the flat dictionary cannot return.
+
+    With ``lineage_aware`` the rival is a stronger flat index that also keeps a successor
+    dictionary per variable, so a route that only follows lineage and then shares a
+    construct is not counted as graph-only. What remains needs a bridge, a derivation, or a
+    combination of those with lineage.
+    """
     flat = FlatConstructIndex.from_graph(graph)
     total = graph_only = 0
     for uid, variable in graph.variables.items():
         for survey in graph.surveys():
             if survey == variable.survey:
                 continue
-            direct = set(flat.lookup(uid, survey))
+            sources = _later_waves(graph, uid) if lineage_aware else {uid}
+            direct = {t for src in sources for t in flat.lookup(src, survey)}
             for path in find_crosswalk(graph, uid, survey, 0.0, max_hops,
                                        max_lineage=max_lineage):
                 total += 1

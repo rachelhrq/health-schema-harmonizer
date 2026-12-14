@@ -125,3 +125,22 @@ def test_psid_diabetes_series_has_four_waves_and_the_2021_mode_break():
     assert [p.variable.code for p in s.points] == ["ER68459", "ER74467", "ER80615", "ER84587"]
     assert [b.source.wave for b in s.breaks] == [2019]
     assert s.confidence == pytest.approx(0.95 * 0.75 * 0.95)
+
+
+def test_brfss_diabetes_series_follows_the_2019_rename():
+    series = series_for(_real(), "DiabetesDiagnosis", "BRFSS")
+    [s] = series
+    assert [p.variable.code for p in s.points] == ["DIABETE3", "DIABETE4", "DIABETE4", "DIABETE4"]
+    assert s.breaks == ()
+
+
+def test_brfss_insurance_series_flags_the_raw_to_calculated_break():
+    series = series_for(_real(), "HealthInsuranceStatus", "BRFSS")
+    [plan] = [s for s in series if s.points[-1].variable.code == "_HLTHPL1"]
+    assert len(plan.points) == 4
+    assert any(b.source.code == "HLTHPLN1" and b.source.wave == 2019 for b in plan.breaks)
+
+
+def test_brfss_self_rated_health_is_one_clean_series():
+    [s] = series_for(_real(), "SelfRatedHealth", "BRFSS")
+    assert [p.variable.wave for p in s.points] == [2017, 2019, 2021, 2023] and s.breaks == ()

@@ -18,4 +18,6 @@ if __name__ == "__main__":
     r = graph_only_share(graph)
     print(f"{graph!r}")
     print(f"reachable (source, target) pairs: {r.total}")
-    print(f"only the graph finds:             {r.graph_only}  ({r.share:.1%})")
+    print(f"only the graph finds:             {r.graph_only}  ({r.share:.1%})  [vs a flat construct index]")
+    r2 = graph_only_share(graph, lineage_aware=True)
+    print(f"only the graph finds:             {r2.graph_only}  ({r2.share:.1%})  [vs a flat index that also follows lineage]")

@@ -120,6 +120,36 @@
    "weight_variable": "ER35065",
    "comparability_notes": "First wave with a web instrument; about 40% completed on the web.",
    "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID UserGuide2021"
+  },
+  {
+   "survey": "BRFSS",
+   "wave": 2017,
+   "sampling_frame": "Non-institutionalised US adults 18 and over, landline and cellular telephone frames",
+   "unit_of_analysis": "person",
+   "mode": "telephone",
+   "weight_variable": "_LLCPWT",
+   "comparability_notes": "See the 2017 comparability-of-data document for changes from earlier years.",
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); data/raw/brfss/2017/compare-2017-508.pdf"
+  },
+  {
+   "survey": "BRFSS",
+   "wave": 2019,
+   "sampling_frame": "Non-institutionalised US adults 18 and over, landline and cellular telephone frames",
+   "unit_of_analysis": "person",
+   "mode": "telephone",
+   "weight_variable": "_LLCPWT",
+   "comparability_notes": "See the 2019 comparability-of-data document.",
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); data/raw/brfss/2019/compare-2019-508.pdf"
+  },
+  {
+   "survey": "BRFSS",
+   "wave": 2021,
+   "sampling_frame": "Non-institutionalised US adults 18 and over, landline and cellular telephone frames",
+   "unit_of_analysis": "person",
+   "mode": "telephone",
+   "weight_variable": "_LLCPWT",
+   "comparability_notes": "The 2021 codebook, overview and comparability documents are not in data/raw; only the SAS layout and formats are, so this wave carries names and labels but not wording.",
+   "citation": "data/raw/brfss/2021/SASOUT21_LLCP.SAS"
   }
  ]
 }
