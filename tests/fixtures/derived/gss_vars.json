@@ -1,0 +1,43 @@
+[
+ {
+  "name": "educ",
+  "label": "HIGHEST YEAR OF SCHOOL COMPLETED",
+  "years": [
+   1972,
+   1974,
+   2016,
+   2018,
+   2021,
+   2022
+  ],
+  "value_labels": {
+   "0": "No formal schooling",
+   "20": "8+ years college"
+  }
+ },
+ {
+  "name": "degree",
+  "label": "RS HIGHEST DEGREE",
+  "years": [
+   1972,
+   2018,
+   2021
+  ],
+  "value_labels": {
+   "0": "LT HIGH SCHOOL",
+   "1": "HIGH SCHOOL"
+  }
+ },
+ {
+  "name": "sex",
+  "label": "RESPONDENTS SEX",
+  "years": [
+   1972,
+   2021
+  ],
+  "value_labels": {
+   "1": "MALE",
+   "2": "FEMALE"
+  }
+ }
+]

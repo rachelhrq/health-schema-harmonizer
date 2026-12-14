@@ -1,0 +1,2 @@
+- {id: education, label: Education, synonyms: ["highest year of school completed", "yrs schl compl"]}
+- {id: relationship_to_reference_person, label: Relationship to reference person, synonyms: ["relationship to head", "relation to head", "relation to reference person"]}

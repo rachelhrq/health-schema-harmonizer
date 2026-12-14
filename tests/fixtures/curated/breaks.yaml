@@ -1,0 +1,2 @@
+- {dataset: GSS, year: 2021, kind: mode, severity: caution, description: "web", citation: "fixture"}
+- {dataset: PSID, year: 2017, kind: terminology, severity: caution, description: "head renamed", citation: "fixture"}
