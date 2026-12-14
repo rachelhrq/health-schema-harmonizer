@@ -3,6 +3,7 @@ import pytest
 
 from harmonizer.coverage import blind_spots, coverage_matrix, matrix_frame
 from harmonizer.mappings import DEFAULT_MAPPINGS, build_graph, known_gaps
+from harmonizer.models import SURVEYS
 
 
 @pytest.fixture(scope="module")
@@ -11,7 +12,7 @@ def m():
 
 
 def test_every_construct_survey_cell_exists(m):
-    assert len(m) == 9 * 3
+    assert len(m) == 9 * len(SURVEYS)
 
 
 def test_exact_cell_names_its_variable(m):
@@ -52,6 +53,6 @@ def test_blind_spots_lists_exactly_the_missing_cells(m):
 
 def test_matrix_frame_is_constructs_by_surveys(m):
     df = matrix_frame(m)
-    assert list(df.columns) == ["PSID", "BRFSS", "MEPS"]
+    assert list(df.columns) == list(SURVEYS)
     assert df.loc["CostBarrierToCare", "PSID"] == "missing"
     assert len(df) == 9

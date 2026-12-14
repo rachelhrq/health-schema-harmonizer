@@ -4,6 +4,7 @@ import pytest
 from harmonizer.models import (
     AlignmentEdge,
     HealthConstruct,
+    SURVEYS,
     SchemaValidationError,
     SurveyVariable,
 )
@@ -86,3 +87,80 @@ def test_ordinal_requires_range():
 def test_unknown_data_type_rejected():
     with pytest.raises(SchemaValidationError):
         HealthConstruct("X", "d", "categorical", "not supported")
+
+
+# ---------------------------------------------------------------- waves and new edges
+from harmonizer.models import (  # noqa: E402
+    BASE_WAVE,
+    BREAK_THRESHOLD,
+    WAVES,
+    DerivationEdge,
+    LineageEdge,
+)
+
+
+def _wv(code, wave, survey="BRFSS"):
+    return SurveyVariable(survey, code, "label", wave=wave)
+
+
+def test_waves_and_base_wave():
+    assert WAVES == (2017, 2019, 2021, 2023)
+    assert BASE_WAVE == 2023
+    assert "NHIS" in SURVEYS
+
+
+def test_uid_omits_base_wave():
+    assert _wv("DIABETE4", 2023).uid == "BRFSS:DIABETE4"
+
+
+def test_uid_includes_other_wave():
+    assert _wv("DIABETE3", 2017).uid == "BRFSS:DIABETE3@2017"
+
+
+def test_unknown_wave_rejected():
+    with pytest.raises(SchemaValidationError):
+        _wv("X", 2018)
+
+
+def test_same_code_in_different_waves_is_two_nodes():
+    assert _wv("X", 2017) != _wv("X", 2019)
+
+
+def test_lineage_must_stay_in_one_survey():
+    with pytest.raises(SchemaValidationError):
+        LineageEdge(_wv("A", 2017, "BRFSS"), _wv("A", 2019, "MEPS"), 1.0, "", "c")
+
+
+def test_lineage_must_move_forward_in_time():
+    with pytest.raises(SchemaValidationError):
+        LineageEdge(_wv("A", 2019), _wv("A", 2017), 1.0, "", "c")
+    with pytest.raises(SchemaValidationError):
+        LineageEdge(_wv("A", 2019), _wv("B", 2019), 1.0, "", "c")
+
+
+@pytest.mark.parametrize("w", [0.0, -0.1, 1.01])
+def test_lineage_confidence_bounds(w):
+    with pytest.raises(SchemaValidationError):
+        LineageEdge(_wv("A", 2017), _wv("A", 2019), w, "", "c")
+
+
+def test_lineage_is_break_below_threshold():
+    ok = LineageEdge(_wv("A", 2017), _wv("A", 2019), BREAK_THRESHOLD, "", "c")
+    bad = LineageEdge(_wv("A", 2019), _wv("A", 2021), BREAK_THRESHOLD - 0.01, "", "c")
+    assert not ok.is_break and bad.is_break
+    assert ok.reversible is False
+
+
+def _con(cid):
+    return HealthConstruct(cid, "d", "binary", cid)
+
+
+def test_derivation_rejects_self_loop():
+    with pytest.raises(SchemaValidationError):
+        DerivationEdge(_con("A"), _con("A"), 1.0, "", lambda v: v)
+
+
+@pytest.mark.parametrize("w", [0.0, 1.5])
+def test_derivation_confidence_bounds(w):
+    with pytest.raises(SchemaValidationError):
+        DerivationEdge(_con("A"), _con("B"), w, "", lambda v: v)

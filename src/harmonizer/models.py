@@ -15,7 +15,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, Literal, Mapping
 
-SURVEYS = ("PSID", "BRFSS", "MEPS")
+SURVEYS = ("PSID", "BRFSS", "MEPS", "NHIS")
+#: survey years covered; microdata exists only for BASE_WAVE, earlier waves are metadata only
+WAVES = (2017, 2019, 2021, 2023)
+BASE_WAVE = 2023
+#: a lineage link weaker than this is reported as a break in a variable's series
+BREAK_THRESHOLD = 0.8
 DATA_TYPES = ("binary", "ordinal", "continuous")
 
 
@@ -49,6 +54,9 @@ class SurveyVariable:
     Invariants:
         * ``survey`` is one of :data:`SURVEYS`.
         * ``code`` is non-blank; ``uid`` (``"SURVEY:CODE"``) is globally unique in a graph.
+        * ``wave`` is one of :data:`WAVES`. ``uid`` is ``"SURVEY:CODE"`` for the base wave and
+          ``"SURVEY:CODE@WAVE"`` otherwise, so the same code in two waves is two nodes while
+          every v2 uid is unchanged.
         * Equality and hashing are by ``uid`` alone, so metadata differences never split a node.
         * ``sentinels`` holds this variable's own missing codes; it is never a survey-wide set,
           because the same integer can be a sentinel for one variable and a real response for
@@ -62,8 +70,12 @@ class SurveyVariable:
     value_labels: Mapping[int, str] = field(default_factory=dict)
     sentinels: frozenset = frozenset()
     unit_of_analysis: str = "person"
+    wave: int = BASE_WAVE
 
     def __post_init__(self) -> None:
+        if self.wave not in WAVES:
+            raise SchemaValidationError(
+                f"unknown wave {self.wave!r}; expected one of {WAVES}")
         if self.survey not in SURVEYS:
             raise SchemaValidationError(
                 f"unknown survey {self.survey!r}; expected one of {SURVEYS}")
@@ -74,7 +86,8 @@ class SurveyVariable:
 
     @property
     def uid(self) -> str:
-        return f"{self.survey}:{self.code}"
+        base = f"{self.survey}:{self.code}"
+        return base if self.wave == BASE_WAVE else f"{base}@{self.wave}"
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, SurveyVariable) and other.uid == self.uid
@@ -178,3 +191,66 @@ class AlignmentEdge:
     def __repr__(self) -> str:
         codes = "+".join(v.code for v in self.source_vars)
         return f"AlignmentEdge({self.survey}:{codes} -> {self.construct.construct_id}, w={self.confidence})"
+
+
+@dataclass(frozen=True)
+class LineageEdge:
+    """A claim that ``target`` is the later-wave successor of ``source`` in one survey.
+
+    Invariants:
+        * both variables belong to the same survey (cross-survey links go through constructs);
+        * ``target.wave > source.wave``: lineage only points forward in time;
+        * ``0.0 < confidence <= 1.0``;
+        * ``reversible`` is False unless the change loses no information (a pure rename), so
+          search may walk the edge backward only when it is safe to.
+    """
+
+    source: SurveyVariable
+    target: SurveyVariable
+    confidence: float
+    notes: str
+    citation: str
+    reversible: bool = False
+    kind: str = "same"
+
+    def __post_init__(self) -> None:
+        if self.source.survey != self.target.survey:
+            raise SchemaValidationError(
+                f"lineage must stay within one survey, got {self.source.survey} and "
+                f"{self.target.survey}")
+        if self.target.wave <= self.source.wave:
+            raise SchemaValidationError(
+                f"lineage must move forward in time, got {self.source.wave} -> "
+                f"{self.target.wave}")
+        if not 0.0 < float(self.confidence) <= 1.0:
+            raise SchemaValidationError(
+                f"confidence must be in (0.0, 1.0], got {self.confidence}")
+
+    @property
+    def is_break(self) -> bool:
+        return self.confidence < BREAK_THRESHOLD
+
+
+@dataclass(frozen=True)
+class DerivationEdge:
+    """A directed conversion between two constructs, e.g. exact age to a five-year band.
+
+    Invariants:
+        * ``source`` and ``target`` are different constructs;
+        * ``0.0 < confidence <= 1.0`` is how much information survives the conversion;
+        * ``transform`` maps a ``source`` canonical value to a ``target`` canonical value or
+          ``None``; there is deliberately no reverse edge unless one is declared.
+    """
+
+    source: HealthConstruct
+    target: HealthConstruct
+    confidence: float
+    notes: str
+    transform: Callable[[Any], Any]
+
+    def __post_init__(self) -> None:
+        if self.source.construct_id == self.target.construct_id:
+            raise SchemaValidationError("a derivation must connect two different constructs")
+        if not 0.0 < float(self.confidence) <= 1.0:
+            raise SchemaValidationError(
+                f"confidence must be in (0.0, 1.0], got {self.confidence}")
