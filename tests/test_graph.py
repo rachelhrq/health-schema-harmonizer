@@ -95,3 +95,51 @@ def test_surveys_present(g):
 
 def test_edges_from_unknown_node_is_empty(g):
     assert g.edges_from_variable("PSID:ER99999") == []
+
+
+# ---------------------------------------------------------------- lineage and derivation
+from harmonizer.models import DerivationEdge, LineageEdge  # noqa: E402
+
+
+def _bv(code, wave, survey="BRFSS"):
+    from harmonizer.models import SurveyVariable
+    return SurveyVariable(survey, code, "label", wave=wave)
+
+
+def _bc(cid):
+    from harmonizer.models import HealthConstruct
+    return HealthConstruct(cid, "d", "binary", cid)
+
+
+def test_add_lineage_registers_nodes_and_indexes_both_directions():
+    g = SchemaAlignmentGraph()
+    old, new = _bv("DIABETE3", 2017), _bv("DIABETE4", 2023)
+    edge = g.add_lineage(LineageEdge(old, new, 0.9, "", "c"))
+    assert old.uid in g.variables and new.uid in g.variables
+    assert g.lineage_from(old.uid) == [edge]
+    assert g.lineage_to(new.uid) == [edge]
+    assert g.lineage_from(new.uid) == [] and g.lineage_to(old.uid) == []
+
+
+def test_add_derivation_is_directed():
+    g = SchemaAlignmentGraph()
+    a, b = _bc("AgeYears"), _bc("AgeBand5")
+    edge = g.add_derivation(DerivationEdge(a, b, 1.0, "", lambda v: v))
+    assert "AgeYears" in g.constructs and "AgeBand5" in g.constructs
+    assert g.derivations_from("AgeYears") == [edge]
+    assert g.derivations_from("AgeBand5") == []
+
+
+def test_connect_still_rejects_variable_to_variable():
+    g = SchemaAlignmentGraph()
+    g.add_variable(_bv("A", 2023))
+    g.add_variable(_bv("B", 2023, "MEPS"))
+    with pytest.raises(BipartiteViolationError):
+        g.connect("BRFSS:A", "MEPS:B", 0.9)
+
+
+def test_lineage_does_not_create_alignment_edges():
+    g = SchemaAlignmentGraph()
+    g.add_lineage(LineageEdge(_bv("A", 2017), _bv("A", 2023), 1.0, "", "c"))
+    assert g.edges_from_variable("BRFSS:A") == []
+    assert g.edges_from_variable("BRFSS:A@2017") == []

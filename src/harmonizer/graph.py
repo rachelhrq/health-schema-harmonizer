@@ -1,11 +1,16 @@
-"""The weighted bipartite schema-alignment graph.
+"""The weighted schema-alignment graph.
 
-Partition U holds :class:`~harmonizer.models.SurveyVariable` nodes, partition V holds
+Cross-survey alignment is bipartite. Partition U holds :class:`~harmonizer.models.SurveyVariable` nodes, partition V holds
 :class:`~harmonizer.models.HealthConstruct` nodes, and every edge is a U->V
 :class:`~harmonizer.models.AlignmentEdge`. Two adjacency dictionaries are kept so that both
 "which constructs does this variable measure?" and "which variables measure this construct?"
 are answered without scanning, which is what makes a crosswalk a local neighbourhood walk
 instead of an all-pairs comparison.
+
+Two further edge classes sit beside the alignment edges. A
+:class:`~harmonizer.models.DerivationEdge` runs construct -> construct, directed, for
+conversions that only work one way. A :class:`~harmonizer.models.LineageEdge` runs from a
+variable to its successor in the next wave of the same survey.
 """
 from __future__ import annotations
 
@@ -14,7 +19,9 @@ from typing import Any, Iterator
 from .models import (
     AlignmentEdge,
     BipartiteViolationError,
+    DerivationEdge,
     HealthConstruct,
+    LineageEdge,
     SurveyVariable,
 )
 
@@ -23,9 +30,13 @@ class SchemaAlignmentGraph:
     """Bipartite graph of survey variables and canonical health constructs.
 
     Invariants:
-        * Strict bipartiteness: every edge runs from a ``SurveyVariable`` to a
-          ``HealthConstruct``. :meth:`connect` raises :class:`BipartiteViolationError` on a
-          U->U or V->V pair, which is the structural half of the spec's falsification line.
+        * Alignment is strictly bipartite: every alignment edge runs from a ``SurveyVariable``
+          to a ``HealthConstruct``. :meth:`connect` raises :class:`BipartiteViolationError`
+          on a U->U or V->V pair, which is the structural half of the spec's falsification
+          line.
+        * Variable-to-variable edges exist only as :class:`LineageEdge` within one survey,
+          added through :meth:`add_lineage`; every cross-survey link goes through a construct.
+        * Derivation edges connect constructs only, and are directed.
         * Node identity is by ``uid``: re-adding a variable with the same ``uid`` keeps the
           first node object, so metadata drift never splits one variable into two nodes.
         * ``var_to_constructs`` and ``construct_to_vars`` always hold the same edge objects;
@@ -37,6 +48,9 @@ class SchemaAlignmentGraph:
         self._constructs: dict[str, HealthConstruct] = {}
         self.var_to_constructs: dict[str, list[AlignmentEdge]] = {}
         self.construct_to_vars: dict[str, list[AlignmentEdge]] = {}
+        self._lineage_from: dict[str, list[LineageEdge]] = {}
+        self._lineage_to: dict[str, list[LineageEdge]] = {}
+        self._derivations_from: dict[str, list[DerivationEdge]] = {}
 
     # -- node registration -------------------------------------------------
     def add_variable(self, variable: SurveyVariable) -> SurveyVariable:
@@ -60,6 +74,21 @@ class SchemaAlignmentGraph:
         for v in edge.source_vars:
             self.var_to_constructs[v.uid].append(edge)
         self.construct_to_vars[edge.construct.construct_id].append(edge)
+        return edge
+
+    def add_lineage(self, edge: LineageEdge) -> LineageEdge:
+        """Add a successor link between two waves of one survey variable, registering both."""
+        source = self.add_variable(edge.source)
+        target = self.add_variable(edge.target)
+        self._lineage_from.setdefault(source.uid, []).append(edge)
+        self._lineage_to.setdefault(target.uid, []).append(edge)
+        return edge
+
+    def add_derivation(self, edge: DerivationEdge) -> DerivationEdge:
+        """Add a directed construct -> construct conversion, registering both constructs."""
+        self.add_construct(edge.source)
+        self.add_construct(edge.target)
+        self._derivations_from.setdefault(edge.source.construct_id, []).append(edge)
         return edge
 
     def connect(self, source_uid: str, target_uid: str, confidence: float,
@@ -98,6 +127,17 @@ class SchemaAlignmentGraph:
 
     def edges_from_construct(self, construct_id: str) -> list[AlignmentEdge]:
         return list(self.construct_to_vars.get(construct_id, []))
+
+    def lineage_from(self, uid: str) -> list[LineageEdge]:
+        """Links from ``uid`` to its successors in later waves."""
+        return list(self._lineage_from.get(uid, []))
+
+    def lineage_to(self, uid: str) -> list[LineageEdge]:
+        """Links from earlier waves into ``uid``."""
+        return list(self._lineage_to.get(uid, []))
+
+    def derivations_from(self, construct_id: str) -> list[DerivationEdge]:
+        return list(self._derivations_from.get(construct_id, []))
 
     def constructs_for(self, uid: str) -> list[HealthConstruct]:
         seen: dict[str, HealthConstruct] = {}
