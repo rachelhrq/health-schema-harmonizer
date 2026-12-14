@@ -96,7 +96,8 @@ def test_absent_column_is_missing_not_an_error(g):
 def test_no_sentinel_escapes_any_recode(g):
     """Every edge, fed every documented code and every sentinel, stays in its domain."""
     spec = load_mappings(DEFAULT_MAPPINGS)
-    by_code = {(v["survey"], v["code"]): v for v in spec["variables"]}
+    by_code = {(v["survey"], v["code"]): v for v in spec["variables"]
+               if v.get("wave", 2023) == 2023}  # earlier waves carry no recodes
     for edge in {id(e): e for cid in g.constructs for e in g.edges_from_construct(cid)}.values():
         metas = [by_code[(edge.survey, v.code)] for v in edge.source_vars]
         domains = [sorted({int(float(k)) for k in m["value_labels"]} |

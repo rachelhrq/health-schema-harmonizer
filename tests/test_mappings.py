@@ -91,7 +91,8 @@ def test_no_undocumented_codes_in_the_real_extracts(spec, survey, file):
     if not path.exists():
         pytest.skip(f"{file} not built yet")
     df = pd.read_csv(path)
-    declared = {v["code"]: v for v in spec["variables"] if v["survey"] == survey}
+    declared = {v["code"]: v for v in spec["variables"]
+                if v["survey"] == survey and v.get("wave", 2023) == 2023}  # earlier waves have no microdata
     offenders = {}
     for code, meta in declared.items():
         if code not in df.columns or not meta["value_labels"] or meta.get("quantitative"):

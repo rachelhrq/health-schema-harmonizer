@@ -87,3 +87,28 @@ def test_construct_with_no_variable_in_that_survey_gives_empty_list():
     g, _ = chain_graph()
     assert series_for(g, "Diabetes", "MEPS") == []
     assert series_for(g, "NoSuchConstruct", "BRFSS") == []
+
+
+# ---------------------------------------------------------------- real data: MEPS
+def _real():
+    from harmonizer.mappings import build_graph
+    return build_graph()
+
+
+def test_meps_diabetes_series_runs_2017_to_2023_and_flags_the_redesign():
+    [s] = series_for(_real(), "DiabetesDiagnosis", "MEPS")
+    assert [p.variable.uid for p in s.points] == [
+        "MEPS:DIABDX@2017", "MEPS:DIABDX_M18@2019", "MEPS:DIABDX_M18@2021", "MEPS:DIABDX_M18"]
+    assert s.breaks and s.breaks[0].source.uid == "MEPS:DIABDX@2017"
+    assert s.confidence < 0.7
+
+
+def test_meps_cost_barrier_series_starts_in_2019():
+    """AFRDCA42 is not in the 2017 codebook (only the unrelated CSAQ item CMNAFF31 is)."""
+    [s] = series_for(_real(), "CostBarrierToCare", "MEPS")
+    assert [p.variable.wave for p in s.points] == [2019, 2021, 2023]
+
+
+def test_meps_year_in_name_variables_link_across_waves():
+    [s] = series_for(_real(), "HealthInsuranceStatus", "MEPS")
+    assert [p.variable.code for p in s.points] == ["INSCOV17", "INSCOV19", "INSCOV21", "INSCOV23"]

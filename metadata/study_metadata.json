@@ -1,21 +1,75 @@
 {
-  "_about": "Study-level facts per survey wave. Every row cites the document it came from. Rows for 2017, 2019 and 2021 are added as each survey's codebooks are read (see docs/plans/2026-12-14-directed-lineage-plan.md, Task 7).",
-  "studies": [
-    {"survey": "BRFSS", "wave": 2023, "sampling_frame": "Non-institutionalised US adults 18 and over, landline and cellular telephone frames",
-     "unit_of_analysis": "person", "mode": "telephone", "weight_variable": "_LLCPWT",
-     "comparability_notes": "Final weight for the combined landline and cell sample.",
-     "citation": "BRFSS 2023 LLCP codebook; weight column checked by scripts/build_derived.py against the US adult total"},
-    {"survey": "MEPS", "wave": 2023, "sampling_frame": "US civilian non-institutionalised population, all ages, from the prior-year NHIS sample",
-     "unit_of_analysis": "person", "mode": "household interviews over overlapping panels", "weight_variable": "PERWT23F",
-     "comparability_notes": "Person-level final weight; panels 27 and 28 contribute to 2023.",
-     "citation": "MEPS HC-251 documentation section 2.0 (meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.shtml)"},
-    {"survey": "PSID", "wave": 2023, "sampling_frame": "Panel of US families and their descendants, followed since 1968",
-     "unit_of_analysis": "family", "mode": "interview", "weight_variable": "ER35265",
-     "comparability_notes": "Health items sit on the family file; estimates here describe family reference persons.",
-     "citation": "PSID IND2023ER codebook (data/raw/psid/IND2023ER_codebook.pdf)"},
-    {"survey": "NHIS", "wave": 2023, "sampling_frame": "US civilian non-institutionalised population; one Sample Adult per family",
-     "unit_of_analysis": "person", "mode": "household interview", "weight_variable": "WTFA_A",
-     "comparability_notes": "Sample Adult final annual weight. The questionnaire was redesigned in 2019.",
-     "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"}
-  ]
+ "_about": "Study-level facts per survey wave. Every row cites the document it came from. Rows for 2017, 2019 and 2021 are added as each survey's codebooks are read (see docs/plans/2026-12-14-directed-lineage-plan.md, Task 7).",
+ "studies": [
+  {
+   "survey": "BRFSS",
+   "wave": 2023,
+   "sampling_frame": "Non-institutionalised US adults 18 and over, landline and cellular telephone frames",
+   "unit_of_analysis": "person",
+   "mode": "telephone",
+   "weight_variable": "_LLCPWT",
+   "comparability_notes": "Final weight for the combined landline and cell sample.",
+   "citation": "BRFSS 2023 LLCP codebook; weight column checked by scripts/build_derived.py against the US adult total"
+  },
+  {
+   "survey": "MEPS",
+   "wave": 2023,
+   "sampling_frame": "US civilian non-institutionalised population, all ages, from the prior-year NHIS sample",
+   "unit_of_analysis": "person",
+   "mode": "household interviews over overlapping panels",
+   "weight_variable": "PERWT23F",
+   "comparability_notes": "Person-level final weight; panels 27 and 28 contribute to 2023.",
+   "citation": "MEPS HC-251 documentation section 2.0 (meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.shtml)"
+  },
+  {
+   "survey": "PSID",
+   "wave": 2023,
+   "sampling_frame": "Panel of US families and their descendants, followed since 1968",
+   "unit_of_analysis": "family",
+   "mode": "interview",
+   "weight_variable": "ER35265",
+   "comparability_notes": "Health items sit on the family file; estimates here describe family reference persons.",
+   "citation": "PSID IND2023ER codebook (data/raw/psid/IND2023ER_codebook.pdf)"
+  },
+  {
+   "survey": "NHIS",
+   "wave": 2023,
+   "sampling_frame": "US civilian non-institutionalised population; one Sample Adult per family",
+   "unit_of_analysis": "person",
+   "mode": "household interview",
+   "weight_variable": "WTFA_A",
+   "comparability_notes": "Sample Adult final annual weight. The questionnaire was redesigned in 2019.",
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "wave": 2017,
+   "sampling_frame": "US civilian non-institutionalised population, all ages, from the prior-year NHIS sample",
+   "unit_of_analysis": "person",
+   "mode": "household interviews over overlapping panels",
+   "weight_variable": "PERWT17F",
+   "comparability_notes": "Instrument design changed in Spring 2018; 2017 Panel 22 Round 3 and Panel 21 Round 5 data were transformed to conform to the previous design. Expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "wave": 2019,
+   "sampling_frame": "US civilian non-institutionalised population, all ages, from the prior-year NHIS sample",
+   "unit_of_analysis": "person",
+   "mode": "household interviews over overlapping panels",
+   "weight_variable": "PERWT19F",
+   "comparability_notes": "First full year on the redesigned instrument. DIABDX_M18 replaces DIABDX (asked of all ages).",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "wave": 2021,
+   "sampling_frame": "US civilian non-institutionalised population, all ages, from the prior-year NHIS sample",
+   "unit_of_analysis": "person",
+   "mode": "household interviews over overlapping panels",
+   "weight_variable": "PERWT21F",
+   "comparability_notes": "Same instrument as 2019; collected during the COVID-19 pandemic.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  }
+ ]
 }

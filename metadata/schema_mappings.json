@@ -909,6 +909,286 @@
     99
    ],
    "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "RTHLTH53",
+   "label": "PERCEIVED HEALTH STATUS - RD 5/3",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "RTHLTH53",
+   "label": "PERCEIVED HEALTH STATUS - RD 5/3",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "RTHLTH53",
+   "label": "PERCEIVED HEALTH STATUS - RD 5/3",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "HIBPDX",
+   "label": "HIGH BLOOD PRESSURE DIAG (>17)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "HIBPDX",
+   "label": "HIGH BLOOD PRESSURE DIAG (>17)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "HIBPDX",
+   "label": "HIGH BLOOD PRESSURE DIAG (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ASTHDX",
+   "label": "ASTHMA DIAGNOSIS",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ASTHDX",
+   "label": "ASTHMA DIAGNOSIS",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ASTHDX",
+   "label": "ASTHMA DIAGNOSIS",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "MIDX",
+   "label": "HEART ATTACK (MI) DIAG (>17)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "MIDX",
+   "label": "HEART ATTACK (MI) DIAG (>17)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "MIDX",
+   "label": "HEART ATTACK (MI) DIAG (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "CHDDX",
+   "label": "CORONARY HRT DISEASE DIAG (>17)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "CHDDX",
+   "label": "CORONARY HRT DISEASE DIAG (>17)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "CHDDX",
+   "label": "CORONARY HRT DISEASE DIAG (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ANGIDX",
+   "label": "ANGINA DIAGNOSIS (>17)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ANGIDX",
+   "label": "ANGINA DIAGNOSIS (>17)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "ANGIDX",
+   "label": "ANGINA DIAGNOSIS (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "STRKDX",
+   "label": "STROKE DIAGNOSIS (>17)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "STRKDX",
+   "label": "STROKE DIAGNOSIS (>17)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "STRKDX",
+   "label": "STROKE DIAGNOSIS (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "DIABDX_M18",
+   "label": "DIABETES DIAGNOSIS",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "DIABDX_M18",
+   "label": "DIABETES DIAGNOSIS",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "DIABDX",
+   "label": "DIABETES DIAGNOSIS (>17)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "INSCOV21",
+   "label": "HEALTH INSURANCE COVERAGE INDICATOR 2021",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "INSCOV19",
+   "label": "HEALTH INSURANCE COVERAGE INDICATOR 2019",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "INSCOV17",
+   "label": "HEALTH INSURANCE COVERAGE INDICATOR 2017",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "TOTSLF21",
+   "label": "TOTAL AMT PAID BY SELF/FAMILY 21",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "TOTSLF19",
+   "label": "TOTAL AMT PAID BY SELF/FAMILY 19",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "TOTSLF17",
+   "label": "TOTAL AMT PAID BY SELF/FAMILY 17",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "AGE21X",
+   "label": "AGE AS OF 12/31/21 (EDITED/IMPUTED)",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "AGE19X",
+   "label": "AGE AS OF 12/31/19 (EDITED/IMPUTED)",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "AGE17X",
+   "label": "AGE AS OF 12/31/17 (EDITED/IMPUTED)",
+   "wave": 2017,
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "AFRDCA42",
+   "label": "COULD NOT AFFORD MED CARE-R4/2",
+   "wave": 2021,
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
+  },
+  {
+   "survey": "MEPS",
+   "code": "AFRDCA42",
+   "label": "COULD NOT AFFORD MED CARE-R4/2",
+   "wave": 2019,
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "unit_of_analysis": "person"
   }
  ],
  "edges": [
@@ -1697,6 +1977,428 @@
    "confidence": 1.0,
    "transform": "years_to_band5",
    "notes": "Exact age coarsens to a five-year band without loss for banding purposes; a band cannot be turned back into exact age, so there is no reverse edge."
+  }
+ ],
+ "lineage": [
+  {
+   "survey": "MEPS",
+   "source": "RTHLTH53",
+   "source_wave": 2021,
+   "target": "RTHLTH53",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "RTHLTH53",
+   "source_wave": 2019,
+   "target": "RTHLTH53",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "RTHLTH53",
+   "source_wave": 2017,
+   "target": "RTHLTH53",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "HIBPDX",
+   "source_wave": 2021,
+   "target": "HIBPDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "HIBPDX",
+   "source_wave": 2019,
+   "target": "HIBPDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "HIBPDX",
+   "source_wave": 2017,
+   "target": "HIBPDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ASTHDX",
+   "source_wave": 2021,
+   "target": "ASTHDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ASTHDX",
+   "source_wave": 2019,
+   "target": "ASTHDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ASTHDX",
+   "source_wave": 2017,
+   "target": "ASTHDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "MIDX",
+   "source_wave": 2021,
+   "target": "MIDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "MIDX",
+   "source_wave": 2019,
+   "target": "MIDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "MIDX",
+   "source_wave": 2017,
+   "target": "MIDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "CHDDX",
+   "source_wave": 2021,
+   "target": "CHDDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "CHDDX",
+   "source_wave": 2019,
+   "target": "CHDDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "CHDDX",
+   "source_wave": 2017,
+   "target": "CHDDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ANGIDX",
+   "source_wave": 2021,
+   "target": "ANGIDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ANGIDX",
+   "source_wave": 2019,
+   "target": "ANGIDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "ANGIDX",
+   "source_wave": 2017,
+   "target": "ANGIDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "STRKDX",
+   "source_wave": 2021,
+   "target": "STRKDX",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "STRKDX",
+   "source_wave": 2019,
+   "target": "STRKDX",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "STRKDX",
+   "source_wave": 2017,
+   "target": "STRKDX",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "DIABDX_M18",
+   "source_wave": 2021,
+   "target": "DIABDX_M18",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "DIABDX_M18",
+   "source_wave": 2019,
+   "target": "DIABDX_M18",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "DIABDX",
+   "source_wave": 2017,
+   "target": "DIABDX_M18",
+   "target_wave": 2019,
+   "confidence": 0.7,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Prior to 2018 diabetes was asked of persons 18+; from 2018 DIABDX_M18 replaces DIABDX and is asked of all ages, excluding gestational diabetes (HC-216 doc, Diabetes section). MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation; HC-216 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "INSCOV21",
+   "source_wave": 2021,
+   "target": "INSCOV23",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "INSCOV19",
+   "source_wave": 2019,
+   "target": "INSCOV21",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "INSCOV17",
+   "source_wave": 2017,
+   "target": "INSCOV19",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "TOTSLF21",
+   "source_wave": 2021,
+   "target": "TOTSLF23",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "TOTSLF19",
+   "source_wave": 2019,
+   "target": "TOTSLF21",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "TOTSLF17",
+   "source_wave": 2017,
+   "target": "TOTSLF19",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "AGE21X",
+   "source_wave": 2021,
+   "target": "AGE23X",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "AGE19X",
+   "source_wave": 2019,
+   "target": "AGE21X",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "rename",
+   "reversible": true,
+   "notes": "Year is part of the variable name; label and definition match.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "AGE17X",
+   "source_wave": 2017,
+   "target": "AGE19X",
+   "target_wave": 2019,
+   "confidence": 0.75,
+   "kind": "redesign",
+   "reversible": false,
+   "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+  },
+  {
+   "survey": "MEPS",
+   "source": "AFRDCA42",
+   "source_wave": 2021,
+   "target": "AFRDCA42",
+   "target_wave": 2023,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+  },
+  {
+   "survey": "MEPS",
+   "source": "AFRDCA42",
+   "source_wave": 2019,
+   "target": "AFRDCA42",
+   "target_wave": 2021,
+   "confidence": 0.95,
+   "kind": "same",
+   "reversible": true,
+   "notes": "Same measure; name and label match in both years, value codes not diffed.",
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
   }
  ]
 }
