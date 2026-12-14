@@ -10,3 +10,6 @@ __pycache__/
 *.pdf
 Final
 .superpowers/
+
+# PSID conditions of use do not permit redistributing respondent data
+data/derived/psid_sample.csv.gz

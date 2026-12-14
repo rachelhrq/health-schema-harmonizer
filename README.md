@@ -34,8 +34,8 @@ coverage matrix.
 pytest -q
 ```
 
-Expect **170 passing, 1 skipped**. The skip is the PSID data-contract check, which runs
-only for a user who has built their own PSID extract (see "Rebuild the data from source").
+Expect **175 passing**. The PSID data-contract check is skipped unless you have built
+your own PSID extract (see "Rebuild the data from source").
 
 ## Start the interface
 
@@ -66,7 +66,8 @@ The repository ships the derived extracts, so this is only needed to refresh the
 
 ```bash
 python scripts/build_derived.py --brfss --meps --psid
-python scripts/benchmark.py        # regenerates docs/benchmark.md
+python scripts/build_derived.py --summary   # regenerates docs/findings.md
+python scripts/benchmark.py                 # regenerates docs/benchmark.md
 ```
 
 `build_derived.py` refuses to write the BRFSS extract unless the weights sum to a plausible
@@ -91,7 +92,7 @@ src/harmonizer/
   export.py                  harmonized CSV and pandas snippets
   ingest/                    brfss.py, meps.py, psid.py
 app/streamlit_app.py
-tests/                       170 tests
+tests/                       175 tests
 docs/                        design, plan, benchmark
 ```
 
@@ -99,5 +100,8 @@ docs/                        design, plan, benchmark
 
 The system aligns schemas; it does not make estimates interchangeable. BRFSS and MEPS both
 measure cost-barrier-to-care with an exact, high-confidence alignment, and their weighted
-estimates still differ by 2.4x because the reference periods differ. That gap is the point of
-the tool, and SPEC.md §6 works through it.
+estimates still differ by 2.4x because the reference periods differ. Meanwhile the
+coronary-heart-disease gap of 1.8x was predicted in advance by a 0.70 confidence weight.
+Alignment confidence warns you when a survey measures *less* than a construct; it cannot tell
+you two surveys measure the *same* thing. SPEC.md §6 works this through, and
+`docs/findings.md` has the full table.
