@@ -172,3 +172,186 @@ def test_a_deliberately_broken_search_is_caught():
     best = find_crosswalk(g, "PSID:A", "BRFSS")[0]
     assert best.target.code == "HIGH"
     assert best.confidence > 0.9 * 0.1
+
+
+# ---------------------------------------------------------------------------
+# Derivation (directed construct -> construct) and lineage (variable@wave -> successor)
+# ---------------------------------------------------------------------------
+from harmonizer.models import BASE_WAVE, DerivationEdge, LineageEdge  # noqa: E402
+
+
+def vw(survey, code, wave):
+    return SurveyVariable(survey, code, f"{code} label", wave=wave)
+
+
+def derive(g, src, dst, w):
+    g.add_derivation(DerivationEdge(src, dst, w, "", lambda x: x))
+
+
+def succ(g, old, new, w, reversible=False):
+    g.add_lineage(LineageEdge(old, new, w, "", "test", reversible))
+
+
+@pytest.fixture
+def age_graph():
+    g = SchemaAlignmentGraph()
+    years, band = con("AgeYears"), con("AgeBand5")
+    link(g, v("PSID", "AGE"), years, 0.95)
+    link(g, v("BRFSS", "BAND"), band, 0.95)
+    derive(g, years, band, 1.0)
+    return g
+
+
+def test_derivation_reaches_target_with_no_shared_construct(age_graph):
+    paths = find_crosswalk(age_graph, "PSID:AGE", "BRFSS")
+    assert [p.target.uid for p in paths] == ["BRFSS:BAND"]
+    p = paths[0]
+    assert p.derivation_steps == 1 and p.lineage_steps == 0
+    assert p.hops == 3 and not p.is_direct
+    assert p.node_uids == ("PSID:AGE", "AgeYears", "AgeBand5", "BRFSS:BAND")
+    assert p.confidence == pytest.approx(0.95 * 1.0 * 0.95)
+
+
+def test_derivation_is_not_traversed_backward(age_graph):
+    assert find_crosswalk(age_graph, "BRFSS:BAND", "PSID") == []
+
+
+def test_lineage_chain_confidence_is_product():
+    g = SchemaAlignmentGraph()
+    a17, a19, a23 = vw("BRFSS", "A", 2017), vw("BRFSS", "A", 2019), vw("BRFSS", "A", 2023)
+    succ(g, a17, a19, 0.9)
+    succ(g, a19, a23, 0.8)
+    p = find_crosswalk(g, a17.uid, "BRFSS")[0]
+    assert p.target.uid == "BRFSS:A" and p.lineage_steps == 2 and p.hops == 0
+    assert p.confidence == pytest.approx(0.72)
+
+
+def test_irreversible_lineage_not_traversed_backward():
+    g = SchemaAlignmentGraph()
+    old, new = vw("BRFSS", "A", 2017), vw("BRFSS", "A", 2023)
+    succ(g, old, new, 0.9, reversible=False)
+    assert find_crosswalk(g, new.uid, "BRFSS", target_wave=2017) == []
+
+
+def test_reversible_lineage_reaches_earlier_wave():
+    g = SchemaAlignmentGraph()
+    old, new = vw("BRFSS", "A", 2017), vw("BRFSS", "A", 2023)
+    succ(g, old, new, 0.9, reversible=True)
+    p = find_crosswalk(g, new.uid, "BRFSS", target_wave=2017)[0]
+    assert p.target.uid == "BRFSS:A@2017" and p.lineage_steps == 1
+
+
+def test_source_in_earlier_wave_routes_via_lineage_to_2023_then_across():
+    g = SchemaAlignmentGraph()
+    c = con("Diabetes")
+    old, new = vw("PSID", "ER68459", 2017), vw("PSID", "ER84587", 2023)
+    succ(g, old, new, 0.9)
+    link(g, new, c, 0.95)
+    link(g, v("BRFSS", "DIABETE4"), c, 0.95)
+    p = find_crosswalk(g, old.uid, "BRFSS")[0]
+    assert p.target.uid == "BRFSS:DIABETE4"
+    assert p.lineage_steps == 1 and p.hops == 2
+    assert p.confidence == pytest.approx(0.9 * 0.95 * 0.95)
+
+
+def test_max_lineage_limits_the_chain():
+    g = SchemaAlignmentGraph()
+    a = [vw("BRFSS", "A", w) for w in (2017, 2019, 2021, 2023)]
+    for x, y in zip(a, a[1:]):
+        succ(g, x, y, 0.9)
+    assert find_crosswalk(g, a[0].uid, "BRFSS", max_lineage=2) == []
+    assert len(find_crosswalk(g, a[0].uid, "BRFSS", max_lineage=3)) == 1
+
+
+def test_derivation_cycle_terminates():
+    g = SchemaAlignmentGraph()
+    a, b = con("A"), con("B")
+    link(g, v("PSID", "X"), a, 0.9)
+    link(g, v("BRFSS", "Y"), b, 0.9)
+    derive(g, a, b, 0.9)
+    derive(g, b, a, 0.9)
+    assert [p.target.uid for p in find_crosswalk(g, "PSID:X", "BRFSS")] == ["BRFSS:Y"]
+
+
+def test_lineage_diamond_returns_each_target_once():
+    g = SchemaAlignmentGraph()
+    s, m1, m2, t = (vw("BRFSS", c, w) for c, w in
+                    (("S", 2017), ("M1", 2019), ("M2", 2019), ("T", 2021)))
+    succ(g, s, m1, 0.9)
+    succ(g, s, m2, 0.5)
+    succ(g, m1, t, 0.9)
+    succ(g, m2, t, 0.9)
+    paths = find_crosswalk(g, s.uid, "BRFSS", target_wave=2021)
+    assert [p.target.uid for p in paths] == ["BRFSS:T@2021"]
+    assert paths[0].confidence == pytest.approx(0.81)
+
+
+def test_unreachable_with_derivation_and_lineage_present_returns_empty_and_diagnoses(age_graph):
+    assert find_crosswalk(age_graph, "BRFSS:BAND", "MEPS") == []
+    assert "no path" in diagnose(age_graph, "BRFSS:BAND", "MEPS").lower()
+
+
+def _random_extended_graph(rng):
+    g = SchemaAlignmentGraph()
+    constructs = [con(f"C{i}") for i in range(rng.randint(2, 4))]
+    bases = [v(rng.choice(["PSID", "BRFSS", "MEPS"]), f"X{i}") for i in range(rng.randint(3, 6))]
+    sources = list(bases)
+    for var in bases:
+        for c in rng.sample(constructs, rng.randint(1, len(constructs))):
+            link(g, var, c, round(rng.uniform(0.05, 1.0), 3))
+        prev = var
+        for wave in (2021, 2019):
+            if rng.random() < 0.6:
+                old = vw(var.survey, var.code, wave)
+                succ(g, old, prev, round(rng.uniform(0.3, 1.0), 3), rng.random() < 0.5)
+                sources.append(old)
+                prev = old
+    for _ in range(rng.randint(0, 3)):
+        a, b = rng.sample(constructs, 2)
+        derive(g, a, b, round(rng.uniform(0.3, 1.0), 3))
+    return g, sources
+
+
+def _exhaustive_extended(g, source_uid, target_survey, target_wave, max_hops, max_lineage):
+    """Brute-force every simple path over alignment, derivation and lineage edges."""
+    best: dict[str, float] = {}
+
+    def walk(uid, visited, product, hops, lin):
+        if (uid != source_uid and g.is_variable(uid) and g[uid].survey == target_survey
+                and g[uid].wave == target_wave):
+            best[uid] = max(best.get(uid, 0.0), product)
+        moves = []
+        if g.is_variable(uid):
+            moves += [(e.construct.construct_id, e.confidence, 1, 0)
+                      for e in g.edges_from_variable(uid)]
+            moves += [(e.target.uid, e.confidence, 0, 1) for e in g.lineage_from(uid)]
+            moves += [(e.source.uid, e.confidence, 0, 1) for e in g.lineage_to(uid)
+                      if e.reversible]
+        else:
+            moves += [(e.source_vars[0].uid, e.confidence, 1, 0)
+                      for e in g.edges_from_construct(uid)]
+            moves += [(e.target.construct_id, e.confidence, 1, 0)
+                      for e in g.derivations_from(uid)]
+        for nxt, w, dh, dl in moves:
+            if nxt in visited or hops + dh > max_hops or lin + dl > max_lineage:
+                continue
+            walk(nxt, visited | {nxt}, product * w, hops + dh, lin + dl)
+
+    walk(source_uid, {source_uid}, 1.0, 0, 0)
+    return best
+
+
+@pytest.mark.parametrize("seed", range(50))
+def test_dijkstra_matches_exhaustive_enumeration_with_derivations_and_lineage(seed):
+    rng = random.Random(1000 + seed)
+    g, sources = _random_extended_graph(rng)
+    for source in sources:
+        for survey in ("PSID", "BRFSS", "MEPS"):
+            for wave in (BASE_WAVE, 2021):
+                got = {p.target.uid: p.confidence for p in find_crosswalk(
+                    g, source.uid, survey, max_hops=4, target_wave=wave, max_lineage=2)}
+                want = _exhaustive_extended(g, source.uid, survey, wave, 4, 2)
+                assert set(got) == set(want), f"seed {seed} {source.uid}->{survey}@{wave}"
+                for uid, conf in want.items():
+                    assert got[uid] == pytest.approx(conf), (
+                        f"seed {seed}: {source.uid}->{uid}: got {got[uid]}, best is {conf}")

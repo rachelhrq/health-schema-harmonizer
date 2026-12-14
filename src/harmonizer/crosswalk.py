@@ -1,6 +1,13 @@
-"""Best-first (Dijkstra) crosswalk search over the bipartite alignment graph.
+"""Best-first (Dijkstra) crosswalk search over the alignment graph.
 
-A crosswalk is a path that alternates partitions:
+Three kinds of edge can appear on a route: alignment edges (variable <-> construct),
+derivation edges (construct -> construct, directed) and lineage edges (a variable to its
+successor in a later wave of the same survey, walked backward only when marked reversible).
+Alignment and derivation edges spend the ``max_hops`` budget; lineage edges spend a separate
+``max_lineage`` budget so that following a variable across four waves never exhausts the
+budget for crossing surveys.
+
+With alignment edges only, a crosswalk is a path that alternates partitions:
 ``source variable -> construct -> target variable`` for a direct match, and
 ``source -> construct -> bridging variable -> construct -> target`` when no construct is
 shared by both surveys. Path quality is the product of the edge confidences, so the search
@@ -20,7 +27,15 @@ import math
 from dataclasses import dataclass
 
 from .graph import SchemaAlignmentGraph
-from .models import SURVEYS, AlignmentEdge, SurveyVariable, UnknownNodeError
+from .models import (
+    BASE_WAVE,
+    SURVEYS,
+    AlignmentEdge,
+    DerivationEdge,
+    LineageEdge,
+    SurveyVariable,
+    UnknownNodeError,
+)
 
 
 @dataclass(frozen=True)
@@ -28,38 +43,61 @@ class CrosswalkPath:
     """One resolved route from a source variable to a target variable.
 
     Invariants:
-        * ``node_uids`` alternates variable, construct, variable, ... and has ``hops + 1``
-          entries, so ``hops`` is always even and at least 2.
+        * ``node_uids`` starts and ends at a variable and has ``len(edges) + 1`` entries.
         * ``confidence`` equals the product of ``edges`` confidences.
+        * ``hops`` counts alignment and derivation edges only; lineage steps are counted
+          separately by ``lineage_steps``.
     """
 
     source: SurveyVariable
     target: SurveyVariable
     node_uids: tuple[str, ...]
-    edges: tuple[AlignmentEdge, ...]
+    edges: tuple[AlignmentEdge | DerivationEdge | LineageEdge, ...]
     confidence: float
 
     @property
+    def alignment_hops(self) -> int:
+        return sum(isinstance(e, AlignmentEdge) for e in self.edges)
+
+    @property
+    def derivation_steps(self) -> int:
+        return sum(isinstance(e, DerivationEdge) for e in self.edges)
+
+    @property
+    def lineage_steps(self) -> int:
+        return sum(isinstance(e, LineageEdge) for e in self.edges)
+
+    @property
     def hops(self) -> int:
-        return len(self.edges)
+        return self.alignment_hops + self.derivation_steps
 
     @property
     def is_direct(self) -> bool:
-        """True when one shared construct links both surveys (a 2-hop path)."""
-        return self.hops == 2
+        """True when one shared construct links both surveys and nothing else was needed."""
+        return self.hops == 2 and self.derivation_steps == 0 and self.lineage_steps == 0
 
     @property
     def is_proxy(self) -> bool:
-        """True when any edge on the route is a proxy rather than an exact alignment."""
-        return any(e.kind == "proxy" for e in self.edges) or self.hops > 2
+        """True when any alignment edge is a proxy or the route bridges through a third survey."""
+        return any(isinstance(e, AlignmentEdge) and e.kind == "proxy"
+                   for e in self.edges) or self.alignment_hops > 2
 
     @property
     def is_composite(self) -> bool:
-        return any(e.is_composite for e in self.edges)
+        return any(isinstance(e, AlignmentEdge) and e.is_composite for e in self.edges)
 
     @property
     def constructs(self) -> tuple[str, ...]:
-        return self.node_uids[1::2]
+        """Construct ids on the route, in order, without repeats."""
+        out: list[str] = []
+        for e in self.edges:
+            ids = ((e.construct.construct_id,) if isinstance(e, AlignmentEdge)
+                   else (e.source.construct_id, e.target.construct_id)
+                   if isinstance(e, DerivationEdge) else ())
+            for cid in ids:
+                if cid not in out:
+                    out.append(cid)
+        return tuple(out)
 
     @property
     def unit_mismatch(self) -> bool:
@@ -71,18 +109,27 @@ class CrosswalkPath:
 
 
 def _neighbours(graph: SchemaAlignmentGraph, uid: str):
-    """Yield ``(next_uid, edge)`` for every edge incident to ``uid``, in either direction."""
+    """Yield ``(next_uid, edge)`` for every edge that may be walked from ``uid``."""
     if graph.is_variable(uid):
         for e in graph.edges_from_variable(uid):
             yield e.construct.construct_id, e
+        for e in graph.lineage_from(uid):
+            yield e.target.uid, e
+        for e in graph.lineage_to(uid):
+            if e.reversible:
+                yield e.source.uid, e
     else:
         for e in graph.edges_from_construct(uid):
             for v in e.source_vars:
                 yield v.uid, e
+        for e in graph.derivations_from(uid):
+            yield e.target.construct_id, e
 
 
 def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: str,
-                   min_confidence: float = 0.0, max_hops: int = 4) -> list[CrosswalkPath]:
+                   min_confidence: float = 0.0, max_hops: int = 4,
+                   target_wave: int | None = None,
+                   max_lineage: int = 4) -> list[CrosswalkPath]:
     """Return every reachable variable in ``target_survey``, best path first.
 
     Args:
@@ -90,11 +137,15 @@ def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: 
         target_survey: one of :data:`~harmonizer.models.SURVEYS`.
         min_confidence: edges weaker than this are not traversed, so raising the threshold
             prunes proxy bridges before it prunes exact alignments.
-        max_hops: maximum edges in a path; 2 is a direct crosswalk, 4 allows one bridge.
+        max_hops: maximum alignment plus derivation edges; 2 is a direct crosswalk, 4 allows
+            one bridge.
+        target_wave: only variables from this wave are returned; ``None`` means the base
+            wave, which keeps every v1 call unchanged.
+        max_lineage: maximum lineage edges on a route.
 
     Returns:
         Paths sorted by descending confidence, then by target uid for stability. Empty when
-        the target survey is unreachable; :func:`diagnose` explains why.
+        the target is unreachable; :func:`diagnose` explains why.
 
     Raises:
         UnknownNodeError: ``source_uid`` is not a variable in the graph.
@@ -104,50 +155,56 @@ def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: 
         raise ValueError(f"unknown survey {target_survey!r}; expected one of {SURVEYS}")
     if not graph.is_variable(source_uid):
         raise UnknownNodeError(source_uid, "expected a registered survey variable")
+    wanted_wave = BASE_WAVE if target_wave is None else target_wave
 
-    # cost = -ln(confidence) >= 0; state is (uid, hops) so hop-limited routes stay optimal.
-    start = (source_uid, 0)
-    dist: dict[tuple[str, int], float] = {start: 0.0}
-    prev: dict[tuple[str, int], tuple[tuple[str, int], AlignmentEdge]] = {}
-    queue: list[tuple[float, str, int]] = [(0.0, source_uid, 0)]
-    finalised: set[tuple[str, int]] = set()
+    # cost = -ln(confidence) >= 0. The state carries both budgets, so a route that is optimal
+    # under the hop limits is never discarded for a cheaper one that spent the budget.
+    State = tuple[str, int, int]
+    start: State = (source_uid, 0, 0)
+    dist: dict[State, float] = {start: 0.0}
+    prev: dict[State, tuple[State, object]] = {}
+    queue: list[tuple[float, str, int, int]] = [(0.0, source_uid, 0, 0)]
+    finalised: set[State] = set()
 
     while queue:
-        cost, uid, hops = heapq.heappop(queue)
-        state = (uid, hops)
+        cost, uid, hops, lin = heapq.heappop(queue)
+        state = (uid, hops, lin)
         if state in finalised:
             continue
         finalised.add(state)
-        if hops >= max_hops:
-            continue
         for nxt, edge in _neighbours(graph, uid):
             if edge.confidence < min_confidence:
                 continue
-            nxt_state = (nxt, hops + 1)
+            is_lineage = isinstance(edge, LineageEdge)
+            nxt_state = (nxt, hops + (0 if is_lineage else 1), lin + (1 if is_lineage else 0))
+            if nxt_state[1] > max_hops or nxt_state[2] > max_lineage:
+                continue
             nxt_cost = cost - math.log(edge.confidence)
             if nxt_cost < dist.get(nxt_state, math.inf) - 1e-12:
                 dist[nxt_state] = nxt_cost
                 prev[nxt_state] = (state, edge)
-                heapq.heappush(queue, (nxt_cost, nxt, hops + 1))
+                heapq.heappush(queue, (nxt_cost, nxt, nxt_state[1], nxt_state[2]))
 
-    best: dict[str, tuple[float, tuple[str, int]]] = {}
-    for (uid, hops), cost in dist.items():
-        if hops == 0 or hops % 2 or uid == source_uid:
+    best: dict[str, tuple[float, State]] = {}
+    for state, cost in dist.items():
+        uid = state[0]
+        if uid == source_uid or not graph.is_variable(uid):
             continue
-        if not graph.is_variable(uid) or graph[uid].survey != target_survey:
+        var = graph[uid]
+        if var.survey != target_survey or var.wave != wanted_wave:
             continue
         if uid not in best or cost < best[uid][0] - 1e-12:
-            best[uid] = (cost, (uid, hops))
+            best[uid] = (cost, state)
 
     paths = [_rebuild(graph, source_uid, state, prev) for _, state in best.values()]
     paths.sort(key=lambda p: (-p.confidence, p.target.uid))
     return paths
 
 
-def _rebuild(graph: SchemaAlignmentGraph, source_uid: str, state: tuple[str, int],
+def _rebuild(graph: SchemaAlignmentGraph, source_uid: str, state: tuple[str, int, int],
              prev: dict) -> CrosswalkPath:
     uids: list[str] = [state[0]]
-    edges: list[AlignmentEdge] = []
+    edges: list = []
     cur = state
     while cur in prev:
         cur, edge = prev[cur]
@@ -163,18 +220,24 @@ def _rebuild(graph: SchemaAlignmentGraph, source_uid: str, state: tuple[str, int
 
 
 def diagnose(graph: SchemaAlignmentGraph, source_uid: str, target_survey: str,
-             min_confidence: float = 0.0, max_hops: int = 4) -> str:
+             min_confidence: float = 0.0, max_hops: int = 4,
+             target_wave: int | None = None, max_lineage: int = 4) -> str:
     """Explain in one sentence why a crosswalk search returned nothing (or what it found)."""
-    paths = find_crosswalk(graph, source_uid, target_survey, min_confidence, max_hops)
+    paths = find_crosswalk(graph, source_uid, target_survey, min_confidence, max_hops,
+                           target_wave, max_lineage)
     if paths:
         return (f"{len(paths)} path(s); best {paths[0].describe()}")
     reachable = [c.construct_id for c in graph.constructs_for(source_uid)]
-    if not reachable:
+    has_lineage = bool(graph.lineage_from(source_uid) or graph.lineage_to(source_uid))
+    if not reachable and not has_lineage:
         return f"no path: {source_uid} measures no construct in this graph."
+    if not reachable:
+        return (f"no path: {source_uid} measures no construct directly and its lineage "
+                f"links do not reach {target_survey} within {max_lineage} lineage steps.")
     covered = [c for c in reachable if graph.variables_for(c, survey=target_survey)]
     if covered:
         return (f"no path: constructs {covered} reach {target_survey} but every route is "
                 f"below the confidence threshold {min_confidence}.")
     return (f"no path: {source_uid} measures {reachable}, and no variable in {target_survey} "
-            f"measures any of those constructs within {max_hops} hops. "
-            f"{target_survey} appears to have a genuine blind spot here.")
+            f"measures any of those constructs, or anything derived from them, within "
+            f"{max_hops} hops. {target_survey} appears to have a genuine blind spot here.")
