@@ -1,29 +1,31 @@
+"""The Streamlit app must import, run and render all three modes without raising."""
 from pathlib import Path
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
-APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
-PAGES = ["Concept search", "Variable detail", "Pooling planner", "Insight"]
-
-
-@pytest.mark.parametrize("page", PAGES)
-def test_each_page_renders(page):
-    at = AppTest.from_file(APP, default_timeout=120).run()
-    assert not at.exception
-    at.sidebar.radio[0].set_value(page).run()
-    assert not at.exception, [e.value for e in at.exception]
-    assert at.header[0].value
+st_testing = pytest.importorskip("streamlit.testing.v1")
+APP = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 
 
-def test_search_page_shows_lineage_hit():
-    at = AppTest.from_file(APP, default_timeout=120).run()
-    assert not at.exception
-    assert any("variables found" in m.value for m in at.markdown)
+@pytest.fixture(scope="module")
+def app():
+    at = st_testing.AppTest.from_file(str(APP), default_timeout=120)
+    at.run()
+    return at
 
 
-def test_planner_defaults_give_a_verdict():
-    at = AppTest.from_file(APP, default_timeout=120).run()
-    at.sidebar.radio[0].set_value("Pooling planner").run()
-    assert not at.exception
-    assert any("Verdict" in s.value for s in at.subheader)
+def test_app_runs_without_exception(app):
+    assert not app.exception
+
+
+def test_all_three_interaction_modes_render(app):
+    labels = {t.label for t in app.tabs}
+    assert {"Crosswalk Finder", "Coverage & Blind Spots", "Prevalence Explorer"} <= labels
+
+
+def test_crosswalk_tab_shows_a_route(app):
+    assert any("→" in c.value for c in app.code)
+
+
+def test_blind_spots_are_surfaced(app):
+    assert any("CostBarrierToCare" in e.value for e in app.error)
