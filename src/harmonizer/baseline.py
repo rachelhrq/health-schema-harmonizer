@@ -81,3 +81,41 @@ def rule_counts(surveys: tuple[int, ...] = (3, 4, 5, 10),
             "graph_edges": s * variables_per_survey,
         }
     return out
+
+
+class FlatConstructIndex:
+    """The realistic rival design: ``construct -> survey -> variables`` in plain dictionaries.
+
+    Built from the same graph, it needs one entry per variable, so it scales as the graph does
+    and answers a direct lookup in O(1) dictionary hops. What it cannot do is follow a chain:
+    it knows nothing about derivations between constructs, bridges through a third survey, or
+    lineage across waves. :func:`harmonizer.share.graph_only_share` measures how often that
+    matters.
+
+    Invariant: ``lookup`` only ever returns variables that share a construct with the source.
+    """
+
+    def __init__(self) -> None:
+        self._by_construct: dict[str, dict[str, set[str]]] = {}
+        self._constructs_of: dict[str, set[str]] = {}
+
+    @classmethod
+    def from_graph(cls, graph: SchemaAlignmentGraph) -> "FlatConstructIndex":
+        index = cls()
+        for construct_id in graph.constructs:
+            for edge in graph.edges_from_construct(construct_id):
+                for var in edge.source_vars:
+                    index._by_construct.setdefault(construct_id, {}).setdefault(
+                        var.survey, set()).add(var.uid)
+                    index._constructs_of.setdefault(var.uid, set()).add(construct_id)
+        return index
+
+    def lookup(self, source_uid: str, target_survey: str) -> list[str]:
+        """Variables in ``target_survey`` measuring any construct the source measures."""
+        if source_uid.split(":")[0] == target_survey:
+            return []
+        found: set[str] = set()
+        for construct_id in self._constructs_of.get(source_uid, ()):
+            found |= self._by_construct[construct_id].get(target_survey, set())
+        found.discard(source_uid)
+        return sorted(found)
