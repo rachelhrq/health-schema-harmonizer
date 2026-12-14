@@ -42,7 +42,8 @@ def time_search(variables, queries):
     # fairer baseline: tokenize labels once up front, then scan token sets per query
     pre = [(v.var_id, set(tokenize(f"{v.name} {v.label}"))) for v in variables]
     t = time.perf_counter()
-    res_pre = [{vid for vid, toks in pre if set(tokenize(q)) <= toks} for q in queries]
+    qsets = [set(tokenize(q)) for q in queries]
+    res_pre = [{vid for vid, toks in pre if qs <= toks} for qs in qsets]
     t_pre = time.perf_counter() - t
     assert res_pre == res_ix
     return t_ix, t_flat, t_pre
