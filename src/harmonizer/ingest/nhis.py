@@ -1,4 +1,4 @@
-"""NHIS 2023 Sample Adult public-use file: one CSV inside ``adult23csv.zip``.
+"""NHIS 2023 Sample Adult public-use file: one CSV inside ``nhis_2023_adult_data_csv.zip``.
 
 Only the twelve analysis columns are kept; the file has 647 columns and about 29,500 rows.
 Every declared column is checked against the header, so a renamed or missing variable fails at

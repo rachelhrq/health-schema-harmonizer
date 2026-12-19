@@ -29,7 +29,7 @@
    "mode": "interview",
    "weight_variable": "ER35265",
    "comparability_notes": "Health items sit on the family file; estimates here describe family reference persons.",
-   "citation": "PSID IND2023ER codebook (data/raw/psid/IND2023ER_codebook.pdf)"
+   "citation": "PSID IND2023ER codebook (data/raw/psid/2023/individual_file/IND2023ER_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -39,7 +39,7 @@
    "mode": "household interview",
    "weight_variable": "WTFA_A",
    "comparability_notes": "Sample Adult final annual weight. The questionnaire was redesigned in 2019.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -49,7 +49,7 @@
    "mode": "household interviews over overlapping panels",
    "weight_variable": "PERWT17F",
    "comparability_notes": "Instrument design changed in Spring 2018; 2017 Panel 22 Round 3 and Panel 21 Round 5 data were transformed to conform to the previous design. Expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -59,7 +59,7 @@
    "mode": "household interviews over overlapping panels",
    "weight_variable": "PERWT19F",
    "comparability_notes": "First full year on the redesigned instrument. DIABDX_M18 replaces DIABDX (asked of all ages).",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -69,7 +69,7 @@
    "mode": "household interviews over overlapping panels",
    "weight_variable": "PERWT21F",
    "comparability_notes": "Same instrument as 2019; collected during the COVID-19 pandemic.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -78,8 +78,8 @@
    "unit_of_analysis": "person",
    "mode": "household interview",
    "weight_variable": "WTFA_A",
-   "comparability_notes": "First year of the redesigned questionnaire; earlier years are not comparable and are not in this graph (2017 documentation is not on the current NCHS pages). See data/raw/nhis/2019/EReval202009-508.pdf.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf)"
+   "comparability_notes": "First year of the redesigned questionnaire; earlier years are not comparable and are not in this graph (2017 documentation is not on the current NCHS pages). See data/raw/nhis/2019/nhis_2019_redesign_evaluation.pdf.",
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -89,7 +89,7 @@
    "mode": "household interview",
    "weight_variable": "WTFA_A",
    "comparability_notes": "Same redesigned questionnaire as 2019.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -99,7 +99,7 @@
    "mode": "interview (CATI)",
    "weight_variable": "ER34651",
    "comparability_notes": "Health items sit on the family file.",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID UserGuide2017"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx) for the weight number; PSID UserGuide2017"
   },
   {
    "survey": "PSID",
@@ -109,7 +109,7 @@
    "mode": "interview (CATI)",
    "weight_variable": "ER34864",
    "comparability_notes": "Health items sit on the family file.",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID Cross-Year Index only"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx) for the weight number; PSID Cross-Year Index only"
   },
   {
    "survey": "PSID",
@@ -119,7 +119,7 @@
    "mode": "mixed mode: web and CATI",
    "weight_variable": "ER35065",
    "comparability_notes": "First wave with a web instrument; about 40% completed on the web.",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx) for the weight number; PSID UserGuide2021"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx) for the weight number; PSID UserGuide2021"
   },
   {
    "survey": "BRFSS",
@@ -129,7 +129,7 @@
    "mode": "telephone",
    "weight_variable": "_LLCPWT",
    "comparability_notes": "See the 2017 comparability-of-data document for changes from earlier years.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); data/raw/brfss/2017/compare-2017-508.pdf"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); data/raw/brfss/2017/brfss_2017_comparability.pdf"
   },
   {
    "survey": "BRFSS",
@@ -139,7 +139,7 @@
    "mode": "telephone",
    "weight_variable": "_LLCPWT",
    "comparability_notes": "See the 2019 comparability-of-data document.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); data/raw/brfss/2019/compare-2019-508.pdf"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); data/raw/brfss/2019/brfss_2019_comparability.pdf"
   },
   {
    "survey": "BRFSS",

@@ -20,18 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "app"))
 
-from harmonizer.baseline import FlatConstructIndex, PairwiseMappingTable  # noqa: E402
 from harmonizer.coverage import (  # noqa: E402
     confidence_frame,
     coverage_matrix,
     matrix_frame,
 )
-from harmonizer.crosswalk import diagnose, find_crosswalk  # noqa: E402
-from harmonizer.export import harmonized_frame, pandas_snippet  # noqa: E402
+from harmonizer.export import harmonized_frame  # noqa: E402
 from harmonizer.mappings import build_graph, known_gaps  # noqa: E402
-from harmonizer.models import BASE_WAVE, AlignmentEdge, DerivationEdge  # noqa: E402
 from harmonizer.prevalence import prevalence, prevalence_frame  # noqa: E402
 from harmonizer.studies import load_studies  # noqa: E402
+from crosswalk_view import crosswalk_view  # noqa: E402
 from views import islands_view, series_view  # noqa: E402
 
 def _styled(df, fn):
@@ -94,84 +92,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs(
 
 # --------------------------------------------------------------- 1. crosswalk
 with tab1:
-    st.subheader("Find the best route between two surveys")
-    earlier = st.checkbox("Start from an earlier wave (2017-2021)", value=False)
-    col1, col2, col3, col4 = st.columns([3, 2, 2, 2])
-    with col1:
-        source = st.selectbox(
-            "Source variable",
-            sorted(u for u, v in graph.variables.items() if earlier or v.wave == BASE_WAVE),
-            format_func=lambda u: f"{u} — {graph[u].label}")
-    with col2:
-        target = st.selectbox("Target survey",
-                              [s for s in graph.surveys() if s != source.split(":")[0]])
-    with col3:
-        threshold = st.slider("Minimum edge confidence", 0.0, 1.0, 0.0, 0.05)
-    with col4:
-        max_hops = st.radio("Search depth", [2, 4],
-                            format_func=lambda h: "Direct only" if h == 2 else "Allow bridge",
-                            index=1, horizontal=True)
-
-    paths = find_crosswalk(graph, source, target, threshold, max_hops)
-    st.caption(diagnose(graph, source, target, threshold, max_hops))
-    st.caption("A route can follow a derivation (a one-way conversion such as exact age to an "
-               "age band) or lineage (the same variable in another year).")
-
-    if not paths:
-        st.info("No route at this depth and threshold. Lower the threshold, allow a bridge, "
-                "or check the Coverage tab — this may be a genuine blind spot.")
-    for path in paths:
-        badge = "exact" if path.is_direct and not path.is_proxy else "proxy"
-        with st.expander(
-                f"{path.target.uid} — {path.target.label}  ·  confidence "
-                f"{path.confidence:.3f}  ·  {path.hops} hops  ·  {badge}"
-                + (f"  ·  {path.derivation_steps} derivation(s)" if path.derivation_steps else "")
-                + (f"  ·  {path.lineage_steps} lineage step(s)" if path.lineage_steps else ""),
-                expanded=path is paths[0]):
-            st.code(" → ".join(path.node_uids), language=None)
-            if path.is_proxy:
-                st.warning("Proxy route: these variables do not measure the same thing.")
-            if path.unit_mismatch:
-                st.error(f"Unit mismatch: {path.source.unit_of_analysis} vs "
-                         f"{path.target.unit_of_analysis} level.")
-            left, right = st.columns(2)
-            for col, var in ((left, path.source), (right, path.target)):
-                with col:
-                    st.markdown(f"**{var.uid}** — {var.label}")
-                    st.write(var.question_text or "_no question text_")
-                    if var.value_labels:
-                        st.dataframe(pd.DataFrame(
-                            {"code": list(var.value_labels),
-                             "label": list(var.value_labels.values())}),
-                            hide_index=True)
-            for edge in path.edges:
-                if isinstance(edge, AlignmentEdge):
-                    label = edge.construct.construct_id
-                elif isinstance(edge, DerivationEdge):
-                    label = (f"Derivation {edge.source.construct_id} → "
-                             f"{edge.target.construct_id}")
-                else:
-                    label = f"Lineage {edge.source.uid} → {edge.target.uid}"
-                if edge.notes:
-                    st.caption(f"**{label}** — {edge.notes}")
-            st.download_button("Download pandas recoding snippet", pandas_snippet(path),
-                               file_name=f"crosswalk_{path.source.code}_{path.target.code}.py",
-                               key=f"dl-{path.target.uid}")
-
-    with st.expander("Compare with the alternatives (flat dictionary, pairwise tables)"):
-        flat_hits = set(FlatConstructIndex.from_graph(graph).lookup(source, target))
-        table = PairwiseMappingTable.from_graph(graph)
-        baseline_hits = dict(table.lookup(source, target))
-        graph_hits = {p.target.uid: p.confidence for p in paths}
-        missed = sorted(set(graph_hits) - set(baseline_hits) - flat_hits)
-        st.write(f"Flat construct dictionary: **{len(flat_hits)}** target(s). "
-                 f"Pairwise table: **{len(baseline_hits)}** target(s). "
-                 f"Graph search: **{len(graph_hits)}**.")
-        if missed:
-            st.success("Only the graph finds: " + ", ".join(missed))
-        else:
-            st.info("Both designs agree on this query; the difference appears where a "
-                    "survey lacks the construct entirely.")
+    crosswalk_view(graph)
 
 # ---------------------------------------------------------------- 2. coverage
 with tab2:

@@ -915,7 +915,7 @@
    "code": "RTHLTH53",
    "label": "PERCEIVED HEALTH STATUS - RD 5/3",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -923,7 +923,7 @@
    "code": "RTHLTH53",
    "label": "PERCEIVED HEALTH STATUS - RD 5/3",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -931,7 +931,7 @@
    "code": "RTHLTH53",
    "label": "PERCEIVED HEALTH STATUS - RD 5/3",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -939,7 +939,7 @@
    "code": "HIBPDX",
    "label": "HIGH BLOOD PRESSURE DIAG (>17)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -947,7 +947,7 @@
    "code": "HIBPDX",
    "label": "HIGH BLOOD PRESSURE DIAG (>17)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -955,7 +955,7 @@
    "code": "HIBPDX",
    "label": "HIGH BLOOD PRESSURE DIAG (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -963,7 +963,7 @@
    "code": "ASTHDX",
    "label": "ASTHMA DIAGNOSIS",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -971,7 +971,7 @@
    "code": "ASTHDX",
    "label": "ASTHMA DIAGNOSIS",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -979,7 +979,7 @@
    "code": "ASTHDX",
    "label": "ASTHMA DIAGNOSIS",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -987,7 +987,7 @@
    "code": "MIDX",
    "label": "HEART ATTACK (MI) DIAG (>17)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -995,7 +995,7 @@
    "code": "MIDX",
    "label": "HEART ATTACK (MI) DIAG (>17)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1003,7 +1003,7 @@
    "code": "MIDX",
    "label": "HEART ATTACK (MI) DIAG (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1011,7 +1011,7 @@
    "code": "CHDDX",
    "label": "CORONARY HRT DISEASE DIAG (>17)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1019,7 +1019,7 @@
    "code": "CHDDX",
    "label": "CORONARY HRT DISEASE DIAG (>17)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1027,7 +1027,7 @@
    "code": "CHDDX",
    "label": "CORONARY HRT DISEASE DIAG (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1035,7 +1035,7 @@
    "code": "ANGIDX",
    "label": "ANGINA DIAGNOSIS (>17)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1043,7 +1043,7 @@
    "code": "ANGIDX",
    "label": "ANGINA DIAGNOSIS (>17)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1051,7 +1051,7 @@
    "code": "ANGIDX",
    "label": "ANGINA DIAGNOSIS (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1059,7 +1059,7 @@
    "code": "STRKDX",
    "label": "STROKE DIAGNOSIS (>17)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1067,7 +1067,7 @@
    "code": "STRKDX",
    "label": "STROKE DIAGNOSIS (>17)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1075,7 +1075,7 @@
    "code": "STRKDX",
    "label": "STROKE DIAGNOSIS (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1083,7 +1083,7 @@
    "code": "DIABDX_M18",
    "label": "DIABETES DIAGNOSIS",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1091,7 +1091,7 @@
    "code": "DIABDX_M18",
    "label": "DIABETES DIAGNOSIS",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1099,7 +1099,7 @@
    "code": "DIABDX",
    "label": "DIABETES DIAGNOSIS (>17)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1107,7 +1107,7 @@
    "code": "INSCOV21",
    "label": "HEALTH INSURANCE COVERAGE INDICATOR 2021",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1115,7 +1115,7 @@
    "code": "INSCOV19",
    "label": "HEALTH INSURANCE COVERAGE INDICATOR 2019",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1123,7 +1123,7 @@
    "code": "INSCOV17",
    "label": "HEALTH INSURANCE COVERAGE INDICATOR 2017",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1131,7 +1131,7 @@
    "code": "TOTSLF21",
    "label": "TOTAL AMT PAID BY SELF/FAMILY 21",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1139,7 +1139,7 @@
    "code": "TOTSLF19",
    "label": "TOTAL AMT PAID BY SELF/FAMILY 19",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1147,7 +1147,7 @@
    "code": "TOTSLF17",
    "label": "TOTAL AMT PAID BY SELF/FAMILY 17",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1155,7 +1155,7 @@
    "code": "AGE21X",
    "label": "AGE AS OF 12/31/21 (EDITED/IMPUTED)",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1163,7 +1163,7 @@
    "code": "AGE19X",
    "label": "AGE AS OF 12/31/19 (EDITED/IMPUTED)",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1171,7 +1171,7 @@
    "code": "AGE17X",
    "label": "AGE AS OF 12/31/17 (EDITED/IMPUTED)",
    "wave": 2017,
-   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1179,7 +1179,7 @@
    "code": "AFRDCA42",
    "label": "COULD NOT AFFORD MED CARE-R4/2",
    "wave": 2021,
-   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1187,7 +1187,7 @@
    "code": "AFRDCA42",
    "label": "COULD NOT AFFORD MED CARE-R4/2",
    "wave": 2019,
-   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf); value labels not diffed against 2023.",
+   "question_text": "See MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf); value labels not diffed against 2023.",
    "unit_of_analysis": "person"
   },
   {
@@ -1599,7 +1599,7 @@
    "code": "ER80550",
    "wave": 2021,
    "label": "H1 HEALTH STATUS-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1615,7 +1615,7 @@
    "code": "ER68420",
    "wave": 2017,
    "label": "H1 HEALTH STATUS-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>general health status / 04>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1623,7 +1623,7 @@
    "code": "ER80615",
    "wave": 2021,
    "label": "H5G WTR DIABETES-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1639,7 +1639,7 @@
    "code": "ER68459",
    "wave": 2017,
    "label": "H5G WTR DIABETES-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>diabetes, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1647,7 +1647,7 @@
    "code": "ER80600",
    "wave": 2021,
    "label": "H5D WTR HYPERTENSION-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1663,7 +1663,7 @@
    "code": "ER68444",
    "wave": 2017,
    "label": "H5D WTR HYPERTENSION-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>blood pressure, high, or hypertension, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1671,7 +1671,7 @@
    "code": "ER80605",
    "wave": 2021,
    "label": "H5E WTR ASTHMA-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1687,7 +1687,7 @@
    "code": "ER68449",
    "wave": 2017,
    "label": "H5E WTR ASTHMA-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>asthma, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1695,7 +1695,7 @@
    "code": "ER80589",
    "wave": 2021,
    "label": "H5B WTR HEART ATTACK-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1711,7 +1711,7 @@
    "code": "ER68433",
    "wave": 2017,
    "label": "H5B WTR HEART ATTACK-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>heart attack, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1719,7 +1719,7 @@
    "code": "ER80583",
    "wave": 2021,
    "label": "H5A WTR HAD STROKE-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1735,7 +1735,7 @@
    "code": "ER68427",
    "wave": 2017,
    "label": "H5A WTR HAD STROKE-RP",
-   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Physical Health / 03>conditions / 04>stroke, whether / 05>head/reference person:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1743,7 +1743,7 @@
    "code": "ER80954",
    "wave": 2021,
    "label": "H61D2 WTR ANY FU MEMBER HLTH INSURANCE",
-   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1759,7 +1759,7 @@
    "code": "ER70682",
    "wave": 2017,
    "label": "H61D2 WTR ANY FU MEMBER HLTH INSURANCE",
-   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Current Coverage / 03>anyone in family covered, whether:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1767,7 +1767,7 @@
    "code": "ER81893",
    "wave": 2021,
    "label": "HEALTH CARE EXPENDITURE 2021",
-   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1783,7 +1783,7 @@
    "code": "ER71517",
    "wave": 2017,
    "label": "HEALTH CARE EXPENDITURE 2017",
-   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Health Care / 03>total annual cost, imputed:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1791,7 +1791,7 @@
    "code": "ER80966",
    "wave": 2021,
    "label": "H70 TOT DR/OUTPT SURGRY/DENTAL EXPENSES",
-   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1807,7 +1807,7 @@
    "code": "ER70694",
    "wave": 2017,
    "label": "H70 TOT DR/OUTPT SURGRY/DENTAL EXPENSES",
-   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)",
+   "question_text": "Index entry: 02>Health Care / 03>amount for doctor, outpatient surgery, and dental:; wording and code set read from the FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)",
    "unit_of_analysis": "family"
   },
   {
@@ -1847,7 +1847,7 @@
    "code": "GENHLTH",
    "wave": 2019,
    "label": "General Health",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1855,7 +1855,7 @@
    "code": "GENHLTH",
    "wave": 2017,
    "label": "General Health",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1871,7 +1871,7 @@
    "code": "MEDCOST",
    "wave": 2019,
    "label": "Could Not See Doctor Because of Cost",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1879,7 +1879,7 @@
    "code": "MEDCOST",
    "wave": 2017,
    "label": "Could Not See Doctor Because of Cost",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1895,7 +1895,7 @@
    "code": "BPHIGH4",
    "wave": 2019,
    "label": "Ever Told Blood Pressure High",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1903,7 +1903,7 @@
    "code": "BPHIGH4",
    "wave": 2017,
    "label": "Ever Told Blood Pressure High",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1919,7 +1919,7 @@
    "code": "CVDINFR4",
    "wave": 2019,
    "label": "Ever Diagnosed with Heart Attack",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1927,7 +1927,7 @@
    "code": "CVDINFR4",
    "wave": 2017,
    "label": "Ever Diagnosed with Heart Attack",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1943,7 +1943,7 @@
    "code": "CVDCRHD4",
    "wave": 2019,
    "label": "Ever Diagnosed with Angina or Coronary Heart Disease",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1951,7 +1951,7 @@
    "code": "CVDCRHD4",
    "wave": 2017,
    "label": "Ever Diagnosed with Angina or Coronary Heart Disease",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1967,7 +1967,7 @@
    "code": "CVDSTRK3",
    "wave": 2019,
    "label": "Ever Diagnosed with a Stroke",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1975,7 +1975,7 @@
    "code": "CVDSTRK3",
    "wave": 2017,
    "label": "Ever Diagnosed with a Stroke",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1991,7 +1991,7 @@
    "code": "ASTHMA3",
    "wave": 2019,
    "label": "Ever Told Had Asthma",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -1999,7 +1999,7 @@
    "code": "ASTHMA3",
    "wave": 2017,
    "label": "Ever Told Had Asthma",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2015,7 +2015,7 @@
    "code": "DIABETE4",
    "wave": 2019,
    "label": "(Ever told) you had diabetes",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2023,7 +2023,7 @@
    "code": "DIABETE3",
    "wave": 2017,
    "label": "(Ever told) you have diabetes",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2039,7 +2039,7 @@
    "code": "HLTHPLN1",
    "wave": 2019,
    "label": "Have any health care coverage",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2047,7 +2047,7 @@
    "code": "HLTHPLN1",
    "wave": 2017,
    "label": "Have any health care coverage",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2063,7 +2063,7 @@
    "code": "_AGEG5YR",
    "wave": 2019,
    "label": "Reported age in five-year age categories calculated variable",
-   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   },
   {
@@ -2071,7 +2071,7 @@
    "code": "_AGEG5YR",
    "wave": 2017,
    "label": "Reported age in five-year age categories calculated variable",
-   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); value codes compared with the neighbouring year where noted in the lineage",
+   "question_text": "Name and label read from the BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); value codes compared with the neighbouring year where noted in the lineage",
    "unit_of_analysis": "person"
   }
  ],
@@ -2670,7 +2670,7 @@
     "on": "PHSTAT_A"
    },
    "notes": "Same five-point scale and direction as BRFSS GENHLTH.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), PHSTAT_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), PHSTAT_A"
   },
   {
    "construct": "DiabetesDiagnosis",
@@ -2689,7 +2689,7 @@
     }
    },
    "notes": "Ever told by a professional, excluding diabetes only during pregnancy; no borderline code.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), DIBEV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), DIBEV_A"
   },
   {
    "construct": "HypertensionDiagnosis",
@@ -2708,7 +2708,7 @@
     }
    },
    "notes": "Ever told by a professional that you had hypertension.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), HYPEV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), HYPEV_A"
   },
   {
    "construct": "AsthmaDiagnosis",
@@ -2727,7 +2727,7 @@
     }
    },
    "notes": "Ever told by a professional that you had asthma.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), ASEV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), ASEV_A"
   },
   {
    "construct": "CoronaryHeartDisease",
@@ -2762,7 +2762,7 @@
     ]
    },
    "notes": "Logical OR of heart attack and coronary heart disease; NHIS has no separate angina item in this mapping.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), MIEV_A, CHDEV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), MIEV_A, CHDEV_A"
   },
   {
    "construct": "StrokeHistory",
@@ -2781,7 +2781,7 @@
     }
    },
    "notes": "Ever told by a professional that you had a stroke.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), STREV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), STREV_A"
   },
   {
    "construct": "HealthInsuranceStatus",
@@ -2800,7 +2800,7 @@
     }
    },
    "notes": "Covered by any health insurance or coverage plan at the time of interview.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), HICOV_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), HICOV_A"
   },
   {
    "construct": "CostBarrierToCare",
@@ -2819,7 +2819,7 @@
     }
    },
    "notes": "Needed medical care but did not get it because of cost, past 12 months; BRFSS MEDCOST1 asks about seeing a doctor.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), MEDNG12M_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), MEDNG12M_A"
   },
   {
    "construct": "AgeYears",
@@ -2834,7 +2834,7 @@
     "on": "AGEP_A"
    },
    "notes": "Age in years at interview, top-coded at 85.",
-   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf), AGEP_A"
+   "citation": "NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf), AGEP_A"
   }
  ],
  "known_gaps": [
@@ -2874,7 +2874,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2886,7 +2886,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2898,7 +2898,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -2910,7 +2910,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2922,7 +2922,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2934,7 +2934,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -2946,7 +2946,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2958,7 +2958,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2970,7 +2970,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -2982,7 +2982,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -2994,7 +2994,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3006,7 +3006,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3018,7 +3018,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3030,7 +3030,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3042,7 +3042,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3054,7 +3054,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3066,7 +3066,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3078,7 +3078,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3090,7 +3090,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3102,7 +3102,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3114,7 +3114,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same measure; name and label match in both years, value codes not diffed. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3126,7 +3126,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3138,7 +3138,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3150,7 +3150,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Prior to 2018 diabetes was asked of persons 18+; from 2018 DIABDX_M18 replaces DIABDX and is asked of all ages, excluding gestational diabetes (HC-216 doc, Diabetes section). MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation; HC-216 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation; HC-216 documentation"
   },
   {
    "survey": "MEPS",
@@ -3162,7 +3162,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3174,7 +3174,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3186,7 +3186,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3198,7 +3198,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3210,7 +3210,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3222,7 +3222,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3234,7 +3234,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3246,7 +3246,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Year is part of the variable name; label and definition match.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3258,7 +3258,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Year is part of the variable name; label and definition match. MEPS HC-201 documentation, opening note: the instrument design changed in Spring 2018; 2017 data were transformed to the degree possible to conform to the previous design and users should expect possible impacts on trend analysis.",
-   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/h201cb.pdf); HC-201 documentation"
+   "citation": "MEPS HC-201 codebook (data/raw/meps/2017/meps_2017_hc201_codebook.pdf); HC-201 documentation"
   },
   {
    "survey": "MEPS",
@@ -3270,7 +3270,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/h233cb.pdf)"
+   "citation": "MEPS HC-233 codebook (data/raw/meps/2021/meps_2021_hc233_codebook.pdf)"
   },
   {
    "survey": "MEPS",
@@ -3282,7 +3282,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same measure; name and label match in both years, value codes not diffed.",
-   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/h216cb.pdf)"
+   "citation": "MEPS HC-216 codebook (data/raw/meps/2019/meps_2019_hc216_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3294,7 +3294,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3306,7 +3306,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3318,7 +3318,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3330,7 +3330,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3342,7 +3342,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3354,7 +3354,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3366,7 +3366,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3378,7 +3378,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3390,7 +3390,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3402,7 +3402,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3414,7 +3414,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3426,7 +3426,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3438,7 +3438,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3450,7 +3450,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3462,7 +3462,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3474,7 +3474,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3486,7 +3486,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3498,7 +3498,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3510,7 +3510,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/adult-codebook.pdf)"
+   "citation": "NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf); NHIS 2023 Sample Adult codebook (data/raw/nhis/2023/nhis_2023_adult_codebook.pdf)"
   },
   {
    "survey": "NHIS",
@@ -3522,7 +3522,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Question text and code set identical in both years; only line wrapping differs.",
-   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/adult-codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/adult-codebook.pdf)"
+   "citation": "NHIS 2019 Sample Adult codebook (data/raw/nhis/2019/nhis_2019_adult_codebook.pdf); NHIS 2021 Sample Adult codebook (data/raw/nhis/2021/nhis_2021_adult_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3534,7 +3534,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3546,7 +3546,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3558,7 +3558,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3570,7 +3570,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3582,7 +3582,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3594,7 +3594,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3606,7 +3606,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3618,7 +3618,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3630,7 +3630,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3642,7 +3642,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3654,7 +3654,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3666,7 +3666,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3678,7 +3678,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3690,7 +3690,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3702,7 +3702,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3714,7 +3714,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3726,7 +3726,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3738,7 +3738,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3750,7 +3750,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3762,7 +3762,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3774,7 +3774,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3786,7 +3786,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3798,7 +3798,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3810,7 +3810,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3822,7 +3822,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3834,7 +3834,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Same item under a new wave-specific number (Cross-Year Index). PSID-2021 is the first wave with a web instrument (mixed WEB/CATI mode; about 40% completed on the web), a documented comparability concern (UserGuide2021).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3846,7 +3846,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Same item under a new wave-specific number (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3858,7 +3858,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3870,7 +3870,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/FAM2021ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2021ER codebook (data/raw/psid/2021/psid_2021_family_codebook.pdf)"
   },
   {
    "survey": "PSID",
@@ -3882,7 +3882,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "Age in years at interview, same concept in every wave (Cross-Year Index).",
-   "citation": "PSID Cross-Year Index (data/raw/psid/psid.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/FAM2017ER_codebook.pdf)"
+   "citation": "PSID Cross-Year Index (data/raw/psid/psid_cross_year_index.xlsx, MATRIX sheet); FAM2017ER codebook (data/raw/psid/2017/psid_2017_family_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -3894,7 +3894,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name, wording and code set match in both codebooks.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -3906,7 +3906,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -3930,7 +3930,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -3942,7 +3942,7 @@
    "kind": "recode",
    "reversible": false,
    "notes": "MEDCOST became MEDCOST1; the 2021 wording could not be read (no 2021 codebook), so confidence is lowered.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -3966,7 +3966,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Same name and code set (1,2,3,4,7,9) in both codebooks.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -3978,7 +3978,7 @@
    "kind": "recode",
    "reversible": false,
    "notes": "BPHIGH4 became BPHIGH6; the 2021 wording and codes could not be read (no 2021 codebook).",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4002,7 +4002,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4014,7 +4014,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4038,7 +4038,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4050,7 +4050,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4074,7 +4074,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4086,7 +4086,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4110,7 +4110,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4122,7 +4122,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4146,7 +4146,7 @@
    "kind": "rename",
    "reversible": true,
    "notes": "DIABETE3 became DIABETE4; the code set (1,2,3,4,7,9) is identical in both codebooks, only the skip pattern differs.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4158,7 +4158,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4182,7 +4182,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4194,7 +4194,7 @@
    "kind": "redesign",
    "reversible": false,
    "notes": "HLTHPLN1 is a raw item (have any health care coverage); _HLTHPLN is a calculated variable (have any health insurance). Related, not identical.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",
@@ -4218,7 +4218,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/codebook17_llcp-v2-508.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf)"
+   "citation": "BRFSS 2017 codebook (data/raw/brfss/2017/brfss_2017_codebook.pdf); BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf)"
   },
   {
    "survey": "BRFSS",
@@ -4230,7 +4230,7 @@
    "kind": "same",
    "reversible": true,
    "notes": "Name and label match.",
-   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/LLCP 2019_ Codebook Report.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
+   "citation": "BRFSS 2019 codebook (data/raw/brfss/2019/brfss_2019_codebook.pdf); BRFSS 2021 SAS layout (data/raw/brfss/2021/SASOUT21_LLCP.SAS); no 2021 codebook in data/raw"
   },
   {
    "survey": "BRFSS",

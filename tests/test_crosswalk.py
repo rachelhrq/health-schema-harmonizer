@@ -12,6 +12,9 @@ from harmonizer.models import (
     SurveyVariable,
     UnknownNodeError,
 )
+from harmonizer.crosswalk import find_all
+from harmonizer.mappings import build_graph
+from harmonizer.models import WAVES
 
 
 def con(cid):
@@ -404,3 +407,25 @@ def test_a_lossy_lineage_edge_cannot_be_marked_reversible():
     with pytest.raises(SchemaValidationError):
         LineageEdge(old, new, 0.7, "", "t", reversible=True, kind="redesign")
     LineageEdge(old, new, 0.9, "", "t", reversible=True, kind="rename")
+
+
+def test_find_all_covers_every_survey_including_related_items_in_the_source_one():
+    graph = build_graph()
+    paths = find_all(graph, "PSID:ER85747")
+    targets = {p.target.uid for p in paths}
+    assert {"PSID:ER84943", "MEPS:TOTSLF23"} <= targets
+    assert "PSID:ER85747" not in targets
+    assert [p.confidence for p in paths] == sorted((p.confidence for p in paths), reverse=True)
+
+
+def test_find_all_matches_per_survey_search():
+    graph = build_graph()
+    by_survey = {p.target.uid for s in graph.surveys()
+                 for p in find_crosswalk(graph, "PSID:ER84931", s)}
+    assert {p.target.uid for p in find_all(graph, "PSID:ER84931")} == by_survey
+
+
+def test_find_all_can_include_earlier_waves():
+    graph = build_graph()
+    assert {p.target.wave for p in find_all(graph, "BRFSS:DIABETE4")} == {2023}
+    assert 2017 in {p.target.wave for p in find_all(graph, "BRFSS:DIABETE4", waves=WAVES)}

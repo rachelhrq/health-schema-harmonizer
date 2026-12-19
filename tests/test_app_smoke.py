@@ -47,7 +47,7 @@ def test_series_tab_lists_waves_and_flags_breaks():
 
 def test_crosswalk_shows_a_derivation_route():
     at = st_testing.AppTest.from_file(str(APP), default_timeout=120).run()
-    at.selectbox[0].select("PSID:ER35104").run()
+    at.selectbox(key="source").select("PSID:ER35104").run()
     assert not at.exception
     assert any("AgeBand5" in c.value and "→" in c.value for c in at.code)
     assert any("Derivation" in c.value for c in list(at.caption) + list(at.info))
@@ -75,3 +75,34 @@ def test_app_without_psid_extract_still_runs(monkeypatch):
     assert not at.exception
     assert any("PSID" in w.value for w in at.sidebar.warning)
     st.cache_data.clear()
+
+
+def test_search_narrows_the_source_variables():
+    at = st_testing.AppTest.from_file(str(APP), default_timeout=120).run()
+    everything = len(at.selectbox(key="source").options)
+    at.text_input(key="search").input("asthma").run()
+    assert not at.exception
+    assert 0 < len(at.selectbox(key="source").options) < everything
+
+
+def test_search_with_no_match_leaves_other_tabs_working():
+    at = st_testing.AppTest.from_file(str(APP), default_timeout=120).run()
+    at.text_input(key="search").input("zzzz").run()
+    assert not at.exception
+    assert any("No variable matches" in i.value for i in at.info)
+    assert at.selectbox(key="series_construct")
+
+
+def test_confidence_ruler_explains_the_bands():
+    at = st_testing.AppTest.from_file(str(APP), default_timeout=120).run()
+    text = " ".join(m.value for m in at.markdown)
+    assert "Same measure" in text and "Weak stand-in" in text
+
+
+def test_show_all_lists_every_relevant_variable():
+    at = st_testing.AppTest.from_file(str(APP), default_timeout=120).run()
+    at.selectbox(key="source").select("BRFSS:MEDCOST1").run()
+    best = len(at.code)
+    at.selectbox(key="show").select("All relevant variables").run()
+    assert not at.exception
+    assert len(at.code) > best

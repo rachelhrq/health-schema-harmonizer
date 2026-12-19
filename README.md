@@ -19,8 +19,8 @@ See [SPEC.md](SPEC.md) for the contract, the DS&A argument and the falsification
 Python 3.10 or newer.
 
 ```bash
-git clone <this repository>
-cd Project_Final
+git clone https://github.com/rachelhrq/health-schema-harmonizer.git
+cd health-schema-harmonizer
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -36,7 +36,7 @@ coverage matrix.
 pytest -q
 ```
 
-Expect **320 passing and 1 skipped** on a fresh clone (321 with your own PSID extract). The PSID data-contract check is skipped unless you have built
+Expect **340 passing and 1 skipped** on a fresh clone (341 with your own PSID extract). The PSID data-contract check is skipped unless you have built
 your own PSID extract (see "Rebuild the data from source").
 
 ## Start the interface
@@ -47,9 +47,11 @@ streamlit run app/streamlit_app.py
 
 Five ways to explore the data, each driven by the graph:
 
-1. **Crosswalk Finder** — pick a variable and a target survey; see ranked routes with
-   confidence, both question wordings, and a downloadable pandas recoding snippet. Drop the
-   confidence slider or allow a bridge to watch proxy routes appear and disappear.
+1. **Crosswalk Finder** — search source variables by name, label or question, filter them by
+   area (general health, chronic conditions, access to care, spending, demographics) and survey,
+   and sort them. A colour-coded ruler explains the minimum confidence. A route diagram and bar
+   chart show the best match in each survey, every relevant variable, or one survey, optionally
+   across years. Each route gives both question wordings and a downloadable pandas snippet.
 2. **Coverage & Blind Spots** — the constructs-by-surveys matrix, colour-coded exact /
    composite / proxy / missing, with the evidence behind each documented gap.
 3. **Prevalence Explorer** — pick a construct and filter by age and sex; the app recodes the
@@ -71,10 +73,10 @@ The repository ships the derived extracts, so this is only needed to refresh the
 
 | Survey | Download | Save to |
 |---|---|---|
-| BRFSS 2023 | cdc.gov/brfss/annual_data/annual_2023.html, "2023 BRFSS Data (ASCII)" | `data/raw/LLCP2023.ASC` |
-| MEPS HC-251 | meps.ahrq.gov, HC-251 2023 Full Year Consolidated, xlsx | `data/raw/h251.xlsx` |
-| NHIS 2023 | cdc.gov/nchs/nhis, 2023 Sample Adult, CSV | `data/raw/nhis/2023/adult23csv.zip` |
-| PSID 2023 | psidonline.isr.umich.edu Data Center; build a cart with the 18 variables in SPEC.md §2.1 | `data/raw/J<jobid>.xlsx` |
+| BRFSS 2023 | cdc.gov/brfss/annual_data/annual_2023.html, "2023 BRFSS Data (ASCII)" | `data/raw/brfss/2023/brfss_2023_data.asc` |
+| MEPS HC-251 | meps.ahrq.gov, HC-251 2023 Full Year Consolidated, xlsx | `data/raw/meps/2023/meps_2023_hc251_data.xlsx` |
+| NHIS 2023 | cdc.gov/nchs/nhis, 2023 Sample Adult, CSV | `data/raw/nhis/2023/nhis_2023_adult_data_csv.zip` |
+| PSID 2023 | psidonline.isr.umich.edu Data Center; build a cart with the 18 variables in SPEC.md §2.1 | `data/raw/psid/2023/J<jobid>.xlsx` |
 
 Earlier-wave codebooks used for the lineage metadata (BRFSS 2017/2019/2021, MEPS HC-201/216/233,
 NHIS 2019/2021, PSID FAM2017ER/FAM2021ER and the Cross-Year Index) are listed in SPEC.md §2.1.
@@ -104,6 +106,9 @@ src/harmonizer/
   crosswalk.py               best-first (Dijkstra) search over all three edge types
   series.py                  a topic across waves, with breaks
   islands.py                 connected components (union-find)
+  catalog.py                 group, search and sort the source variables
+  confidence.py              named confidence bands
+  diagram.py                 route diagrams (Graphviz DOT)
   share.py                   how often an answer needs graph search
   studies.py                 study-level metadata per survey and wave
   recode.py                  sentinel sanitisation and canonical-domain coercion
@@ -113,8 +118,8 @@ src/harmonizer/
   baseline.py                the flat dictionary and pairwise tables, for comparison
   export.py                  harmonized CSV and pandas snippets
   ingest/                    brfss.py, meps.py, psid.py, nhis.py
-app/streamlit_app.py, views.py
-tests/                       321 tests
+app/streamlit_app.py, crosswalk_view.py, views.py
+tests/                       341 tests
 docs/                        design, plan, benchmark
 ```
 

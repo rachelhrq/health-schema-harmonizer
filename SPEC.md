@@ -1,6 +1,6 @@
 # SPEC: Cross-Survey Health Schema Harmonizer
 
-*SI 507 capstone · Rachel Huang · tests: `pytest` (321, offline). Every count below was
+*SI 507 capstone · Rachel Huang · tests: `pytest` (341, offline). Every count below was
 measured from the committed extracts, not estimated.*
 
 ## 1. What the system claims to do
@@ -22,8 +22,8 @@ between concepts, and lineage edges from a variable to its successor in the next
    in `metadata/study_metadata.json`.
 2. Public-use respondent microdata extracts in `data/derived/`, built from the raw downloads
    by `scripts/build_derived.py`.
-3. User queries through the Streamlit interface: source variable (optionally from an earlier
-   wave), target survey, minimum confidence threshold, search depth, topic, and age/sex
+3. User queries through the Streamlit interface: a source variable (found by text search,
+   area and survey filters, and sorting; optionally from an earlier wave), target survey, minimum confidence threshold, search depth, topic, and age/sex
    filters.
 
 **Outputs**
@@ -39,6 +39,9 @@ between concepts, and lineage edges from a variable to its successor in the next
    every link, breaks flagged below 0.8 with what changed, and the study note for each wave.
 5. **Survey islands**: groups of variables connected through shared concepts at a chosen
    confidence threshold.
+
+6. A **route diagram** and confidence chart for the best route into each survey, for every
+   reachable variable, or for one survey, with a ruler naming each confidence range.
 
 **Explicit non-claims and limitations**
 
@@ -64,9 +67,9 @@ between concepts, and lineage edges from a variable to its successor in the next
 | Survey | File as distributed | Measured shape | Access |
 |---|---|---|---|
 | PSID 2023 | Data Center custom extract, `.xlsx` | 18 variables, individual records | psidonline.isr.umich.edu, **free account required** |
-| BRFSS 2023 LLCP | `LLCP2023.ASC`, fixed-width, 874 MB | **433,323 records**, 2,111 chars/record | cdc.gov/brfss, public |
-| MEPS HC-251 | `h251.xlsx`, 73 MB | **18,919 persons x 1,374 columns** | meps.ahrq.gov, public |
-| NHIS 2023 Sample Adult | `adult23csv.zip`, 4.6 MB | **29,522 adults x 647 columns** | cdc.gov/nchs/nhis, public |
+| BRFSS 2023 LLCP | `brfss_2023_data.asc`, fixed-width, 874 MB | **433,323 records**, 2,111 chars/record | cdc.gov/brfss, public |
+| MEPS HC-251 | `meps_2023_hc251_data.xlsx`, 73 MB | **18,919 persons x 1,374 columns** | meps.ahrq.gov, public |
+| NHIS 2023 Sample Adult | `nhis_2023_adult_data_csv.zip`, 4.6 MB | **29,522 adults x 647 columns** | cdc.gov/nchs/nhis, public |
 
 Earlier waves (documentation only, in `data/raw/<survey>/<year>/`): BRFSS 2017 and 2019
 codebooks, and the 2021 SAS layout; MEPS HC-201, HC-216, HC-233 codebooks and documentation;

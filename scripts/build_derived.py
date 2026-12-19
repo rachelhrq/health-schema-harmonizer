@@ -35,7 +35,7 @@ def _write(df, name: str) -> Path:
 
 def build_brfss() -> None:
     from harmonizer.ingest.brfss import extract_brfss
-    src = next(p for p in RAW.iterdir() if p.name.strip().upper() == "LLCP2023.ASC")
+    src = RAW / "brfss" / "2023" / "brfss_2023_data.asc"
     df = extract_brfss(src)
     total = df["_LLCPWT"].sum()
     ratio = total / US_ADULTS_2023
@@ -49,12 +49,12 @@ def build_brfss() -> None:
 
 def build_meps() -> None:
     from harmonizer.ingest.meps import extract_meps
-    _write(extract_meps(RAW / "h251.xlsx"), "meps")
+    _write(extract_meps(RAW / "meps" / "2023" / "meps_2023_hc251_data.xlsx"), "meps")
 
 
 def build_nhis() -> None:
     from harmonizer.ingest.nhis import extract_nhis
-    df = extract_nhis(RAW / "nhis" / "2023" / "adult23csv.zip")
+    df = extract_nhis(RAW / "nhis" / "2023" / "nhis_2023_adult_data_csv.zip")
     total = df["WTFA_A"].sum()
     ratio = total / US_ADULTS_2023
     print(f"       weight sum {total:,.0f} = {ratio:.2f}x US adults", end="")
@@ -66,9 +66,10 @@ def build_nhis() -> None:
 
 def build_psid() -> None:
     from harmonizer.ingest.psid import extract_psid
-    candidates = sorted(RAW.glob("J*.xlsx")) + sorted(RAW.glob("J*.csv"))
+    candidates = (sorted((RAW / "psid" / "2023").glob("J*.xlsx"))
+                  + sorted((RAW / "psid" / "2023").glob("J*.csv")))
     if not candidates:
-        raise SystemExit("no PSID Data Center extract (J*.xlsx / J*.csv) in data/raw/")
+        raise SystemExit("no PSID Data Center extract (J*.xlsx / J*.csv) in data/raw/psid/2023/")
     last_error = None
     for path in reversed(candidates):
         try:

@@ -1,15 +1,18 @@
-data/raw/
+# Python
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-.superpowers/
-.DS_Store
 
-# course handouts and local scratch
-*.pdf
-Final
+# local files and tool scratch
+.DS_Store
 .superpowers/
+Final
+docs/internal/
+
+# raw downloads, and course handouts or other PDFs
+data/raw/
+*.pdf
 
 # PSID conditions of use do not permit redistributing respondent data
 data/derived/psid_sample.csv.gz

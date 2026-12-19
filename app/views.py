@@ -8,6 +8,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from crosswalk_view import confidence_ruler
 from harmonizer.islands import survey_islands
 from harmonizer.series import series_for
 
@@ -56,6 +57,7 @@ def islands_view(graph) -> None:
     st.write("Two variables are on the same island when a chain of alignments connects them. "
              "Raise the threshold to see which connections rest on weak links.")
     threshold = st.slider("Minimum edge confidence", 0.0, 1.0, 0.0, 0.05, key="island_threshold")
+    confidence_ruler(graph, threshold)
     base = {uid for uid, v in graph.variables.items() if v.wave == 2023}
     islands = [i & base for i in survey_islands(graph, threshold)]
     islands = [i for i in islands if i]

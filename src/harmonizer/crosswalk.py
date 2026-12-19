@@ -206,6 +206,19 @@ def find_crosswalk(graph: SchemaAlignmentGraph, source_uid: str, target_survey: 
     return paths
 
 
+def find_all(graph: SchemaAlignmentGraph, source_uid: str, min_confidence: float = 0.0,
+             max_hops: int = 4, waves=(BASE_WAVE,),
+             max_lineage: int = 4) -> list[CrosswalkPath]:
+    """Every variable reachable from ``source_uid`` in any survey, best path first.
+
+    Includes related items in the source's own survey; never the source itself.
+    """
+    paths = [p for survey in graph.surveys() for wave in waves
+             for p in find_crosswalk(graph, source_uid, survey, min_confidence, max_hops,
+                                     wave, max_lineage)]
+    return sorted(paths, key=lambda p: (-p.confidence, p.target.uid))
+
+
 def _rebuild(graph: SchemaAlignmentGraph, source_uid: str, state: tuple[str, int, int],
              prev: dict) -> CrosswalkPath:
     uids: list[str] = [state[0]]
