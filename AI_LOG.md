@@ -6,12 +6,12 @@ One entry per session using an LLM: date, prompt intent, what was kept, and what
 - **Kept:** Metadata-driven data linkage/harmonization framing and the instinct to model relationships as a graph.
 - **Changed:** Everything downstream—ideas were reworked repeatedly and replaced by a later spec.
 
-### 2026-12-08 — LLM coding assistant - Claude Sonnet 5.5
+### 2026-12-08 — LLM coding assistant - Claude Opus 5.5
 - **Asked:** Scope, design, plan, and implement `var-wayfinder`, a GSS/PSID variable-discovery tool.
 - **Kept:** Nothing as the final submission.
 - **Changed:** Abandoned in favor of a three-survey microdata harmonizer so the rubric relies on multi-hop search and microdata rather than two-survey metadata lineage.
 
-### 2026-12-13 — LLM coding assistant (verification and pivot) - Claude Sonnet 5.5
+### 2026-12-13 — LLM coding assistant (verification and pivot) - Claude Opus 5
 - **Asked:** Rebuild from a three-survey health schema-harmonization spec draft while preserving its structure and content.
 - **Kept:** Bipartite graph, modified Dijkstra over multiplicative confidence, nine constructs, invariants, three-clause falsification rule, and complexity table.
 - **Changed:** Replaced fabricated PSID codes (`ER81775`, `ER81915`, `ER81770`) with verified 2023 codes (`ER84520`, `ER84587`, etc.) from the Cross-Year Index and `IND2023ER.do` before re-requesting data; modeled PSID's missing cost-barrier item as a blind spot; flagged household-vs-person insurance units; moved sentinels from per-survey to per-variable (e.g., BRFSS `9` in `DIABETE4` vs. `_AGEG5YR`).

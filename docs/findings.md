@@ -5,28 +5,28 @@ Weighted estimates, adults 18 and over, 2023 data year.
 
 ## Coverage
 
-|                       | PSID    | BRFSS     | MEPS      |
-|:----------------------|:--------|:----------|:----------|
-| AsthmaDiagnosis       | exact   | exact     | exact     |
-| CoronaryHeartDisease  | proxy   | composite | composite |
-| CostBarrierToCare     | missing | exact     | exact     |
-| DiabetesDiagnosis     | exact   | exact     | exact     |
-| HealthInsuranceStatus | proxy   | exact     | exact     |
-| HypertensionDiagnosis | exact   | exact     | exact     |
-| OutOfPocketSpending   | proxy   | missing   | exact     |
-| SelfRatedHealth       | exact   | exact     | exact     |
-| StrokeHistory         | exact   | exact     | exact     |
+|                       | PSID    | BRFSS     | MEPS      | NHIS      |
+|:----------------------|:--------|:----------|:----------|:----------|
+| AsthmaDiagnosis       | exact   | exact     | exact     | exact     |
+| CoronaryHeartDisease  | proxy   | composite | composite | composite |
+| CostBarrierToCare     | missing | exact     | exact     | exact     |
+| DiabetesDiagnosis     | exact   | exact     | exact     | exact     |
+| HealthInsuranceStatus | proxy   | exact     | exact     | exact     |
+| HypertensionDiagnosis | exact   | exact     | exact     | exact     |
+| OutOfPocketSpending   | proxy   | missing   | exact     | missing   |
+| SelfRatedHealth       | exact   | exact     | exact     | exact     |
+| StrokeHistory         | exact   | exact     | exact     | exact     |
 
 ## Weighted estimates
 
-| construct | PSID | BRFSS | MEPS | max/min |
-|---|---|---|---|---|
-| AsthmaDiagnosis | 0.1261 | 0.1476 | 0.1357 | 1.17x |
-| CoronaryHeartDisease | 0.0461 | 0.0811 | 0.0627 | 1.76x |
-| CostBarrierToCare | - | 0.0964 | 0.0404 | 2.39x |
-| DiabetesDiagnosis | 0.1476 | 0.1380 | 0.1165 | 1.27x |
-| HealthInsuranceStatus | 0.8991 | 0.9368 | 0.9272 | 1.04x |
-| HypertensionDiagnosis | 0.3669 | 0.3996 | 0.3217 | 1.24x |
-| OutOfPocketSpending | 884.0662 | - | 1105.9421 | 1.25x |
-| SelfRatedHealth | 2.7061 | 2.6090 | 2.3900 | 1.13x |
-| StrokeHistory | 0.0354 | 0.0415 | 0.0381 | 1.17x |
+| construct | PSID | BRFSS | MEPS | NHIS | max/min |
+|---|---|---|---|---|---|
+| AsthmaDiagnosis | 0.1261 | 0.1476 | 0.1357 | 0.1514 | 1.20x |
+| CoronaryHeartDisease | 0.0461 | 0.0811 | 0.0627 | 0.0591 | 1.76x |
+| CostBarrierToCare | - | 0.0964 | 0.0404 | 0.0633 | 2.39x |
+| DiabetesDiagnosis | 0.1476 | 0.1380 | 0.1165 | 0.0981 | 1.50x |
+| HealthInsuranceStatus | 0.8991 | 0.9368 | 0.9272 | 0.9253 | 1.04x |
+| HypertensionDiagnosis | 0.3669 | 0.3996 | 0.3217 | 0.3226 | 1.24x |
+| OutOfPocketSpending | 884.0662 | - | 1105.9421 | - | 1.25x |
+| SelfRatedHealth | 2.7061 | 2.6090 | 2.3900 | 2.4071 | 1.13x |
+| StrokeHistory | 0.0354 | 0.0415 | 0.0381 | 0.0298 | 1.39x |
